@@ -12,8 +12,8 @@ import {
 import { join, normalize } from 'node:path';
 import { createHash } from 'node:crypto';
 
-const memoryFile = '.docs-full-memory.md';
-const stateFile = '.docs-full-memory.state.json';
+const memoryFile = 'docs-full-memory.md';
+const stateFile = 'docs-full-memory.state.json';
 const defaultDirs = ['Russian-Docs', 'English-Docs'];
 
 const args = process.argv.slice(2);
