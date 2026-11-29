@@ -4,3 +4,8 @@ docs-full-memory.state.json
 OzvyxScript.old.*
 .ozvyx-02-list.txt
 clean-docs.mjs
+compiler-full-memory.md
+tests-full-memory.md
+examples-full-memory.md
+memory-sync.mjs
+memory-sync.state.json
