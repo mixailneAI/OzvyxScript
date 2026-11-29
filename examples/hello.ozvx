@@ -1,0 +1,36 @@
+let message = "Ozvyx"
+print("Hello, " + message)
+
+fn add(a, b) {
+  return a + b
+}
+
+print(add(2, 3))
+
+let i = 0
+until i >= 3 {
+  print(i)
+  i += 1
+}
+
+fn level(score) {
+  if score > 90 {
+    return "expert"
+  }
+  if score > 60 {
+    return "normal"
+  }
+  return "basic"
+}
+
+print(level(95))
+print(level(70))
+print(level(20))
+
+let items = [1, 2, 3]
+items.push(4)
+print(items.length)
+
+for item in items {
+  print(item)
+}
