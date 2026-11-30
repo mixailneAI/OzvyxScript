@@ -1,0 +1,13 @@
+import text
+import list
+
+let sentence = "ozvyx is a practical scripting language"
+
+print(text.upper(sentence))
+print(text.contains(sentence, "scripting"))
+
+let words = text.split(sentence, " ")
+print("Word count: " + str(len(words)))
+
+let long_words = list.filter(words, fn(w) { return len(w) > 3 })
+print("Long words: " + str(long_words))

@@ -315,17 +315,25 @@ export class Interpreter {
       this.exports.set(node.name, choiceType);
     }
     for (const variant of node.variants) {
-      const ctor = {
-        kind: 'choiceConstructor',
-        choiceName: node.name,
-        variant: variant.name,
-        arity: variant.types.length
-      };
-      env.define(variant.name, ctor);
-      if (node.exported) {
-        this.exports.set(variant.name, ctor);
-      }
-    }
+if (variant.types.length === 0) {
+const choiceValue = { kind: 'choice', choiceName: node.name, variant: variant.name, values: [] };
+env.define(variant.name, choiceValue);
+if (node.exported) {
+this.exports.set(variant.name, choiceValue);
+}
+continue;
+}
+const ctor = {
+kind: 'choiceConstructor',
+choiceName: node.name,
+variant: variant.name,
+arity: variant.types.length
+};
+env.define(variant.name, ctor);
+if (node.exported) {
+this.exports.set(variant.name, ctor);
+}
+}
   }
 
   execSwitch(node, env) {
@@ -371,8 +379,8 @@ export class Interpreter {
         if (value && value.kind === 'choice' && value.variant === pattern.name && value.values.length === 0) {
           return {};
         }
-        if (value && value.kind === 'choice' && value.choiceName === pattern.name && value.values.length === 0) {
-          return {};
+        if (value && value.kind === 'choice') {
+          return null;
         }
         return { [pattern.name]: value };
       }
@@ -510,7 +518,7 @@ export class Interpreter {
       if (obj.kind === 'map') {
         obj.data[node.target.property] = newValue;
       } else if (obj.kind === 'record') {
-        throw new OzvyxError('Поля записи неизменяемы', node.line, this.file);
+        throw new OzvyxError('Поля записей неизменяемы', node.line, this.file);
       } else {
         throw new OzvyxError('Присваивание полю не поддерживается', node.line, this.file);
       }
@@ -520,10 +528,30 @@ export class Interpreter {
   }
 
   evalCall(node, env) {
+    let callee;
     if (node.callee.type === 'MemberExpression') {
-      return this.evalMethodCall(node, env);
+      const obj = this.evaluate(node.callee.object, env);
+      const prop = node.callee.property;
+      // Module function call: map.has(d, "a"), text.upper("x"), etc.
+      if (obj && obj.kind === 'map' && prop in obj.data) {
+        const fn = obj.data[prop];
+        if (fn && (fn.kind === 'builtin' || fn.kind === 'function')) {
+          const args = node.args.map(a => this.evaluate(a, env));
+          return this.callValue(fn, args, node.line);
+        }
+      }
+      // List methods: items.push(x), items.pop(), items.remove_at(i)
+      if (obj && obj.kind === 'list' && ['push', 'pop', 'remove_at'].includes(prop)) {
+        return this.evalMethodCall(node, env);
+      }
+      // Map methods: user.has("k"), user.get("k"), user.set("k",v), user.remove("k")
+      if (obj && obj.kind === 'map' && ['has', 'get', 'set', 'remove'].includes(prop)) {
+        return this.evalMethodCall(node, env);
+      }
+      callee = this.evalMember(node.callee, env);
+    } else {
+      callee = this.evaluate(node.callee, env);
     }
-    const callee = this.evaluate(node.callee, env);
     const args = node.args.map(a => this.evaluate(a, env));
     return this.callValue(callee, args, node.line);
   }
@@ -581,7 +609,10 @@ export class Interpreter {
         } else if (fn.defaults[i]) {
           val = this.evaluate(fn.defaults[i], callEnv);
         } else {
-          val = null;
+          throw new OzvyxError(
+            `Функция "${fn.name}" ожидает ${fn.params.length} аргумента(ов), но получила ${args.length}`,
+            line, this.file
+          );
         }
         callEnv.define(fn.params[i], val);
       }
@@ -619,10 +650,6 @@ export class Interpreter {
     if (obj.kind === 'list') {
       if (node.property === 'length') return obj.items.length;
       throw new OzvyxError(`Неизвестное свойство "${node.property}" списка`, node.line, this.file);
-    }
-
-    if (obj.kind === 'choiceType') {
-      throw new OzvyxError(`Доступ к полю типа варианта не поддерживается`, node.line, this.file);
     }
 
     throw new OzvyxError(`Доступ к полю не применим к типу ${this.typeName(obj)}`, node.line, this.file);
@@ -716,7 +743,7 @@ export class Interpreter {
     if (typeof value === 'number') return String(value);
     if (typeof value === 'boolean') return String(value);
     if (value.kind === 'list') {
-      return '[' + value.items.map(i => this.toString(i)).join(', ') + ']';
+    return '[' + value.items.map(i => typeof i === 'string' ? '"' + i + '"' : this.toString(i)).join(', ') + ']';
     }
     if (value.kind === 'map') {
       const pairs = Object.entries(value.data).map(([k, v]) => `"${k}": ${this.toString(v)}`);

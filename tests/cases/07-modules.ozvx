@@ -1,0 +1,4 @@
+import { public_fn, add } from "./helpers.ozvx"
+
+print(public_fn())
+print(add(2, 3))

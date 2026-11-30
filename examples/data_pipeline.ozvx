@@ -1,0 +1,19 @@
+import list
+import map
+
+let users = [
+  {"name": "Alice", "age": 30, "active": true},
+  {"name": "Bob", "age": 25, "active": false},
+  {"name": "Charlie", "age": 35, "active": true}
+]
+
+print("All users:")
+for u in users {
+  print("  " + u["name"] + ", age " + str(u["age"]))
+}
+
+let names = list.map(users, fn(u) { return u["name"] })
+print("Names: " + str(names))
+
+let ages = list.map(users, fn(u) { return u["age"] })
+print("Average age: " + str(list.sum(ages) / len(ages)))

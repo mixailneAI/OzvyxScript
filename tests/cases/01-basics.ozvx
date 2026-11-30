@@ -1,0 +1,37 @@
+print(42)
+print(3.14)
+print("hello")
+print(true)
+print(false)
+print(null)
+
+let x = 5
+let y = 10
+print(x + y)
+print(x - y)
+print(x * y)
+print(y / x)
+print(y % x)
+
+print(x == 5)
+print(x != 5)
+print(x < y)
+print(x > y)
+print(x <= 5)
+print(x >= 10)
+
+print(true && false)
+print(true || false)
+print(!true)
+
+let a = 10
+a += 5
+print(a)
+a -= 3
+print(a)
+a *= 2
+print(a)
+a /= 4
+print(a)
+a %= 3
+print(a)

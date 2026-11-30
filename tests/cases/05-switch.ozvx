@@ -1,0 +1,74 @@
+let status = "ok"
+switch status {
+  on "ok" {
+    print("success")
+  }
+  on "fail" {
+    print("failure")
+  }
+  else {
+    print("unknown")
+  }
+}
+
+let x = 5
+switch x {
+  on 1 {
+    print("one")
+  }
+  on 5 {
+    print("five")
+  }
+  else {
+    print("other")
+  }
+}
+
+let present = some(42)
+let absent = none
+
+switch present {
+  on some(value) {
+    print(value)
+  }
+  on none {
+    print("nothing")
+  }
+}
+
+switch absent {
+  on some(value) {
+    print(value)
+  }
+  on none {
+    print("nothing")
+  }
+}
+
+fn divide(a, b) {
+  if b == 0 {
+    return fail("division by zero")
+  }
+  return ok(a / b)
+}
+
+let r1 = divide(10, 2)
+let r2 = divide(10, 0)
+
+switch r1 {
+  on ok(value) {
+    print(value)
+  }
+  on fail(message) {
+    print("error: " + message)
+  }
+}
+
+switch r2 {
+  on ok(value) {
+    print(value)
+  }
+  on fail(message) {
+    print("error: " + message)
+  }
+}

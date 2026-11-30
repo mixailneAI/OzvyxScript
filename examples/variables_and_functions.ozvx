@@ -1,0 +1,13 @@
+let project = "OzvyxScript"
+let version = 1
+
+fn greet(name) {
+  return "Hello, " + name
+}
+
+fn describe(name, ver) {
+  return name + " v" + str(ver)
+}
+
+print(greet("Ozvyx"))
+print(describe(project, version))

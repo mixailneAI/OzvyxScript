@@ -1,0 +1,55 @@
+record User {
+  name: Text,
+  age: Int
+}
+
+let user = User { name: "Ozvyx", age: 1 }
+print(user.name)
+print(user.age)
+
+choice Shape {
+  Circle(Float),
+  Square(Float)
+}
+
+fn area(shape) {
+  switch shape {
+    on Circle(r) {
+      return 3.14159 * r * r
+    }
+    on Square(s) {
+      return s * s
+    }
+  }
+}
+
+let c = Circle(2.0)
+let sq = Square(3.0)
+
+print(area(c))
+print(area(sq))
+print(c)
+print(sq)
+
+choice Status {
+  Active,
+  Blocked,
+  Pending
+}
+
+fn status_text(s) {
+  switch s {
+    on Active {
+      return "active"
+    }
+    on Blocked {
+      return "blocked"
+    }
+    on Pending {
+      return "pending"
+    }
+  }
+}
+
+print(status_text(Active))
+print(status_text(Blocked))

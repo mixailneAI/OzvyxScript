@@ -1,0 +1,56 @@
+fn add(a, b) {
+  return a + b
+}
+
+print(add(2, 3))
+
+fn greet(name) {
+  return "Hello, " + name
+}
+
+print(greet("Ozvyx"))
+
+fn level(score) {
+  if score > 90 {
+    return "expert"
+  }
+  if score > 60 {
+    return "normal"
+  }
+  return "basic"
+}
+
+print(level(95))
+print(level(70))
+print(level(20))
+
+fn fact(n) {
+  if n <= 1 {
+    return 1
+  }
+  return n * fact(n - 1)
+}
+
+print(fact(5))
+
+fn greet_default(name = "stranger") {
+  return "Hello, " + name
+}
+
+print(greet_default())
+print(greet_default("Mixail"))
+
+let v = 5
+if v > 3 {
+  print("big")
+} else {
+  print("small")
+}
+
+if v > 10 {
+  print("huge")
+} else if v > 3 {
+  print("medium")
+} else {
+  print("tiny")
+}

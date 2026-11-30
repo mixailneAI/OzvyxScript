@@ -1,0 +1,39 @@
+choice Shape {
+  Circle(Float),
+  Square(Float),
+  Rectangle(Float, Float)
+}
+
+fn area(shape) {
+  switch shape {
+    on Circle(r) {
+      return 3.14159 * r * r
+    }
+    on Square(s) {
+      return s * s
+    }
+    on Rectangle(w, h) {
+      return w * h
+    }
+  }
+}
+
+fn describe(shape) {
+  switch shape {
+    on Circle(r) {
+      return "Circle with radius " + str(r)
+    }
+    on Square(s) {
+      return "Square with side " + str(s)
+    }
+    on Rectangle(w, h) {
+      return "Rectangle " + str(w) + "x" + str(h)
+    }
+  }
+}
+
+let shapes = [Circle(2.0), Square(3.0), Rectangle(4.0, 5.0)]
+
+for s in shapes {
+  print(describe(s) + " => area: " + str(area(s)))
+}

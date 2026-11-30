@@ -1,0 +1,32 @@
+let i = 0
+until i >= 5 {
+  print(i)
+  i += 1
+}
+
+for x in [10, 20, 30] {
+  print(x)
+}
+
+repeat 3 {
+  print("again")
+}
+
+let counter = 0
+repeat {
+  counter += 1
+  if counter >= 4 {
+    break
+  }
+}
+print(counter)
+
+for n in [1, 2, 3, 4, 5] {
+  if n == 3 {
+    continue
+  }
+  if n == 5 {
+    break
+  }
+  print(n)
+}

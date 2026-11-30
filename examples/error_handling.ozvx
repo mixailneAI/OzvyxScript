@@ -1,0 +1,19 @@
+fn safe_divide(a, b) {
+  if b == 0 {
+    return fail("division by zero")
+  }
+  return ok(a / b)
+}
+
+let results = [safe_divide(10, 2), safe_divide(10, 0), safe_divide(15, 3)]
+
+for r in results {
+  switch r {
+    on ok(value) {
+      print("Result: " + str(value))
+    }
+    on fail(message) {
+      print("Error: " + message)
+    }
+  }
+}

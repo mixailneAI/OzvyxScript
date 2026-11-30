@@ -1,0 +1,44 @@
+import math
+import text
+import list
+import map
+import json
+
+print(math.sqrt(16))
+print(math.abs(-5))
+print(math.pow(2, 10))
+print(math.floor(3.7))
+print(math.ceil(3.2))
+print(math.round(3.5))
+
+print(text.upper("ozvyx"))
+print(text.lower("OZVYX"))
+print(text.trim("  hi  "))
+print(text.replace("hello world", "world", "ozvyx"))
+print(text.reverse("abc"))
+print(text.contains("ozvyx", "vyx"))
+print(text.starts_with("ozvyx", "oz"))
+print(text.ends_with("ozvyx", "yx"))
+
+let parts = text.split("a,b,c", ",")
+print(parts)
+print(text.join(["x", "y", "z"], "-"))
+
+print(list.range(0, 5))
+print(list.sum([1, 2, 3, 4]))
+print(list.min([3, 1, 2]))
+print(list.max([3, 1, 2]))
+print(list.sort([3, 1, 2]))
+print(list.reverse([1, 2, 3]))
+
+let d = {"a": 1, "b": 2}
+print(map.keys(d))
+print(map.values(d))
+print(map.has(d, "a"))
+print(map.get(d, "c", 99))
+
+let data = {"name": "Ozvyx", "items": [1, 2, 3]}
+let s = json.stringify(data)
+print(s)
+let parsed = json.parse(s)
+print(parsed["name"])

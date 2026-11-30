@@ -1,0 +1,33 @@
+let nums = [1, 2, 3]
+print(nums.length)
+print(nums[0])
+print(nums[1])
+print(nums[2])
+
+nums.push(4)
+print(nums.length)
+print(nums[3])
+
+let popped = nums.pop()
+print(popped)
+print(nums.length)
+
+let removed = nums.remove_at(0)
+print(removed)
+print(nums)
+
+let user = {"name": "Ozvyx", "age": 1}
+print(user["name"])
+print(user["age"])
+print(user.has("name"))
+print(user.has("email"))
+
+user["email"] = "test@example.com"
+print(user["email"])
+
+let d = {"a": 1, "b": 2}
+let keys = []
+for entry in d {
+  keys.push(entry.key)
+}
+print(keys)
