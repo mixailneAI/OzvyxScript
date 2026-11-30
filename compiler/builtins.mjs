@@ -1,9 +1,6 @@
 import fs from 'fs';
 import { OzvyxError } from './errors.mjs';
-
-function builtin(name, fn) {
-  return { kind: 'builtin', name, fn };
-}
+import { builtin } from './callables.mjs';
 
 export function createBuiltins(interpreter) {
   const env = interpreter.globalEnv;
@@ -78,11 +75,11 @@ export function createBuiltins(interpreter) {
   }));
 
   env.define('is_list', builtin('is_list', (args) => {
-    return args[0] && args[0].kind === 'list';
+    return Boolean(args[0] && args[0].kind === 'list');
   }));
 
   env.define('is_map', builtin('is_map', (args) => {
-    return args[0] && args[0].kind === 'map';
+    return Boolean(args[0] && args[0].kind === 'map');
   }));
 
   env.define('input', builtin('input', (args, interp) => {

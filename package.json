@@ -1,14 +1,50 @@
 {
   "name": "ozvyxscript",
-  "version": "0.2.0",
-  "description": "OzvyxScript interpreter",
+  "version": "1.0.0",
+  "description": "A compact, embeddable scripting language for automation, prototyping, and data processing.",
   "type": "module",
+  "main": "./compiler/index.mjs",
+  "exports": {
+    ".": "./compiler/index.mjs"
+  },
   "bin": {
     "ozvyx": "./dist/cli.js"
   },
+  "files": [
+    "compiler/",
+    "dist/",
+    "examples/",
+    "English-Docs/",
+    "Russian-Docs/",
+    "README.md",
+    "LICENSE"
+  ],
   "scripts": {
-    "build": "echo 'No build step required'",
-    "test": "node tests/run-tests.mjs"
+    "check": "node scripts/check-project.mjs",
+    "build": "npm run check",
+    "test:cases": "node tests/run-tests.mjs",
+    "test:interpreter": "node tests/interpreter.test.mjs",
+    "test:examples": "node tests/run-examples.mjs",
+    "test": "npm run check && npm run test:cases && npm run test:interpreter && npm run test:examples",
+    "prepublishOnly": "npm test"
   },
-  "license": "MIT"
+  "keywords": [
+    "ozvyxscript",
+    "scripting-language",
+    "interpreter",
+    "automation",
+    "javascript"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mixailneAI/OzvyxScript.git"
+  },
+  "bugs": {
+    "url": "https://github.com/mixailneAI/OzvyxScript/issues"
+  },
+  "homepage": "https://mixailneai.github.io/OzvyxScript/"
 }

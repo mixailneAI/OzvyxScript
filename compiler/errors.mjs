@@ -4,23 +4,39 @@ export class OzvyxError extends Error {
     this.name = 'OzvyxError';
     this.line = line;
     this.file = file;
+    this.callStack = [];
   }
 
   format() {
+    let output;
     if (this.file && this.line !== null) {
-      return `Ошибка в файле "${this.file}", строка ${this.line}:\n  ${this.message}`;
+      output = `Ошибка в файле "${this.file}", строка ${this.line}:\n  ${this.message}`;
+    } else if (this.line !== null) {
+      output = `Ошибка, строка ${this.line}:\n  ${this.message}`;
+    } else {
+      output = `Ошибка: ${this.message}`;
     }
-    if (this.line !== null) {
-      return `Ошибка, строка ${this.line}:\n  ${this.message}`;
+
+    if (this.callStack.length > 0) {
+      output += `\nСтек вызовов:\n${this.callStack.map(name => `  в ${name}`).join('\n')}`;
     }
-    return `Ошибка: ${this.message}`;
+    return output;
   }
 }
 
-export class BreakSignal {}
-export class ContinueSignal {}
+export class BreakSignal {
+  constructor(line = null) {
+    this.line = line;
+  }
+}
+export class ContinueSignal {
+  constructor(line = null) {
+    this.line = line;
+  }
+}
 export class ReturnSignal {
-  constructor(value) {
+  constructor(value, line = null) {
     this.value = value;
+    this.line = line;
   }
 }

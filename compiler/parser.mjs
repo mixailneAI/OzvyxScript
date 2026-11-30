@@ -38,24 +38,30 @@ export class Parser {
 
   parseStatement() {
     this.skipNewlines();
+    const line = this.current().line;
+    let statement;
+
     switch (this.peek()) {
-      case 'LET': case 'CONST': return this.parseLetDeclaration();
-      case 'FN': return this.parseFunctionDeclaration(false);
-      case 'IF': return this.parseIfStatement();
-      case 'UNTIL': return this.parseUntilStatement();
-      case 'FOR': return this.parseForStatement();
-      case 'REPEAT': return this.parseRepeatStatement();
-      case 'BREAK': { this.advance(); return { type: 'BreakStatement' }; }
-      case 'CONTINUE': { this.advance(); return { type: 'ContinueStatement' }; }
-      case 'RETURN': return this.parseReturnStatement();
-      case 'IMPORT': return this.parseImportStatement();
-      case 'EXPORT': return this.parseExportDeclaration();
-      case 'RECORD': return this.parseRecordDeclaration(false);
-      case 'CHOICE': return this.parseChoiceDeclaration(false);
-      case 'SWITCH': return this.parseSwitchStatement();
-      case 'LBRACE': return this.parseBlock();
-      default: return this.parseExpressionStatement();
+      case 'LET': case 'CONST': statement = this.parseLetDeclaration(); break;
+      case 'FN': statement = this.parseFunctionDeclaration(false); break;
+      case 'IF': statement = this.parseIfStatement(); break;
+      case 'UNTIL': statement = this.parseUntilStatement(); break;
+      case 'FOR': statement = this.parseForStatement(); break;
+      case 'REPEAT': statement = this.parseRepeatStatement(); break;
+      case 'BREAK': this.advance(); statement = { type: 'BreakStatement' }; break;
+      case 'CONTINUE': this.advance(); statement = { type: 'ContinueStatement' }; break;
+      case 'RETURN': statement = this.parseReturnStatement(); break;
+      case 'IMPORT': statement = this.parseImportStatement(); break;
+      case 'EXPORT': statement = this.parseExportDeclaration(); break;
+      case 'RECORD': statement = this.parseRecordDeclaration(false); break;
+      case 'CHOICE': statement = this.parseChoiceDeclaration(false); break;
+      case 'SWITCH': statement = this.parseSwitchStatement(); break;
+      case 'LBRACE': statement = this.parseBlock(); break;
+      default: statement = this.parseExpressionStatement(); break;
     }
+
+    if (statement && statement.line == null) statement.line = line;
+    return statement;
   }
 
   parseLetDeclaration() {
@@ -88,6 +94,11 @@ export class Parser {
     }
     this.skipNewlines();
     this.expect('RPAREN');
+    const uniqueParams = new Set();
+    for (const param of params) {
+      if (uniqueParams.has(param)) this.error(`Параметр "${param}" объявлен несколько раз`);
+      uniqueParams.add(param);
+    }
     const body = this.parseBlock();
     return { type: 'FunctionDeclaration', name, params, defaults, body: body.body, exported };
   }
@@ -217,8 +228,11 @@ export class Parser {
     this.expect('LBRACE');
     this.skipNewlines();
     const fields = [];
+    const fieldNames = new Set();
     while (this.peek() !== 'RBRACE') {
       const fieldName = this.expect('IDENT').value;
+      if (fieldNames.has(fieldName)) this.error(`Поле "${fieldName}" объявлено несколько раз`);
+      fieldNames.add(fieldName);
       this.expect('COLON');
       const fieldType = this.expect('IDENT').value;
       fields.push({ name: fieldName, type: fieldType });
@@ -238,8 +252,11 @@ export class Parser {
     this.expect('LBRACE');
     this.skipNewlines();
     const variants = [];
+    const variantNames = new Set();
     while (this.peek() !== 'RBRACE') {
       const variantName = this.expect('IDENT').value;
+      if (variantNames.has(variantName)) this.error(`Вариант "${variantName}" объявлен несколько раз`);
+      variantNames.add(variantName);
       const types = [];
       if (this.peek() === 'LPAREN') {
         this.advance();
@@ -280,6 +297,7 @@ export class Parser {
         const body = this.parseBlock();
         cases.push({ pattern, body });
       } else if (this.peek() === 'ELSE') {
+        if (alternate) this.error('В switch допускается только одна ветвь else');
         this.advance();
         alternate = this.parseBlock();
       } else {
@@ -363,7 +381,10 @@ export class Parser {
   }
 
   parseExpression() {
-    return this.parseAssignment();
+    const line = this.current().line;
+    const expression = this.parseAssignment();
+    if (expression && expression.line == null) expression.line = line;
+    return expression;
   }
 
   parseAssignment() {

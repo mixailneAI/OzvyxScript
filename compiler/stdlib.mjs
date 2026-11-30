@@ -1,11 +1,9 @@
 import fs from 'fs';
-
-function builtin(name, fn) {
-  return { kind: 'builtin', name, fn };
-}
+import { OzvyxError } from './errors.mjs';
+import { builtin } from './callables.mjs';
 
 function toMap(data) {
-  return { kind: 'map', data };
+  return { kind: 'map', data: Object.assign(Object.create(null), data) };
 }
 
 function createMathModule() {
@@ -25,6 +23,9 @@ function createMathModule() {
     random_int: builtin('math.random_int', (args) => {
       const min = args[0];
       const max = args[1];
+      if (!Number.isInteger(min) || !Number.isInteger(max) || min > max) {
+        throw new OzvyxError('math.random_int ожидает целые границы, где минимум не превышает максимум');
+      }
       return Math.floor(Math.random() * (max - min + 1)) + min;
     })
   });
@@ -53,11 +54,23 @@ function createTextModule() {
 function createListModule(interpreter) {
   return toMap({
     range: builtin('list.range', (args) => {
+      const start = args[0];
+      const end = args[1];
+      const step = args.length === 3 ? args[2] : 1;
+      if (![start, end, step].every(value => typeof value === 'number' && Number.isFinite(value))) {
+        throw new OzvyxError('list.range ожидает конечные числовые аргументы');
+      }
+      if (step === 0) {
+        throw new OzvyxError('Шаг list.range не может быть равен нулю');
+      }
+
       const items = [];
-      if (args.length === 2) {
-        for (let i = args[0]; i < args[1]; i++) items.push(i);
-      } else if (args.length === 3) {
-        for (let i = args[0]; i < args[1]; i += args[2]) items.push(i);
+      // Select the comparison from the step sign so negative ranges terminate
+      // naturally instead of entering an infinite loop.
+      if (step > 0) {
+        for (let value = start; value < end; value += step) items.push(value);
+      } else {
+        for (let value = start; value > end; value += step) items.push(value);
       }
       return { kind: 'list', items };
     }),
@@ -83,8 +96,14 @@ function createListModule(interpreter) {
       return acc;
     }),
     sum: builtin('list.sum', (args) => args[0].items.reduce((a, b) => a + b, 0)),
-    min: builtin('list.min', (args) => Math.min(...args[0].items)),
-    max: builtin('list.max', (args) => Math.max(...args[0].items)),
+    min: builtin('list.min', (args) => {
+      if (args[0].items.length === 0) throw new OzvyxError('list.min не принимает пустой список');
+      return args[0].items.reduce((minimum, value) => Math.min(minimum, value));
+    }),
+    max: builtin('list.max', (args) => {
+      if (args[0].items.length === 0) throw new OzvyxError('list.max не принимает пустой список');
+      return args[0].items.reduce((maximum, value) => Math.max(maximum, value));
+    }),
     reverse: builtin('list.reverse', (args) => ({
       kind: 'list',
       items: [...args[0].items].reverse()
@@ -106,23 +125,23 @@ function createMapModule() {
       kind: 'list',
       items: Object.values(args[0].data)
     })),
-    has: builtin('map.has', (args) => args[1] in args[0].data),
+    has: builtin('map.has', (args) => Object.hasOwn(args[0].data, args[1])),
     get: builtin('map.get', (args) => {
-      if (args[1] in args[0].data) return args[0].data[args[1]];
+      if (Object.hasOwn(args[0].data, args[1])) return args[0].data[args[1]];
       return args.length > 2 ? args[2] : null;
     }),
     set: builtin('map.set', (args) => {
-      const newData = { ...args[0].data };
+      const newData = Object.assign(Object.create(null), args[0].data);
       newData[args[1]] = args[2];
       return toMap(newData);
     }),
     remove: builtin('map.remove', (args) => {
-      const newData = { ...args[0].data };
+      const newData = Object.assign(Object.create(null), args[0].data);
       delete newData[args[1]];
       return toMap(newData);
     }),
     merge: builtin('map.merge', (args) => {
-      return toMap({ ...args[0].data, ...args[1].data });
+      return toMap(Object.assign(Object.create(null), args[0].data, args[1].data));
     })
   });
 }
@@ -155,9 +174,9 @@ function createJsonModule(interpreter) {
     if (val === null) return null;
     if (typeof val === 'number' || typeof val === 'string' || typeof val === 'boolean') return val;
     if (Array.isArray(val)) return { kind: 'list', items: val.map(jsonToOzvyx) };
-    const data = {};
+    const data = Object.create(null);
     for (const [k, v] of Object.entries(val)) data[k] = jsonToOzvyx(v);
-    return { kind: 'map', data };
+    return { kind: 'map', data: Object.assign(Object.create(null), data) };
   }
 
   function ozvyxToJson(val, interp) {
@@ -165,7 +184,7 @@ function createJsonModule(interpreter) {
     if (typeof val === 'number' || typeof val === 'string' || typeof val === 'boolean') return val;
     if (val.kind === 'list') return val.items.map(v => ozvyxToJson(v, interp));
     if (val.kind === 'map') {
-      const obj = {};
+      const obj = Object.create(null);
       for (const [k, v] of Object.entries(val.data)) obj[k] = ozvyxToJson(v, interp);
       return obj;
     }
@@ -194,7 +213,11 @@ function createTimeModule() {
   return toMap({
     now: builtin('time.now', () => Date.now()),
     sleep: builtin('time.sleep', (args) => {
-      sleepMs(args[0]);
+      const milliseconds = args[0];
+      if (typeof milliseconds !== 'number' || !Number.isFinite(milliseconds) || milliseconds < 0) {
+        throw new OzvyxError('time.sleep ожидает неотрицательное конечное число миллисекунд');
+      }
+      sleepMs(milliseconds);
       return null;
     }),
     format: builtin('time.format', (args) => {

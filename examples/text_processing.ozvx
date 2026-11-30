@@ -9,5 +9,9 @@ print(text.contains(sentence, "scripting"))
 let words = text.split(sentence, " ")
 print("Word count: " + str(len(words)))
 
-let long_words = list.filter(words, fn(w) { return len(w) > 3 })
+fn is_long_word(word) {
+  return len(word) > 3
+}
+
+let long_words = list.filter(words, is_long_word)
 print("Long words: " + str(long_words))

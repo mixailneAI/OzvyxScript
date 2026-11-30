@@ -1,0 +1,5 @@
+fn combine(left = 10, right) {
+  return left + right
+}
+
+combine(5)

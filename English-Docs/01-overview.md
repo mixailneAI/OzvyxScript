@@ -1,166 +1,199 @@
 # OzvyxScript Overview
 
-OzvyxScript is a scripting language designed for practical use in automation, prototyping, data processing, and building small executable scenarios. Its core idea is to allow programmers to quickly express tasks in code without overloading the program text with service constructs and complex rules. The language should read as a sequence of clear actions while maintaining strict internal logic and predictable behavior.
+[Russian version](../Russian-Docs/01-overview.md) · [Project README](../README.md)
+
+## Contents
+
+- [Introduction](#introduction)
+- [Purpose](#purpose)
+- [Language philosophy](#language-philosophy)
+- [Practical focus](#practical-focus)
+- [Execution model](#execution-model)
+- [A first script](#a-first-script)
+- [Source structure and identifiers](#source-structure-and-identifiers)
+- [Values and data types](#values-and-data-types)
+- [Variables and scopes](#variables-and-scopes)
+- [Functions](#functions)
+- [Control flow](#control-flow)
+- [Collections](#collections)
+- [JavaScript and TypeScript integration](#javascript-and-typescript-integration)
+- [Security considerations](#security-considerations)
+- [Performance](#performance)
+- [Tooling and documentation](#tooling-and-documentation)
+- [Terminology](#terminology)
 
 ## Introduction
 
-Scripting languages are needed when results must be obtained without excessive preparation. OzvyxScript occupies the niche of a compact working tool: it is suitable for scenarios that run frequently, change quickly, and must remain understandable after a break. Such a language is useful in terminals, server tasks, educational projects, development automation, and integration environments where it is important to describe behavior with simple means.
+OzvyxScript is a compact scripting language for automation, prototyping, data processing, and small executable workflows. It is implemented in JavaScript and runs on Node.js. The language is intended for situations in which a task should be expressed directly, without a large amount of setup or framework-specific ceremony.
 
-Documentation is built as a reference base. It describes the purpose of the language, its principles, basic constructs, execution model, and development direction. The Russian and English parts of the repository are maintained in parallel to make the project convenient for both local work and public presentation on GitHub Pages.
+This repository contains the lexer, parser, AST interpreter, command-line interface, examples, tests, and a two-language documentation set. The runtime can be used as a standalone CLI or embedded in a JavaScript or TypeScript application.
 
 ## Purpose
 
-OzvyxScript is used where expressiveness without heaviness is needed. Main areas of use:
+OzvyxScript is designed for practical tasks that benefit from a small, readable language:
 
-- automation of file and text operations;
-- data preparation for further processing;
-- algorithm prototyping and idea testing;
+- automating file and text operations;
+- preparing and transforming data;
+- prototyping algorithms and validating ideas;
 - writing small command-line utilities;
-- describing working scenarios around the repository;
-- embedding scripts into applications through external APIs.
+- describing repeatable workflows around a project;
+- embedding user-defined scripts into an existing Node.js application.
 
-## Language Philosophy
+It is a scripting tool rather than a replacement for general-purpose application languages. A host application remains responsible for its own architecture and for deciding which runtime capabilities scripts may use.
 
-OzvyxScript is based on several principles. The first principle is clarity. Code should show the author's intention, not hide it behind complex syntax. The second principle is moderation. The language should not require unnecessary structure from the author when a task can be solved with a few lines. The third principle is reproducibility. A script should have the same meaning when re-read, and errors should be tied to a specific location and cause.
+## Language philosophy
 
-Special attention is paid to the balance between flexibility and discipline. The language provides enough freedom for quick experiments but maintains rules that prevent code from turning into an unreadable set of commands. This makes OzvyxScript suitable not only for one-time scripts but also for scenarios that live longer than the original concept.
+The language follows three core principles.
 
-## Practical Character
+**Clarity.** Source code should reveal the author's intent. Common operations should be recognizable without learning a large collection of special syntax.
 
-OzvyxScript was created as a working tool, not an academic demonstration. Therefore, priority is given to things needed in daily practice: fast startup, small code volume, clear error messages, and the ability to gradually increase program complexity. Where a simple function suffices, a class should not be required. Where a short block is enough, a complex type system should not be imposed.
+**Moderation.** A small task should not require a large structure. Named functions, records, choices, collections, and modules provide organization when it is useful, without requiring classes or an elaborate object model.
 
-This approach lowers the entry barrier and allows focus on the task. The programmer first describes behavior, then clarifies details, and only then, if necessary, extracts repeating logic into modules and reusable blocks. This is the natural path of script development from a short command to a stable solution.
+**Predictability.** A script should retain the same meaning when revisited. Invalid calls and runtime failures should produce understandable errors tied to their source location where possible.
 
-## Language Philosophy
+The goal is a balance between flexibility for short experiments and enough discipline to keep a script understandable as it grows.
 
-OzvyxScript is built on several principles. The first principle is clarity. Code should reveal the author's intent, not hide it behind complex syntax. The second principle is moderation. The language should not demand unnecessary structure when a task can be solved in a few lines. The third principle is reproducibility. A script should carry the same meaning on re-reading, and errors should be tied to a specific location and cause.
+## Practical focus
 
-Special attention is given to the balance between flexibility and discipline. The language provides enough freedom for quick experiments while preserving rules that prevent code from turning into an unreadable set of commands. This makes OzvyxScript suitable not only for throwaway scripts but also for scenarios that outlive their original purpose.
+OzvyxScript prioritizes fast startup, small source files, readable error messages, and gradual composition. A script can begin as a few statements, then gain helper functions, data structures, and modules as its responsibilities expand.
 
-## Practical Character
+The language does not include anonymous function expressions in v1.0. Named functions are first-class values and can be passed to library functions such as `list.map` and `list.filter`. This keeps the function syntax explicit and easy to search for.
 
-OzvyxScript was created as a working tool, not an academic demonstration. Therefore, priority is given to things needed in daily practice: fast startup, small code volume, clear error messages, and the ability to gradually increase program complexity. Where a simple function suffices, a class should not be required. Where a short block is enough, a complex type system should not be imposed.
+## Execution model
 
-This approach lowers the entry barrier and allows the programmer to focus on the task. The programmer first describes behavior, then clarifies details, and only later, if necessary, extracts repeating logic into modules and reusable blocks. This is the natural path of script evolution from a short command to a stable solution.
+A source file is processed in three main stages:
 
-## Basic Execution Model
+1. The **lexer** converts source text into tokens.
+2. The **parser** turns those tokens into an abstract syntax tree (AST).
+3. The **interpreter** evaluates the AST in an environment containing variables, functions, and imported modules.
 
-A program in OzvyxScript is a sequence of expressions and declarations. The interpreter reads the source text, parses the constructs, builds an internal representation, and executes commands top to bottom. This execution style is familiar for scripting languages and suits fast scenarios where the shortest path from text to result matters more than lengthy startup preparation.
+Statements execute from top to bottom. Function calls create local environments linked to the environment in which the function was declared. Blocks create nested scopes. User modules have their own module environment and export only declarations marked with `export`.
 
-An important part of the execution model is the environment. The environment stores variables, functions, and available scopes. When a program calls a function or enters a block, new scope layers are created, isolating local names from the outer context. This allows writing functions without fear of accidentally overwriting global values.
-
-## Executable Scenario
-
-A typical OzvyxScript scenario consists of three parts: data preparation, core logic, and result output. This structure makes the code understandable even without additional explanation. At the beginning, the script receives initial values, then performs transformations, and finally shows the result or saves it to external storage.
-
-The simplest script may look like this:
+## A first script
 
 ```ozvx
 let message = "Ozvyx"
 print("Hello, " + message)
 ```
 
-Even in this short fragment, the basic idea of the language is visible: declare a value, bind it to a name, and use that name in a useful action. As the script grows, variables, functions, conditions, and collections appear in place of simple lines, but the style remains the same — code should keep a direct meaning.
+The script declares a value, binds it to a name, and passes an expression to `print`. More complex scripts use the same building blocks: declarations, expressions, functions, control-flow statements, collections, and imports.
 
-## Lexical Structure
+## Source structure and identifiers
 
-Source text in OzvyxScript consists of identifiers, literals, operators, delimiters, and keywords. The language lexicon is designed so that constructs are easy to read and do not require rare symbols for basic operations. Variable and function names should be meaningful, and syntactic elements should visually separate one construct from another.
+A source file consists of identifiers, literals, operators, delimiters, comments, and keywords. An identifier starts with a letter or underscore and may contain letters, digits, and underscores. Names such as `userName`, `item_count`, and `formatDate` are valid.
 
-## Identifiers
+Prefer names that describe purpose. `count` is more useful than `c`, and `formatDate` is more informative than `doIt`. Clear names reduce the amount of explanation needed around a script.
 
-Identifiers are used for names of variables, functions, modules, and other entities. A name must start with a letter or underscore and may contain letters, digits, and underscores. This format is familiar to most developers and works well with automated code processing tools.
+For the authoritative grammar and operator precedence, see the [Syntax Reference](07-syntax-reference.md). The overview is explanatory; it does not replace that reference.
 
-It is recommended to choose names that describe the purpose of the object. The name `count` is better than the faceless `c`, `userName` is better than the abbreviation `un`, and `formatDate` is better than the abstract `doIt`. The clearer the names, the less effort is required to understand the script. This is especially important in documentation and examples, where the reader quickly forms a first impression of the language.
+## Values and data types
 
-## Data Types
+The runtime works with the following main value categories:
 
-The type system in OzvyxScript relies on basic value categories: numbers, strings, booleans, lists, dictionaries, and special absence values. This set covers most scripting tasks and provides convenient work with text, numbers, collections, and computation results.
+| Type | Meaning |
+|---|---|
+| `Int` | An integer-valued number. |
+| `Float` | A numeric value; JavaScript represents both integer-valued and fractional numbers with `number`. |
+| `Text` | A string. |
+| `Bool` | `true` or `false`. |
+| `Null` | The explicit absence value `null`. |
+| `List` | An ordered collection. |
+| `Map` | A string-keyed dictionary. |
+| `Function` | A callable language or built-in function. |
+| `Record` | A value with a fixed set of named fields. |
+| `Choice` | A value belonging to one of a declared set of variants. |
+| `Maybe` | A value represented by `some(...)` or `none`. |
+| `Outcome` | A result represented by `ok(...)` or `fail(...)`. |
 
-Numbers are used for arithmetic, indexes, counters, and measurements. Strings are used for text, messages, file names, and data obtained from external sources. Booleans are needed for conditions and checks. Lists are convenient for ordered sequences, and dictionaries — for key-value pairs when fast access by name is needed.
+The language provides functions such as `type`, `is_int`, `is_float`, `is_text`, `is_bool`, `is_null`, `is_list`, and `is_map` for basic inspection. Because the runtime uses JavaScript numbers, `is_float` identifies fractional numeric values; a literal such as `2.0` is represented as the same number as `2`.
 
-## Working with Values
+## Variables and scopes
 
-Every value in a program has a meaning determined by its context of use. The same number can be a counter, an index, an identifier, or a computation result. Therefore, in the language, not only the magnitude itself matters but also the place where it appears. The same applies to strings: a string can be a message text, a path, a dictionary key, or part of a template.
+`let` declares a mutable binding and `const` declares a binding that cannot be reassigned. Names are resolved through the current environment and then its parent environments. Function bodies and blocks create local scopes, so temporary values do not need to be placed in the global scope.
 
-This approach allows writing compact code without excessive formalization. At the same time, the script author retains responsibility for correct data interpretation. The language provides convenient mechanisms for storing and passing values, but the logic of using those values is described explicitly in the program.
-
-## Variables and Scopes
-
-Variables allow saving computation results and using them later. A variable declaration binds a name to a value. After that, the name can be used in expressions, function arguments, and conditions. This mechanism makes code reusable and eliminates repeated computation of the same values.
-
-Scopes define where a name is available for reading and modification. The global scope is visible throughout the script; local scopes are created by functions and blocks. This allows splitting a program into independent parts. Good practice is to keep variables as close as possible to the place of their use and not make values global if they are needed only inside one function.
+Keep a value close to the code that uses it. Use globals only for state that is intentionally shared across the whole script or supplied by the host application.
 
 ## Functions
 
-Functions are the primary way to structure logic. A function accepts arguments, executes a body, and returns a result. It allows naming a repeating action and calling it in different places of the program. This reduces duplication, simplifies bug fixing, and makes script behavior more predictable.
-
-Example of a function:
+Functions are the primary unit for reusable behavior:
 
 ```ozvx
-fn greet(name) {
+fn greet(name = "developer") {
   return "Hello, " + name
 }
 
+print(greet())
 print(greet("Ozvyx"))
 ```
 
-A function is useful when it has one clear responsibility. If a function does too many things, it should be split into several smaller ones. This style helps read code and quickly find the place where a specific decision is made.
+Arguments are positional. The interpreter validates the number of supplied arguments before evaluating their expressions. Parameters with default expressions may be omitted when positional binding remains unambiguous. The exact rule is documented in the [Syntax Reference](07-syntax-reference.md#functions).
 
-## Control Flow Constructs
+A function without an explicit `return` produces `null`. See [Practical Practices](04-practices.md) for recommendations on keeping functions focused.
 
-Control flow constructs allow changing the execution order of a program. Conditions choose a behavior branch based on data. Loops repeat actions over sequence elements or until a desired result is reached. Returning from a function completes the current call and passes the result outward.
+## Control flow
 
-Conditions should be simple to read. If a check becomes too long, it is better to extract it into a variable or a function with a meaningful name. Then the main program logic remains as short statements, and the details of the check are hidden behind a meaningful name. This is especially important in scripts where checking data presence, value format, and environment state is frequent.
+`if` and `else` select a branch. `until`, `for`, and `repeat` provide loops. `break` exits the nearest supported loop or `switch`; `continue` advances to the next loop iteration. `return` exits the current function.
+
+Conditions use OzvyxScript truthiness rules. Refer to the [Language Guide](05-language.md) and [Syntax Reference](07-syntax-reference.md) for exact behavior and forms.
 
 ## Collections
 
-Lists and dictionaries provide the ability to work with sets of values. A list stores elements in a defined order and allows access by index. A dictionary stores key-value pairs and is convenient where access is needed by name rather than by numeric position. Together, these structures cover a significant part of data processing tasks.
+A `List` stores an ordered sequence and supports indexing and list methods. A `Map` stores key-value pairs and supports index access, member access, and helper functions from the `map` module. Lists and maps can be passed to functions and used with the standard library.
 
-Collections work well with functions. A function can accept a list, transform its elements, filter values, and return a new result. This style makes code compact and expressive. At the same time, it is important to maintain predictability: it is better to modify data explicitly than to hide modifications deep inside side-effect calls.
+Records provide named fields with a fixed declaration. Record fields are immutable after construction. Choices model a value that can take one of several named variants; `switch` can destructure a choice value using pattern matching.
 
-## Integration with JavaScript and TypeScript
+## JavaScript and TypeScript integration
 
-OzvyxScript is designed to interact with the JavaScript and TypeScript ecosystem. This means it can be used as a scripting layer inside applications, launched from a Node.js environment, and connected to build tools. This approach allows applying the language where JavaScript infrastructure already exists.
+The package exposes `run`, `check`, `Lexer`, `Parser`, and `Interpreter` from its entry point. A host can execute a source string directly or create an interpreter instance, seed its global environment with `setVariable`, run source, and read values with `getVariable`.
 
-Integration is useful in several scenarios. The first scenario is embedding executable scripts into an application. The second is automating builds and service tasks. The third is using the language as an intermediate layer between a user's description of an action and the actual execution of the operation in the application. In all cases, it is important to maintain clean boundaries between the script and external code.
+```js
+import { Interpreter, run, check } from "ozvyxscript";
 
-## Security
+check('print("syntax is valid")');
+const answer = run("let value = 40 + 2\nvalue");
 
-A scripting language executed inside an application must consider security questions. A program should not gain access to data and operations it does not need. Access separation, control of built-in functions, and careful work with external resources are mandatory parts of designing an execution environment.
+const interpreter = new Interpreter({ file: "embedded.ozvx" });
+interpreter.setVariable("hostName", "Node.js");
+interpreter.run('print("Hello from " + hostName)');
+```
 
-Security is also related to predictability. Code should execute the same way with the same input data, and potentially dangerous actions should be explicitly expressed. This reduces the risk of accidental modification of important data and simplifies incident investigation if something goes wrong during execution.
+The host API accepts JavaScript primitive values supported by the language. `undefined` is rejected; use `null` to represent an absent value. The interpreter's internal list, map, record, choice, and result representations are runtime values, not arbitrary JavaScript objects.
+
+See [Extending and Embedding](11-extending.md) for the integration API and capability boundaries.
+
+## Security considerations
+
+The interpreter is not a sandbox. The standard-library `io` module can read, write, append, and remove files; the `env` module can read and modify process environment variables. These capabilities are useful for trusted automation but must be considered when executing scripts supplied by other users.
+
+An embedding application should control which capabilities are made available. Do not execute untrusted source with unrestricted filesystem or environment access.
 
 ## Performance
 
-For a scripting language, performance consists of several factors: startup speed, efficiency of basic operations, the cost of parsing source text, and memory management convenience. In most practical scenarios, fast startup and low latency to obtaining a result matter more than peak speed of long computations.
+Performance depends on source parsing, interpreter dispatch, function-call depth, and the size of the data being processed. OzvyxScript is designed for short-to-medium automation scripts and prototyping, not as a high-throughput numeric runtime.
 
-Therefore, optimization in OzvyxScript should target short scenarios, frequent calls, and simple operations. If a script works with large data, its structure should be transparent: unnecessary object copying, hidden loops, and tangled calls increase execution time and complicate diagnostics. Simple code often turns out faster than complex code with non-obvious overhead.
+Prefer clear loops and focused functions. Avoid unnecessary copying of large collections, and use native JavaScript in the host application for workloads that require specialized performance or libraries.
 
-## Tools and Environment
+## Tooling and documentation
 
-A language does not exist by itself but within an environment. The environment includes the interpreter, command line, files, environment variables, and launch tools. The more smoothly these parts work, the more pleasant it is to use the language in everyday tasks. Therefore, unified naming rules, stable repository structure, and predictable command behavior are of great importance.
+The repository includes a CLI with `run` and `check` commands, executable examples, language fixtures, runtime regression tests, and a project check script. `npm test` runs the complete verification sequence. There is no transpilation or bundling step: `npm run build` performs project checks.
 
-In the context of GitHub Pages, the documentation environment also matters. The site should open without a Jekyll build, correctly serve Russian and English sections, and be suitable for quick updates. For this, an `index.html` file is used at the repository root, and a `.nojekyll` service file disables unnecessary processing by Pages.
+The documentation is divided into 14 chapters in `English-Docs/` and `Russian-Docs/`. The GitHub Pages landing page is `index.html`; `.nojekyll` tells Pages to serve the repository files without Jekyll processing.
 
-## Documentation
-
-Documentation is part of the language. It should be written so that the reader can quickly understand the project purpose, install the environment, and move to their first programs. Good documentation does not overload with details at the start but provides enough information for a confident beginning.
-
-Russian documentation is in the `Russian-Docs` folder, English — in the `English-Docs` folder. Each document has a clear topic: overview, installation, quickstart, and further sections. This allows the reader to choose the desired level of immersion and not read the entire volume sequentially if only a specific answer is needed.
+Start with the [Installation Guide](02-installation.md) and [Quickstart](03-quickstart.md), then use the [Standard Library](08-standard-library.md), [Errors](09-errors.md), and [FAQ](12-faq.md) as references.
 
 ## Terminology
 
-For consistency, the following terms are used:
+- **Script** — a program written in OzvyxScript.
+- **Interpreter** — the component that parses and executes a program.
+- **Expression** — a construct that produces a value.
+- **Declaration** — a construct that introduces a name or type.
+- **Function** — a named callable block of logic.
+- **Module** — a file or standard-library namespace that groups related exports.
+- **Environment** — the set of bindings visible at a point during execution.
+- **Scope** — the part of a program in which a name is available.
+- **Value** — data produced by an expression or stored in a binding.
+- **Collection** — a structure that stores multiple values, such as a list or map.
 
-- script — a program in OzvyxScript;
-- interpreter — the component that parses and executes code;
-- expression — a construct that returns a value;
-- declaration — a construct that introduces a name or entity;
-- function — a named block of logic with the ability to be called;
-- module — a logically connected part of a program or library;
-- environment — the execution context, including variables and available functions;
-- scope — the part of a program where a name is available for use;
-- value — data stored in a variable or returned by an expression;
-- collection — a structure that stores multiple values in one object.
+## Related documentation
 
-This terminology is applied in all project documents and should be preserved when translating to English. A unified dictionary reduces the risk of misunderstanding and makes the documentation professional and consistent.
+[Quickstart](03-quickstart.md) · [Syntax reference](07-syntax-reference.md) · [Changelog](13-changelog.md)

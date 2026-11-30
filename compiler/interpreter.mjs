@@ -50,13 +50,56 @@ export class Interpreter {
     this.globalEnv = new Environment();
     this.exports = new Map();
     this.moduleCache = new Map();
+    this.moduleLoading = new Set();
+    this.callStack = [];
     createBuiltins(this);
   }
 
+  /** Define a value supplied by the embedding JavaScript application. */
+  setVariable(name, value, isConst = false) {
+    if (typeof name !== 'string' || !/^[A-Za-z_][A-Za-z0-9_]*$/.test(name)) {
+      throw new TypeError('Variable names must be valid OzvyxScript identifiers');
+    }
+    if (value === undefined) {
+      throw new TypeError('Use null instead of undefined in OzvyxScript globals');
+    }
+    this.globalEnv.define(name, value, isConst);
+    return this;
+  }
+
+  /** Read a value from the global OzvyxScript environment. */
+  getVariable(name) {
+    return this.globalEnv.get(name, null, this.file);
+  }
+
   run(program) {
+    // Accept source text as a convenience for embedders while keeping the AST
+    // entry point used internally and by advanced integrations.
+    if (typeof program === 'string') {
+      const lexer = new Lexer(program, this.file);
+      const parser = new Parser(lexer.tokenize(), this.file);
+      program = parser.parse();
+    }
+    if (!program || program.type !== 'Program' || !Array.isArray(program.body)) {
+      throw new TypeError('Interpreter.run expects OzvyxScript source text or a Program AST');
+    }
+
     let result = null;
-    for (const stmt of program.body) {
-      result = this.execute(stmt, this.globalEnv);
+    try {
+      for (const stmt of program.body) {
+        result = this.execute(stmt, this.globalEnv);
+      }
+    } catch (error) {
+      if (error instanceof ReturnSignal) {
+        throw new OzvyxError('Оператор return можно использовать только внутри функции', error.line, this.file);
+      }
+      if (error instanceof BreakSignal) {
+        throw new OzvyxError('Оператор break можно использовать только внутри цикла или switch', error.line, this.file);
+      }
+      if (error instanceof ContinueSignal) {
+        throw new OzvyxError('Оператор continue можно использовать только внутри цикла', error.line, this.file);
+      }
+      throw error;
     }
     return result;
   }
@@ -72,11 +115,11 @@ export class Interpreter {
       case 'UntilStatement': return this.execUntil(node, env);
       case 'ForStatement': return this.execFor(node, env);
       case 'RepeatStatement': return this.execRepeat(node, env);
-      case 'BreakStatement': throw new BreakSignal();
-      case 'ContinueStatement': throw new ContinueSignal();
+      case 'BreakStatement': throw new BreakSignal(node.line);
+      case 'ContinueStatement': throw new ContinueSignal(node.line);
       case 'ReturnStatement': {
         const value = node.value ? this.evaluate(node.value, env) : null;
-        throw new ReturnSignal(value);
+        throw new ReturnSignal(value, node.line);
       }
       case 'ImportStatement': return this.execImport(node, env);
       case 'ExportDeclaration': return this.execExport(node, env);
@@ -111,7 +154,9 @@ export class Interpreter {
       params: node.params,
       defaults: node.defaults,
       body: node.body,
-      closure: env
+      closure: env,
+      file: this.file,
+      basePath: this.basePath
     };
     env.define(node.name, fn);
     return fn;
@@ -180,21 +225,24 @@ export class Interpreter {
       while (true) {
         try {
           this.execute(node.body, env);
-        } catch (e) {
-          if (e instanceof BreakSignal) break;
-          if (e instanceof ContinueSignal) continue;
-          throw e;
+        } catch (error) {
+          if (error instanceof BreakSignal) break;
+          if (error instanceof ContinueSignal) continue;
+          throw error;
         }
       }
     } else {
-      const n = this.evaluate(node.count, env);
-      for (let i = 0; i < n; i++) {
+      const count = this.evaluate(node.count, env);
+      if (typeof count !== 'number' || !Number.isInteger(count) || count < 0) {
+        throw new OzvyxError('Количество повторений должно быть неотрицательным целым числом', node.line, this.file);
+      }
+      for (let index = 0; index < count; index++) {
         try {
           this.execute(node.body, env);
-        } catch (e) {
-          if (e instanceof BreakSignal) break;
-          if (e instanceof ContinueSignal) continue;
-          throw e;
+        } catch (error) {
+          if (error instanceof BreakSignal) break;
+          if (error instanceof ContinueSignal) continue;
+          throw error;
         }
       }
     }
@@ -212,7 +260,7 @@ export class Interpreter {
       const fullPath = path.resolve(this.basePath, filePath);
       if (fs.existsSync(fullPath)) {
         const moduleExports = this.loadModule(fullPath, filePath);
-        const modData = {};
+        const modData = Object.create(null);
         for (const [name, value] of moduleExports) {
           modData[name] = value;
         }
@@ -236,12 +284,15 @@ export class Interpreter {
   }
 
   loadModule(fullPath, displayPath) {
-    const cacheKey = fullPath;
+    const cacheKey = path.resolve(fullPath);
     if (this.moduleCache.has(cacheKey)) {
       return this.moduleCache.get(cacheKey);
     }
+    if (this.moduleLoading.has(cacheKey)) {
+      throw new OzvyxError(`Обнаружен циклический импорт модуля "${displayPath}"`, null, this.file);
+    }
 
-    const source = fs.readFileSync(fullPath, 'utf-8');
+    const source = fs.readFileSync(cacheKey, 'utf-8');
     const lexer = new Lexer(source, displayPath);
     const tokens = lexer.tokenize();
     const parser = new Parser(tokens, displayPath);
@@ -252,23 +303,38 @@ export class Interpreter {
     const savedBasePath = this.basePath;
     const savedFile = this.file;
 
+    this.moduleLoading.add(cacheKey);
     this.exports = new Map();
-    this.basePath = path.dirname(fullPath);
+    this.basePath = path.dirname(cacheKey);
     this.file = displayPath;
 
     try {
-      for (const stmt of ast.body) {
-        this.execute(stmt, moduleEnv);
+      try {
+        for (const stmt of ast.body) {
+          this.execute(stmt, moduleEnv);
+        }
+      } catch (error) {
+        if (error instanceof ReturnSignal) {
+          throw new OzvyxError('Оператор return можно использовать только внутри функции', error.line, displayPath);
+        }
+        if (error instanceof BreakSignal) {
+          throw new OzvyxError('Оператор break можно использовать только внутри цикла или switch', error.line, displayPath);
+        }
+        if (error instanceof ContinueSignal) {
+          throw new OzvyxError('Оператор continue можно использовать только внутри цикла', error.line, displayPath);
+        }
+        throw error;
       }
-    } finally {
       const moduleExports = this.exports;
+      this.moduleCache.set(cacheKey, moduleExports);
+      return moduleExports;
+    } finally {
+      // Restore interpreter context even when parsing or module execution fails.
       this.exports = savedExports;
       this.basePath = savedBasePath;
       this.file = savedFile;
-      this.moduleCache.set(cacheKey, moduleExports);
+      this.moduleLoading.delete(cacheKey);
     }
-
-    return this.moduleCache.get(cacheKey);
   }
 
   execExport(node, env) {
@@ -311,29 +377,31 @@ export class Interpreter {
   execChoice(node, env) {
     const choiceType = { kind: 'choiceType', name: node.name, variants: node.variants };
     env.define(node.name, choiceType);
-    if (node.exported) {
-      this.exports.set(node.name, choiceType);
-    }
+    if (node.exported) this.exports.set(node.name, choiceType);
+
     for (const variant of node.variants) {
-if (variant.types.length === 0) {
-const choiceValue = { kind: 'choice', choiceName: node.name, variant: variant.name, values: [] };
-env.define(variant.name, choiceValue);
-if (node.exported) {
-this.exports.set(variant.name, choiceValue);
-}
-continue;
-}
-const ctor = {
-kind: 'choiceConstructor',
-choiceName: node.name,
-variant: variant.name,
-arity: variant.types.length
-};
-env.define(variant.name, ctor);
-if (node.exported) {
-this.exports.set(variant.name, ctor);
-}
-}
+      if (variant.types.length === 0) {
+        const choiceValue = {
+          kind: 'choice',
+          choiceName: node.name,
+          variant: variant.name,
+          values: []
+        };
+        env.define(variant.name, choiceValue);
+        if (node.exported) this.exports.set(variant.name, choiceValue);
+        continue;
+      }
+
+      const constructor = {
+        kind: 'choiceConstructor',
+        choiceName: node.name,
+        variant: variant.name,
+        arity: variant.types.length,
+        types: variant.types
+      };
+      env.define(variant.name, constructor);
+      if (node.exported) this.exports.set(variant.name, constructor);
+    }
   }
 
   execSwitch(node, env) {
@@ -386,25 +454,28 @@ this.exports.set(variant.name, ctor);
       }
       case 'ConstructorPattern': {
         if (pattern.name === 'some') {
-          if (value && value.kind === 'some') {
+          if (pattern.bindings.length === 1 && value && value.kind === 'some') {
             return { [pattern.bindings[0]]: value.value };
           }
           return null;
         }
         if (pattern.name === 'ok') {
-          if (value && value.kind === 'ok') {
+          if (pattern.bindings.length === 1 && value && value.kind === 'ok') {
             return { [pattern.bindings[0]]: value.value };
           }
           return null;
         }
         if (pattern.name === 'fail') {
-          if (value && value.kind === 'fail') {
+          if (pattern.bindings.length === 1 && value && value.kind === 'fail') {
             return { [pattern.bindings[0]]: value.error };
           }
           return null;
         }
-        if (value && value.kind === 'choice' && value.variant === pattern.name) {
-          const bindings = {};
+        if (
+          value && value.kind === 'choice' && value.variant === pattern.name &&
+          value.values.length === pattern.bindings.length
+        ) {
+          const bindings = Object.create(null);
           for (let i = 0; i < pattern.bindings.length; i++) {
             bindings[pattern.bindings[i]] = value.values[i];
           }
@@ -445,26 +516,56 @@ this.exports.set(variant.name, ctor);
   }
 
   evalBinaryOp(op, left, right, line) {
+    const bothNumbers = typeof left === 'number' && typeof right === 'number';
+    const bothStrings = typeof left === 'string' && typeof right === 'string';
+
     switch (op) {
       case '+':
-        if (typeof left === 'string' || typeof right === 'string') {
+        if (bothNumbers) return left + right;
+        if (
+          (typeof left === 'string' || typeof right === 'string') &&
+          ['string', 'number'].includes(typeof left) &&
+          ['string', 'number'].includes(typeof right)
+        ) {
           return this.toString(left) + this.toString(right);
         }
-        return left + right;
-      case '-': return left - right;
-      case '*': return left * right;
+        throw new OzvyxError(
+          `Оператор + применим к двум числам или к строке и числу; получены ${this.typeName(left)} и ${this.typeName(right)}`,
+          line, this.file
+        );
+      case '-':
+      case '*':
       case '/':
-        if (right === 0) throw new OzvyxError('Деление на ноль', line, this.file);
-        return left / right;
       case '%':
-        if (right === 0) throw new OzvyxError('Деление на ноль', line, this.file);
+        if (!bothNumbers) {
+          throw new OzvyxError(
+            `Оператор ${op} требует числовые операнды; получены ${this.typeName(left)} и ${this.typeName(right)}`,
+            line, this.file
+          );
+        }
+        if ((op === '/' || op === '%') && right === 0) {
+          throw new OzvyxError('Деление на ноль', line, this.file);
+        }
+        if (op === '-') return left - right;
+        if (op === '*') return left * right;
+        if (op === '/') return left / right;
         return left % right;
       case '==': return this.isEqual(left, right);
       case '!=': return !this.isEqual(left, right);
-      case '<': return left < right;
-      case '>': return left > right;
-      case '<=': return left <= right;
-      case '>=': return left >= right;
+      case '<':
+      case '>':
+      case '<=':
+      case '>=':
+        if (!bothNumbers && !bothStrings) {
+          throw new OzvyxError(
+            `Оператор ${op} требует два числа или две строки; получены ${this.typeName(left)} и ${this.typeName(right)}`,
+            line, this.file
+          );
+        }
+        if (op === '<') return left < right;
+        if (op === '>') return left > right;
+        if (op === '<=') return left <= right;
+        return left >= right;
       default: throw new OzvyxError(`Неизвестный оператор: ${op}`, line, this.file);
     }
   }
@@ -485,43 +586,90 @@ this.exports.set(variant.name, ctor);
   evalUnary(node, env) {
     const operand = this.evaluate(node.operand, env);
     if (node.operator === '!') return !this.isTruthy(operand);
-    if (node.operator === '-') return -operand;
+    if (node.operator === '-') {
+      if (typeof operand !== 'number') {
+        throw new OzvyxError(`Унарный оператор - требует число; получен ${this.typeName(operand)}`, node.line, this.file);
+      }
+      return -operand;
+    }
     return null;
   }
 
   evalAssignment(node, env) {
-    const value = this.evaluate(node.value, env);
-    let newValue;
-
-    if (node.operator === '=') {
-      newValue = value;
-    } else {
-      const current = this.evaluate(node.target, env);
-      const op = node.operator[0];
-      newValue = this.evalBinaryOp(op, current, value, node.line);
+    const target = node.target;
+    if (!['Identifier', 'IndexExpression', 'MemberExpression'].includes(target.type)) {
+      throw new OzvyxError(
+        'Слева от оператора присваивания должна находиться переменная, индекс или поле словаря',
+        node.line, this.file
+      );
     }
 
-    if (node.target.type === 'Identifier') {
-      env.set(node.target.name, newValue, node.line, this.file);
-    } else if (node.target.type === 'IndexExpression') {
-      const obj = this.evaluate(node.target.object, env);
-      const index = this.evaluate(node.target.index, env);
-      if (obj.kind === 'list') {
-        obj.items[index] = newValue;
-      } else if (obj.kind === 'map') {
-        obj.data[index] = newValue;
+    // Resolve an l-value once. Its object/index expressions may have side effects.
+    let reference;
+    let currentValue;
+    if (target.type === 'Identifier') {
+      reference = { type: 'identifier', name: target.name };
+      if (node.operator !== '=') currentValue = env.get(target.name, target.line ?? node.line, this.file);
+    } else if (target.type === 'IndexExpression') {
+      const object = this.evaluate(target.object, env);
+      const index = this.evaluate(target.index, env);
+      if (object && object.kind === 'list') {
+        if (!Number.isInteger(index) || index < 0 || index >= object.items.length) {
+          throw new OzvyxError(
+            `Индекс ${index} выходит за границы списка (длина: ${object.items.length})`,
+            node.line, this.file
+          );
+        }
+        reference = { type: 'list-index', object, index };
+        if (node.operator !== '=') currentValue = object.items[index];
+      } else if (object && object.kind === 'map') {
+        reference = { type: 'map-index', object, index };
+        if (node.operator !== '=') {
+          if (!Object.hasOwn(object.data, index)) {
+            throw new OzvyxError(`Ключ "${index}" не найден в словаре`, node.line, this.file);
+          }
+          currentValue = object.data[index];
+        }
       } else {
         throw new OzvyxError('Индексация применима только к спискам и словарям', node.line, this.file);
       }
-    } else if (node.target.type === 'MemberExpression') {
-      const obj = this.evaluate(node.target.object, env);
-      if (obj.kind === 'map') {
-        obj.data[node.target.property] = newValue;
-      } else if (obj.kind === 'record') {
+    } else {
+      const object = this.evaluate(target.object, env);
+      if (object && object.kind === 'map') {
+        reference = { type: 'map-member', object, property: target.property };
+        if (node.operator !== '=') {
+          if (!Object.hasOwn(object.data, target.property)) {
+            throw new OzvyxError(`Ключ "${target.property}" не найден в словаре`, node.line, this.file);
+          }
+          currentValue = object.data[target.property];
+        }
+      } else if (object && object.kind === 'record') {
         throw new OzvyxError('Поля записей неизменяемы', node.line, this.file);
       } else {
-        throw new OzvyxError('Присваивание полю не поддерживается', node.line, this.file);
+        throw new OzvyxError('Присваивание полю поддерживается только для словарей', node.line, this.file);
       }
+    }
+
+    const rightValue = this.evaluate(node.value, env);
+    const newValue = node.operator === '='
+      ? rightValue
+      : this.evalBinaryOp(node.operator[0], currentValue, rightValue, node.line);
+
+    switch (reference.type) {
+      case 'identifier':
+        env.set(reference.name, newValue, node.line, this.file);
+        break;
+      case 'list-index':
+        reference.object.items[reference.index] = newValue;
+        break;
+      case 'map-index':
+        reference.object.data[reference.index] = newValue;
+        break;
+      case 'map-member':
+        reference.object.data[reference.property] = newValue;
+        break;
+      default:
+        throw new OzvyxError('Недопустимая цель присваивания', node.line, this.file);
     }
 
     return newValue;
@@ -529,43 +677,119 @@ this.exports.set(variant.name, ctor);
 
   evalCall(node, env) {
     let callee;
+
     if (node.callee.type === 'MemberExpression') {
+      // Evaluate the receiver exactly once. Re-evaluating it while resolving the
+      // member could duplicate side effects in expressions such as makeMap().fn().
       const obj = this.evaluate(node.callee.object, env);
       const prop = node.callee.property;
+
       // Module function call: map.has(d, "a"), text.upper("x"), etc.
-      if (obj && obj.kind === 'map' && prop in obj.data) {
-        const fn = obj.data[prop];
-        if (fn && (fn.kind === 'builtin' || fn.kind === 'function')) {
-          const args = node.args.map(a => this.evaluate(a, env));
-          return this.callValue(fn, args, node.line);
+      if (obj && obj.kind === 'map' && Object.hasOwn(obj.data, prop)) {
+        const member = obj.data[prop];
+        if (this.isCallable(member)) {
+          this.validateCallArity(member, node.args.length, node.line);
+          const args = node.args.map(argument => this.evaluate(argument, env));
+          return this.callValue(member, args, node.line);
         }
       }
-      // List methods: items.push(x), items.pop(), items.remove_at(i)
+
+      // List methods: items.push(x), items.pop(), items.remove_at(i).
       if (obj && obj.kind === 'list' && ['push', 'pop', 'remove_at'].includes(prop)) {
-        return this.evalMethodCall(node, env);
+        return this.evalMethodCall(node, env, obj);
       }
-      // Map methods: user.has("k"), user.get("k"), user.set("k",v), user.remove("k")
+
+      // Map methods: user.has("k"), user.get("k"), user.set("k", v), user.remove("k").
       if (obj && obj.kind === 'map' && ['has', 'get', 'set', 'remove'].includes(prop)) {
-        return this.evalMethodCall(node, env);
+        return this.evalMethodCall(node, env, obj);
       }
-      callee = this.evalMember(node.callee, env);
+
+      callee = this.readMember(obj, prop, node.callee);
     } else {
       callee = this.evaluate(node.callee, env);
     }
-    const args = node.args.map(a => this.evaluate(a, env));
+
+    // Reject non-callable values and invalid arity before evaluating arguments.
+    // This prevents side effects in argument expressions for an invalid call.
+    if (!this.isCallable(callee)) {
+      throw new OzvyxError('Значение не является функцией', node.line, this.file);
+    }
+    this.validateCallArity(callee, node.args.length, node.line);
+    const args = node.args.map(argument => this.evaluate(argument, env));
     return this.callValue(callee, args, node.line);
   }
 
-  evalMethodCall(node, env) {
-    const obj = this.evaluate(node.callee.object, env);
+  isCallable(value) {
+    return Boolean(value && (
+      value.kind === 'builtin' ||
+      value.kind === 'function' ||
+      value.kind === 'choiceConstructor'
+    ));
+  }
+
+  getFunctionArity(fn) {
+    const params = Array.isArray(fn.params) ? fn.params : [];
+    const defaults = Array.isArray(fn.defaults) ? fn.defaults : [];
+    let min = 0;
+
+    // Positional arguments bind from left to right. Therefore, a required
+    // parameter after an optional one still requires every preceding slot.
+    for (let index = 0; index < params.length; index++) {
+      if (defaults[index] == null) min = index + 1;
+    }
+
+    return { min, max: params.length };
+  }
+
+  formatExpectedArity(min, max) {
+    if (min === max) return `${max} аргумента(ов)`;
+    if (max === Infinity) return `не менее ${min} аргумента(ов)`;
+    return `от ${min} до ${max} аргументов`;
+  }
+
+  validateCallArity(fn, actual, line = null) {
+    if (fn.kind === 'function') {
+      const { min, max } = this.getFunctionArity(fn);
+      if (actual < min || actual > max) {
+        throw new OzvyxError(
+          `Функция "${fn.name}" ожидает ${this.formatExpectedArity(min, max)}, но получила ${actual}`,
+          line, this.file
+        );
+      }
+    } else if (fn.kind === 'builtin') {
+      const min = Number.isInteger(fn.minArgs) ? fn.minArgs : 0;
+      const max = typeof fn.maxArgs === 'number' ? fn.maxArgs : Infinity;
+      if (actual < min || actual > max) {
+        throw new OzvyxError(
+          `Встроенная функция "${fn.name}" ожидает ${this.formatExpectedArity(min, max)}, но получила ${actual}`,
+          line, this.file
+        );
+      }
+    } else if (fn.kind === 'choiceConstructor' && actual !== fn.arity) {
+      throw new OzvyxError(
+        `Конструктор варианта "${fn.variant}" ожидает ${fn.arity} аргумента(ов), но получил ${actual}`,
+        line, this.file
+      );
+    }
+  }
+
+  evalMethodCall(node, env, receiver = null) {
+    const obj = receiver ?? this.evaluate(node.callee.object, env);
     const method = node.callee.property;
-    const args = node.args.map(a => this.evaluate(a, env));
+    this.validateMethodArity(obj, method, node.args.length, node.line);
+    const args = node.args.map(argument => this.evaluate(argument, env));
 
     if (obj.kind === 'list') {
       switch (method) {
         case 'push': obj.items.push(args[0]); return null;
-        case 'pop': return obj.items.pop();
-        case 'remove_at': return obj.items.splice(args[0], 1)[0];
+        case 'pop': return obj.items.length > 0 ? obj.items.pop() : null;
+        case 'remove_at': {
+          const index = args[0];
+          if (!Number.isInteger(index) || index < 0 || index >= obj.items.length) {
+            throw new OzvyxError(`Индекс ${index} выходит за границы списка (длина: ${obj.items.length})`, node.line, this.file);
+          }
+          return obj.items.splice(index, 1)[0];
+        }
         default:
           throw new OzvyxError(`Неизвестный метод "${method}" списка`, node.line, this.file);
       }
@@ -573,10 +797,10 @@ this.exports.set(variant.name, ctor);
 
     if (obj.kind === 'map') {
       switch (method) {
-        case 'has': return args[0] in obj.data;
+        case 'has': return Object.hasOwn(obj.data, args[0]);
         case 'get': {
           const key = args[0];
-          if (key in obj.data) return obj.data[key];
+          if (Object.hasOwn(obj.data, key)) return obj.data[key];
           return args.length > 1 ? args[1] : null;
         }
         case 'set': obj.data[args[0]] = args[1]; return null;
@@ -589,67 +813,128 @@ this.exports.set(variant.name, ctor);
     throw new OzvyxError(`Вызов метода не применим к типу ${this.typeName(obj)}`, node.line, this.file);
   }
 
+  validateMethodArity(receiver, method, actual, line = null) {
+    const specs = receiver.kind === 'list'
+      ? { push: [1, 1], pop: [0, 0], remove_at: [1, 1] }
+      : { has: [1, 1], get: [1, 2], set: [2, 2], remove: [1, 1] };
+    const spec = specs[method];
+    if (!spec) return;
+    const [min, max] = spec;
+    if (actual < min || actual > max) {
+      throw new OzvyxError(
+        `Метод "${method}" ожидает ${this.formatExpectedArity(min, max)}, но получил ${actual}`,
+        line, this.file
+      );
+    }
+  }
+
   callValue(fn, args, line = null) {
+    if (!this.isCallable(fn)) {
+      throw new OzvyxError('Значение не является функцией', line, this.file);
+    }
+    this.validateCallArity(fn, args.length, line);
+
     if (fn.kind === 'builtin') {
-      return fn.fn(args, this);
+      this.callStack.push(fn.name);
+      try {
+        return fn.fn(args, this);
+      } catch (error) {
+        const languageError = error instanceof OzvyxError
+          ? error
+          : new OzvyxError(`Ошибка встроенной функции "${fn.name}": ${error.message}`, line, this.file);
+        if (languageError !== error) languageError.cause = error;
+        this.attachCallStack(languageError, line);
+        throw languageError;
+      } finally {
+        this.callStack.pop();
+      }
     }
 
     if (fn.kind === 'function') {
-      if (args.length > fn.params.length) {
-        throw new OzvyxError(
-          `Функция "${fn.name}" ожидает ${fn.params.length} аргумента(ов), но получила ${args.length}`,
-          line, this.file
-        );
-      }
-      const callEnv = new Environment(fn.closure);
-      for (let i = 0; i < fn.params.length; i++) {
-        let val;
-        if (i < args.length) {
-          val = args[i];
-        } else if (fn.defaults[i]) {
-          val = this.evaluate(fn.defaults[i], callEnv);
-        } else {
-          throw new OzvyxError(
-            `Функция "${fn.name}" ожидает ${fn.params.length} аргумента(ов), но получила ${args.length}`,
-            line, this.file
-          );
-        }
-        callEnv.define(fn.params[i], val);
-      }
+      this.callStack.push(fn.name);
+      const callerFile = this.file;
+      const callerBasePath = this.basePath;
+      this.file = fn.file || callerFile;
+      this.basePath = fn.basePath || callerBasePath;
       try {
-        for (const stmt of fn.body) {
-          this.execute(stmt, callEnv);
+        const callEnv = new Environment(fn.closure);
+        for (let i = 0; i < fn.params.length; i++) {
+          let val;
+          if (i < args.length) {
+            val = args[i];
+          } else if (fn.defaults && fn.defaults[i] != null) {
+            val = this.evaluate(fn.defaults[i], callEnv);
+          } else {
+            // Arity has already been validated. Keep this guard for malformed ASTs.
+            const { min, max } = this.getFunctionArity(fn);
+            throw new OzvyxError(
+              `Функция "${fn.name}" ожидает ${this.formatExpectedArity(min, max)}, но получила ${args.length}`,
+              line, this.file
+            );
+          }
+          callEnv.define(fn.params[i], val);
         }
-      } catch (e) {
-        if (e instanceof ReturnSignal) return e.value;
-        throw e;
+
+        try {
+          for (const stmt of fn.body) {
+            this.execute(stmt, callEnv);
+          }
+        } catch (error) {
+          if (error instanceof ReturnSignal) return error.value;
+          throw error;
+        }
+        return null;
+      } catch (error) {
+        this.attachCallStack(error, line);
+        throw error;
+      } finally {
+        this.file = callerFile;
+        this.basePath = callerBasePath;
+        this.callStack.pop();
       }
-      return null;
     }
 
     if (fn.kind === 'choiceConstructor') {
+      for (let index = 0; index < fn.types.length; index++) {
+        if (!this.matchesDeclaredType(args[index], fn.types[index])) {
+          throw new OzvyxError(
+            `Аргумент ${index + 1} конструктора "${fn.variant}" должен иметь тип ${fn.types[index]}, получен ${this.typeName(args[index])}`,
+            line, this.file
+          );
+        }
+      }
       return { kind: 'choice', choiceName: fn.choiceName, variant: fn.variant, values: args };
     }
 
     throw new OzvyxError('Значение не является функцией', line, this.file);
   }
 
+  attachCallStack(error, line = null) {
+    if (!(error instanceof OzvyxError)) return;
+    if (error.file == null) error.file = this.file;
+    if (error.line == null && line != null) error.line = line;
+    if (error.callStack.length === 0) error.callStack = [...this.callStack];
+  }
+
   evalMember(node, env) {
     const obj = this.evaluate(node.object, env);
+    return this.readMember(obj, node.property, node);
+  }
 
-    if (obj.kind === 'record') {
-      if (node.property in obj.fields) return obj.fields[node.property];
-      throw new OzvyxError(`Поле "${node.property}" не найдено в записи`, node.line, this.file);
+  readMember(obj, property, node) {
+    if (obj && obj.kind === 'record') {
+      if (Object.hasOwn(obj.fields, property)) return obj.fields[property];
+      throw new OzvyxError(`Поле "${property}" не найдено в записи`, node.line, this.file);
     }
 
-    if (obj.kind === 'map') {
-      if (node.property in obj.data) return obj.data[node.property];
-      throw new OzvyxError(`Ключ "${node.property}" не найден в словаре`, node.line, this.file);
+    if (obj && obj.kind === 'map') {
+      if (Object.hasOwn(obj.data, property)) return obj.data[property];
+      throw new OzvyxError(`Ключ "${property}" не найден в словаре`, node.line, this.file);
     }
 
-    if (obj.kind === 'list') {
-      if (node.property === 'length') return obj.items.length;
-      throw new OzvyxError(`Неизвестное свойство "${node.property}" списка`, node.line, this.file);
+    if (obj && obj.kind === 'list') {
+      if (property === 'length') return obj.items.length;
+      throw new OzvyxError(`Неизвестное свойство "${property}" списка`, node.line, this.file);
     }
 
     throw new OzvyxError(`Доступ к полю не применим к типу ${this.typeName(obj)}`, node.line, this.file);
@@ -659,8 +944,8 @@ this.exports.set(variant.name, ctor);
     const obj = this.evaluate(node.object, env);
     const index = this.evaluate(node.index, env);
 
-    if (obj.kind === 'list') {
-      if (index < 0 || index >= obj.items.length) {
+    if (obj && obj.kind === 'list') {
+      if (!Number.isInteger(index) || index < 0 || index >= obj.items.length) {
         throw new OzvyxError(
           `Индекс ${index} выходит за границы списка (длина: ${obj.items.length})`,
           node.line, this.file
@@ -669,8 +954,8 @@ this.exports.set(variant.name, ctor);
       return obj.items[index];
     }
 
-    if (obj.kind === 'map') {
-      if (!(index in obj.data)) {
+    if (obj && obj.kind === 'map') {
+      if (!Object.hasOwn(obj.data, index)) {
         throw new OzvyxError(`Ключ "${index}" не найден в словаре`, node.line, this.file);
       }
       return obj.data[index];
@@ -685,7 +970,7 @@ this.exports.set(variant.name, ctor);
   }
 
   evalMap(node, env) {
-    const data = {};
+    const data = Object.create(null);
     for (const pair of node.pairs) {
       const key = this.evaluate(pair.key, env);
       const value = this.evaluate(pair.value, env);
@@ -699,20 +984,57 @@ this.exports.set(variant.name, ctor);
     if (!recordType || recordType.kind !== 'recordType') {
       throw new OzvyxError(`"${node.name}" не является записью`, node.line, this.file);
     }
-    const fields = {};
+
+    const declaredFields = new Set(recordType.fields.map(field => field.name));
+    const fields = Object.create(null);
     for (const field of node.fields) {
-      fields[field.name] = this.evaluate(field.value, env);
+      if (!declaredFields.has(field.name)) {
+        throw new OzvyxError(`Неизвестное поле "${field.name}" в записи ${node.name}`, node.line, this.file);
+      }
+      if (Object.hasOwn(fields, field.name)) {
+        throw new OzvyxError(`Поле "${field.name}" повторяется в записи ${node.name}`, node.line, this.file);
+      }
+      const value = this.evaluate(field.value, env);
+      const fieldType = recordType.fields.find(definition => definition.name === field.name).type;
+      if (!this.matchesDeclaredType(value, fieldType)) {
+        throw new OzvyxError(
+          `Поле "${field.name}" записи ${node.name} должно иметь тип ${fieldType}, получен ${this.typeName(value)}`,
+          node.line, this.file
+        );
+      }
+      fields[field.name] = value;
     }
     for (const fieldDef of recordType.fields) {
-      if (!(fieldDef.name in fields)) {
+      if (!Object.hasOwn(fields, fieldDef.name)) {
         throw new OzvyxError(`Поле "${fieldDef.name}" отсутствует в записи ${node.name}`, node.line, this.file);
       }
     }
     return { kind: 'record', name: node.name, fields };
   }
 
+  matchesDeclaredType(value, expectedType) {
+    switch (expectedType) {
+      case 'Int': return typeof value === 'number' && Number.isInteger(value);
+      case 'Float': return typeof value === 'number';
+      case 'Text': return typeof value === 'string';
+      case 'Bool': return typeof value === 'boolean';
+      case 'Null': return value === null;
+      case 'List': return Boolean(value && value.kind === 'list');
+      case 'Map': return Boolean(value && value.kind === 'map');
+      case 'Function': return this.isCallable(value);
+      case 'Record': return Boolean(value && value.kind === 'record');
+      case 'Choice': return Boolean(value && value.kind === 'choice');
+      case 'Maybe': return Boolean(value && (value.kind === 'some' || value.kind === 'none'));
+      case 'Outcome': return Boolean(value && (value.kind === 'ok' || value.kind === 'fail'));
+      default:
+        if (value && value.kind === 'record') return value.name === expectedType;
+        if (value && value.kind === 'choice') return value.choiceName === expectedType;
+        return false;
+    }
+  }
+
   isTruthy(value) {
-    if (value === null) return false;
+    if (value === null || value === undefined) return false;
     if (typeof value === 'boolean') return value;
     if (typeof value === 'number') return value !== 0;
     if (typeof value === 'string') return value.length > 0;
@@ -723,7 +1045,7 @@ this.exports.set(variant.name, ctor);
   }
 
   typeName(value) {
-    if (value === null) return 'Null';
+    if (value === null || value === undefined) return 'Null';
     if (typeof value === 'number') return Number.isInteger(value) ? 'Int' : 'Float';
     if (typeof value === 'string') return 'Text';
     if (typeof value === 'boolean') return 'Bool';
@@ -793,7 +1115,7 @@ this.exports.set(variant.name, ctor);
       if (a.kind === 'ok' && b.kind === 'ok') return this.isEqual(a.value, b.value);
       if (a.kind === 'fail' && b.kind === 'fail') return this.isEqual(a.error, b.error);
       if (a.kind === 'choice' && b.kind === 'choice') {
-        if (a.variant !== b.variant) return false;
+        if (a.choiceName !== b.choiceName || a.variant !== b.variant) return false;
         if (a.values.length !== b.values.length) return false;
         for (let i = 0; i < a.values.length; i++) {
           if (!this.isEqual(a.values[i], b.values[i])) return false;

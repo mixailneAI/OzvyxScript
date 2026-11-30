@@ -1,0 +1,7 @@
+fn combine(left = 10, right = left + 5) {
+  return left + right
+}
+
+print(combine())
+print(combine(3))
+print(combine(3, 8))

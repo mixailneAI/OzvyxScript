@@ -1,0 +1,5 @@
+import { fromB } from "./cycle-b.ozvx"
+
+export fn fromA() {
+  return "A"
+}

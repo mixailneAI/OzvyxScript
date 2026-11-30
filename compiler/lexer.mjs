@@ -34,8 +34,8 @@ export class Lexer {
     return ch;
   }
 
-  addToken(type, value) {
-    this.tokens.push({ type, value, line: this.line });
+  addToken(type, value, line = this.line) {
+    this.tokens.push({ type, value, line });
   }
 
   isDigit(ch) { return ch >= '0' && ch <= '9'; }
@@ -59,8 +59,9 @@ export class Lexer {
       }
 
       if (ch === '\n') {
+        const line = this.line;
         this.advance();
-        this.addToken('NEWLINE', '\n');
+        this.addToken('NEWLINE', '\n', line);
         continue;
       }
 
@@ -94,6 +95,7 @@ export class Lexer {
   }
 
   readString() {
+    const startLine = this.line;
     this.advance();
     let result = '';
     while (this.peek() !== '"') {
@@ -113,7 +115,7 @@ export class Lexer {
       }
     }
     this.advance();
-    this.addToken('STRING', result);
+    this.addToken('STRING', result, startLine);
   }
 
   readIdentifier() {

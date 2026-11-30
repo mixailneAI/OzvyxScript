@@ -12,8 +12,16 @@ for u in users {
   print("  " + u["name"] + ", age " + str(u["age"]))
 }
 
-let names = list.map(users, fn(u) { return u["name"] })
+fn get_user_name(user) {
+  return user["name"]
+}
+
+let names = list.map(users, get_user_name)
 print("Names: " + str(names))
 
-let ages = list.map(users, fn(u) { return u["age"] })
+fn get_user_age(user) {
+  return user["age"]
+}
+
+let ages = list.map(users, get_user_age)
 print("Average age: " + str(list.sum(ages) / len(ages)))

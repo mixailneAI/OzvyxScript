@@ -1,8 +1,10 @@
 import fs from 'fs';
 import path from 'path';
+import { fileURLToPath } from 'node:url';
 import { run } from '../compiler/index.mjs';
 
-const casesDir = 'tests/cases';
+const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const casesDir = path.join(projectRoot, 'tests', 'cases');
 
 if (!fs.existsSync(casesDir)) {
   console.error('Папка tests/cases не найдена');
