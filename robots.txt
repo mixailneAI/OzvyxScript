@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mixailneai.github.io/OzvyxScript/sitemap.xml

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090f1d">
+  <meta name="description" content="OzvyxScript 1.0.0 Beta → Release compatibility notes These changes were made before the stable 1.0.0 contract was frozen. They are intentionally listed because they can affect programs that relied on Beta implementation ">
+  <meta property="og:title" content="OzvyxScript 1.0.0 Beta → Release compatibility notes — OzvyxScript">
+  <meta property="og:description" content="OzvyxScript 1.0.0 Beta → Release compatibility notes These changes were made before the stable 1.0.0 contract was frozen. They are intentionally listed because they can affect programs that relied on Beta implementation ">
+  <meta property="og:type" content="article">
+  <title>OzvyxScript 1.0.0 Beta → Release compatibility notes — OzvyxScript Docs</title>
+  <link rel="icon" href="./site/assets/brand.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./site/assets/styles.css">
+</head>
+<body data-site-root="./" data-page-id="breaking-changes" data-lang="ru">
+  <div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
+  <header class="topbar">
+    <a class="brand" href="./index.html" aria-label="OzvyxScript home">
+      <span class="brand-mark">O<span>.</span></span><span class="brand-word">Ozvyx<span>Script</span></span>
+    </a>
+    <div class="topbar-center"><span class="topbar-context">О проекте</span><span class="release-pill">v1.0.0 <i></i> Release</span></div>
+    <div class="topbar-actions">
+      <label class="global-search"><span class="search-icon">⌕</span><input type="search" id="doc-search" placeholder="Поиск по документации…" autocomplete="off"><kbd>Ctrl K</kbd></label>
+      <div id="search-results" class="search-results" hidden></div>
+      <a class="top-link language-switch" href="./index.html">English</a>
+      <button class="icon-button" id="theme-toggle" type="button" aria-label="Переключить тему" title="Переключить тему">◐</button>
+      <button class="icon-button mobile-menu-button" id="mobile-menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false">☰</button>
+    </div>
+  </header>
+  <div class="mobile-scrim" id="mobile-scrim"></div>
+  <div class="docs-layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-heading"><span>НАВИГАЦИЯ</span><span class="sidebar-version">01 / 1.0.0</span></div>
+      <nav class="side-nav" aria-label="Documentation navigation"><div class="nav-group"><div class="nav-group-title">Руководство</div><div class="nav-items"><a class="nav-link" href="./Russian-Docs/01-overview.html" data-page-link="russian-docs/01-overview"><span class="nav-link-text">Обзор OzvyxScript</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="./Russian-Docs/02-installation.html" data-page-link="russian-docs/02-installation"><span class="nav-link-text">Установка и настройка</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="./Russian-Docs/03-quickstart.html" data-page-link="russian-docs/03-quickstart"><span class="nav-link-text">Быстрый старт</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="./Russian-Docs/04-practices.html" data-page-link="russian-docs/04-practices"><span class="nav-link-text">Практические приёмы</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="./Russian-Docs/05-language.html" data-page-link="russian-docs/05-language"><span class="nav-link-text">Язык и синтаксис</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="./Russian-Docs/06-cli.html" data-page-link="russian-docs/06-cli"><span class="nav-link-text">CLI и командная строка</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="./Russian-Docs/07-syntax-reference.html" data-page-link="russian-docs/07-syntax-reference"><span class="nav-link-text">Справочник по синтаксису</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="./Russian-Docs/08-standard-library.html" data-page-link="russian-docs/08-standard-library"><span class="nav-link-text">Стандартная библиотека</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="./Russian-Docs/09-errors.html" data-page-link="russian-docs/09-errors"><span class="nav-link-text">Руководство по ошибкам и диагностике</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="./Russian-Docs/10-architecture.html" data-page-link="russian-docs/10-architecture"><span class="nav-link-text">Архитектура интерпретатора</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="./Russian-Docs/11-extending.html" data-page-link="russian-docs/11-extending"><span class="nav-link-text">Руководство по расширению и встраиванию</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="./Russian-Docs/12-faq.html" data-page-link="russian-docs/12-faq"><span class="nav-link-text">Часто задаваемые вопросы</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="./Russian-Docs/13-changelog.html" data-page-link="russian-docs/13-changelog"><span class="nav-link-text">История изменений</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="./Russian-Docs/14-migration.html" data-page-link="russian-docs/14-migration"><span class="nav-link-text">Руководство по миграции</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a></div></div><div class="nav-group"><div class="nav-group-title">Спецификация языка</div><div class="nav-items"><a class="nav-link" href="./spec/OzvyxScript-Language-Specification-1.0.0-RU.html" data-page-link="spec/ozvyxscript-language-specification-1.0.0-ru"><span class="nav-link-text">OzvyxScript Language Specification 1.0.0</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="./spec/README.html" data-page-link="spec/readme"><span class="nav-link-text">OzvyxScript 1.0.0 Language Specification</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a></div></div><div class="nav-group"><div class="nav-group-title">Архитектура и разработка</div><div class="nav-items"><a class="nav-link" href="./architecture/ADR-0001-0012-RU.html" data-page-link="architecture/adr-0001-0012-ru"><span class="nav-link-text">Architecture Decision Records — OzvyxScript 1.0.0 → Release</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="./architecture/COMPATIBILITY-STRATEGY-1.0.0-RU.html" data-page-link="architecture/compatibility-strategy-1.0.0-ru"><span class="nav-link-text">OzvyxScript — Compatibility Strategy 1.0.0</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="./architecture/REGRESSION-BASELINE-1.0.0-RU.html" data-page-link="architecture/regression-baseline-1.0.0-ru"><span class="nav-link-text">OzvyxScript 1.0.0 — Regression Baseline и Release QA Plan</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="./architecture/RELEASE-DECISIONS-1.0.0.html" data-page-link="architecture/release-decisions-1.0.0"><span class="nav-link-text">OzvyxScript 1.0.0 Release — принятые архитектурные решения</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a></div></div><div class="nav-group"><div class="nav-group-title">О проекте</div><div class="nav-items"><a class="nav-link is-active" href="./BREAKING-CHANGES.html" data-page-link="breaking-changes"><span class="nav-link-text">OzvyxScript 1.0.0 Beta → Release compatibility notes</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="./CHANGELOG.html" data-page-link="changelog"><span class="nav-link-text">Changelog</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="./CONTRIBUTING.html" data-page-link="contributing"><span class="nav-link-text">Contributing to OzvyxScript</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="./README.html" data-page-link="readme"><span class="nav-link-text">OzvyxScript</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="./RELEASE-MANIFEST.html" data-page-link="release-manifest"><span class="nav-link-text">OzvyxScript 1.0.0 Release — Build Manifest</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="./SECURITY.html" data-page-link="security"><span class="nav-link-text">Security Policy</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a></div></div></nav>
+      <div class="sidebar-bottom"><a href="./README.html">О проекте</a><a href="https://github.com/mixailneAI/OzvyxScript" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+    </aside>
+    <main class="article-main" id="main-content">
+      <div class="article-toolbar">
+        <a class="back-home" href="./index.html">← На главную</a>
+        <div class="article-tools"><span class="reading-time">◷ 1 мин. чтения</span><button class="text-button" type="button" id="print-page">Печать</button></div>
+      </div>
+      <div class="article-heading-meta"><span class="article-category">О проекте</span><span class="meta-dot">·</span><span>Русский</span><span class="meta-dot">·</span><span>OzvyxScript 1.0.0</span></div>
+      <div class="article-actions"><a class="download-button" href="./BREAKING-CHANGES.md" download>↓ <span>Скачать Markdown</span></a><span class="source-note">Исходный файл сохранён отдельно</span></div>
+      <details class="mobile-toc" id="mobile-toc"><summary>На этой странице</summary><nav id="mobile-toc-list"></nav></details>
+      <article class="prose" id="article"><h1 id="ozvyxscript-100-beta--release-compatibility-notes">OzvyxScript 1.0.0 Beta → Release compatibility notes</h1>
+<p>These changes were made before the stable 1.0.0 contract was frozen. They are intentionally listed because they can affect programs that relied on Beta implementation quirks.</p>
+<ol>
+<li><strong>Same-scope redeclarations now fail.</strong> Replace a repeated declaration with assignment (<code>value = newValue</code>). Child-scope shadowing is still allowed.</li>
+<li><strong>Choice namespace collisions are resolved.</strong> Prefer <code>ChoiceName.Variant(...)</code> and qualified switch patterns. Unqualified aliases and patterns remain usable only when the alias is actually available and resolves to that Choice type; a colliding binding requires qualified constructor and pattern syntax. A Choice type can be called as <code>ChoiceName(...)</code> only if it has a payload variant named exactly like the Choice type.</li>
+<li><strong>Unknown escapes now fail.</strong> Use <code>\\</code> for a literal backslash. Unknown forms such as <code>\q</code> no longer silently become <code>q</code>.</li>
+<li><strong><code>len(Text)</code> counts Unicode code points.</strong> For supplementary characters (for example emoji), results can differ from Beta's UTF-16 <code>.length</code> behavior.</li>
+<li><strong><code>text.reverse</code> preserves surrogate pairs.</strong> It reverses code points, not grapheme clusters.</li>
+<li><strong>Source locations are richer.</strong> Token API objects have additive <code>column</code>, <code>start</code>, and <code>end</code> fields; <code>OzvyxError</code> has additive fields and formatted syntax errors may include a column.</li>
+</ol>
+<p>No Beta compatibility mode is shipped. Review <a href="Russian-Docs/14-migration.html"><code>Russian-Docs/14-migration.md</code></a> and the normative <a href="spec/"><code>spec/</code></a>.</p>
+</article>
+      <nav class="article-pager" aria-label="Document navigation"><span></span><a class="pager-card next" href="./CHANGELOG.html"><span>Следующий раздел</span><strong>Changelog →</strong></a></nav>
+      <footer class="article-footer"><span>© 2026 OzvyxScript · MIT License</span><a href="https://github.com/mixailneAI/OzvyxScript" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a></footer>
+    </main>
+    <aside class="toc-panel" aria-label="Table of contents"><div class="toc-sticky"><div class="toc-title">На этой странице</div><nav id="toc-list"><span class="toc-empty">Заголовки появятся здесь</span></nav><div class="toc-bottom"><span class="toc-line"></span><span>OZVYXSCRIPT / 1.0.0</span></div></div></aside>
+  </div>
+  <script defer src="./site/assets/app.js"></script>
+</body>
+</html>

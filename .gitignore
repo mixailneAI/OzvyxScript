@@ -9,3 +9,7 @@ tests-full-memory.md
 examples-full-memory.md
 memory-sync.mjs
 memory-sync.state.json
+
+__pycache__/
+*.py[cod]
+.pytest_cache/

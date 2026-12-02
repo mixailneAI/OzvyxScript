@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090f1d">
+  <meta name="description" content="Installation and Setup Russian version · Project README Contents Purpose Requirements Recommended tools Preparing Termux Choosing a workspace Cloning the repository Installing dependencies Project checks and build Runnin">
+  <meta property="og:title" content="Installation and Setup — OzvyxScript">
+  <meta property="og:description" content="Installation and Setup Russian version · Project README Contents Purpose Requirements Recommended tools Preparing Termux Choosing a workspace Cloning the repository Installing dependencies Project checks and build Runnin">
+  <meta property="og:type" content="article">
+  <title>Installation and Setup — OzvyxScript Docs</title>
+  <link rel="icon" href="../site/assets/brand.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../site/assets/styles.css">
+</head>
+<body data-site-root="../" data-page-id="english-docs/02-installation" data-lang="en">
+  <div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
+  <header class="topbar">
+    <a class="brand" href="../index.html" aria-label="OzvyxScript home">
+      <span class="brand-mark">O<span>.</span></span><span class="brand-word">Ozvyx<span>Script</span></span>
+    </a>
+    <div class="topbar-center"><span class="topbar-context">Guides</span><span class="release-pill">v1.0.0 <i></i> Release</span></div>
+    <div class="topbar-actions">
+      <label class="global-search"><span class="search-icon">⌕</span><input type="search" id="doc-search" placeholder="Search documentation…" autocomplete="off"><kbd>Ctrl K</kbd></label>
+      <div id="search-results" class="search-results" hidden></div>
+      <a class="top-link language-switch" href="../Russian-Docs/02-installation.html">Русский</a>
+      <button class="icon-button" id="theme-toggle" type="button" aria-label="Toggle theme" title="Toggle theme">◐</button>
+      <button class="icon-button mobile-menu-button" id="mobile-menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+    </div>
+  </header>
+  <div class="mobile-scrim" id="mobile-scrim"></div>
+  <div class="docs-layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-heading"><span>NAVIGATION</span><span class="sidebar-version">01 / 1.0.0</span></div>
+      <nav class="side-nav" aria-label="Documentation navigation"><div class="nav-group"><div class="nav-group-title">Guides</div><div class="nav-items"><a class="nav-link" href="../English-Docs/01-overview.html" data-page-link="english-docs/01-overview"><span class="nav-link-text">OzvyxScript Overview</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link is-active" href="../English-Docs/02-installation.html" data-page-link="english-docs/02-installation"><span class="nav-link-text">Installation and Setup</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/03-quickstart.html" data-page-link="english-docs/03-quickstart"><span class="nav-link-text">Quickstart</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/04-practices.html" data-page-link="english-docs/04-practices"><span class="nav-link-text">Practical Practices</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/05-language.html" data-page-link="english-docs/05-language"><span class="nav-link-text">Language and Syntax</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/06-cli.html" data-page-link="english-docs/06-cli"><span class="nav-link-text">CLI and Command Line</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/07-syntax-reference.html" data-page-link="english-docs/07-syntax-reference"><span class="nav-link-text">Syntax Reference</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/08-standard-library.html" data-page-link="english-docs/08-standard-library"><span class="nav-link-text">Standard Library</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/09-errors.html" data-page-link="english-docs/09-errors"><span class="nav-link-text">Error Handling and Diagnostics</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/10-architecture.html" data-page-link="english-docs/10-architecture"><span class="nav-link-text">Interpreter Architecture</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/11-extending.html" data-page-link="english-docs/11-extending"><span class="nav-link-text">Extending and Embedding OzvyxScript</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/12-faq.html" data-page-link="english-docs/12-faq"><span class="nav-link-text">Frequently Asked Questions</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/13-changelog.html" data-page-link="english-docs/13-changelog"><span class="nav-link-text">Changelog</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/14-migration.html" data-page-link="english-docs/14-migration"><span class="nav-link-text">Migration Guide</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a></div></div><div class="nav-group"><div class="nav-group-title">Language specification</div><div class="nav-items"><a class="nav-link" href="../spec/OzvyxScript-Language-Specification-1.0.0-EN.html" data-page-link="spec/ozvyxscript-language-specification-1.0.0-en"><span class="nav-link-text">OzvyxScript Language Specification 1.0.0</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a></div></div><div class="nav-group"><div class="nav-group-title">Architecture &amp; engineering</div><div class="nav-items"><a class="nav-link" href="../architecture/RELEASE-DECISIONS-1.0.0-EN.html" data-page-link="architecture/release-decisions-1.0.0-en"><span class="nav-link-text">OzvyxScript 1.0.0 Release — Accepted Architecture Decisions</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../architecture/audit/SOURCE-EVIDENCE-INDEX.html" data-page-link="architecture/audit/source-evidence-index"><span class="nav-link-text">Source Evidence Index — OzvyxScript archive</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a></div></div><div class="nav-group"><div class="nav-group-title">Project</div><div class="nav-items"><a class="nav-link" href="../BREAKING-CHANGES.html" data-page-link="breaking-changes"><span class="nav-link-text">OzvyxScript 1.0.0 Beta → Release compatibility notes</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../CHANGELOG.html" data-page-link="changelog"><span class="nav-link-text">Changelog</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../CONTRIBUTING.html" data-page-link="contributing"><span class="nav-link-text">Contributing to OzvyxScript</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../README.html" data-page-link="readme"><span class="nav-link-text">OzvyxScript</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../RELEASE-MANIFEST.html" data-page-link="release-manifest"><span class="nav-link-text">OzvyxScript 1.0.0 Release — Build Manifest</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../SECURITY.html" data-page-link="security"><span class="nav-link-text">Security Policy</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a></div></div></nav>
+      <div class="sidebar-bottom"><a href="../README.html">Project overview</a><a href="https://github.com/mixailneAI/OzvyxScript" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+    </aside>
+    <main class="article-main" id="main-content">
+      <div class="article-toolbar">
+        <a class="back-home" href="../index.html">← Home</a>
+        <div class="article-tools"><span class="reading-time">◷ 8 min read</span><button class="text-button" type="button" id="print-page">Print</button></div>
+      </div>
+      <div class="article-heading-meta"><span class="article-category">Guides</span><span class="meta-dot">·</span><span>English</span><span class="meta-dot">·</span><span>OzvyxScript 1.0.0</span></div>
+      <div class="article-actions"><a class="download-button" href="../English-Docs/02-installation.md" download>↓ <span>Download Markdown</span></a><span class="source-note">Original Markdown is preserved</span></div>
+      <details class="mobile-toc" id="mobile-toc"><summary>On this page</summary><nav id="mobile-toc-list"></nav></details>
+      <article class="prose" id="article"><h1 id="installation-and-setup">Installation and Setup</h1>
+<p><a href="../Russian-Docs/02-installation.html">Russian version</a> · <a href="../README.html">Project README</a></p>
+<h2 id="contents">Contents</h2>
+<ul>
+<li><a href="#purpose">Purpose</a></li>
+<li><a href="#requirements">Requirements</a></li>
+<li><a href="#recommended-tools">Recommended tools</a></li>
+<li><a href="#preparing-termux">Preparing Termux</a></li>
+<li><a href="#choosing-a-workspace">Choosing a workspace</a></li>
+<li><a href="#cloning-the-repository">Cloning the repository</a></li>
+<li><a href="#installing-dependencies">Installing dependencies</a></li>
+<li><a href="#project-checks-and-build">Project checks and build</a></li>
+<li><a href="#running-the-cli">Running the CLI</a></li>
+<li><a href="#development-and-tests">Development and tests</a></li>
+<li><a href="#global-cli-command">Global CLI command</a></li>
+<li><a href="#editor-setup">Editor setup</a></li>
+<li><a href="#troubleshooting">Troubleshooting</a></li>
+<li><a href="#installation-checklist">Installation checklist</a></li>
+</ul>
+<h2 id="purpose">Purpose</h2>
+<p>This guide prepares a development environment for OzvyxScript, from checking the operating system and installing Node.js to running the CLI and test suites. Each section can also be used independently when diagnosing a particular setup issue.</p>
+<h2 id="requirements">Requirements</h2>
+<p>The required tools are:</p>
+<ul>
+<li><strong>Node.js 20 or newer</strong> — the runtime used by the interpreter and project scripts;</li>
+<li><strong>npm</strong> — included with Node.js and used to run project commands;</li>
+<li><strong>Git</strong> — required when cloning the repository or contributing changes;</li>
+<li>a terminal capable of running Node.js commands.</li>
+</ul>
+<p>OzvyxScript has no third-party runtime dependencies. npm is still useful for consistent project commands and package metadata.</p>
+<p>Verify the tools:</p>
+<pre><code class="language-bash">git --version
+node --version
+npm --version
+</code></pre>
+<p>The Node.js version must be at least 20. If it is older, update Node.js before proceeding.</p>
+<h2 id="recommended-tools">Recommended tools</h2>
+<p>The following command-line utilities are optional but useful:</p>
+<ul>
+<li><code>ripgrep</code> (<code>rg</code>) for fast source searches;</li>
+<li><code>bat</code> for syntax-highlighted file viewing;</li>
+<li><code>curl</code> for network diagnostics;</li>
+<li><code>jq</code> for inspecting JSON;</li>
+<li><code>tree</code> for viewing the directory structure.</li>
+</ul>
+<p>They do not affect interpreter behavior and are not required to run scripts.</p>
+<h2 id="preparing-termux">Preparing Termux</h2>
+<p>Termux on Android can provide a Node.js development environment. Keep the repository in Termux's private home directory rather than shared storage, where filesystem permissions and executable-file behavior may be restricted.</p>
+<h3 id="update-packages">Update packages</h3>
+<pre><code class="language-bash">pkg update
+pkg upgrade
+</code></pre>
+<h3 id="install-the-required-tools">Install the required tools</h3>
+<pre><code class="language-bash">pkg install git nodejs
+</code></pre>
+<p>Optional utilities can be installed at the same time:</p>
+<pre><code class="language-bash">pkg install curl ripgrep
+</code></pre>
+<h3 id="verify-the-installation">Verify the installation</h3>
+<pre><code class="language-bash">git --version
+node --version
+npm --version
+</code></pre>
+<p>If the installed Node.js version is older than 20, update the Termux repositories. You can select a repository mirror with:</p>
+<pre><code class="language-bash">termux-change-repo
+pkg update
+pkg upgrade
+pkg install nodejs
+</code></pre>
+<p>Package availability depends on the Termux distribution and repository state.</p>
+<h2 id="choosing-a-workspace">Choosing a workspace</h2>
+<p>In Termux, the home directory is the recommended default:</p>
+<pre><code class="language-bash">cd ~
+</code></pre>
+<p>Avoid placing a development repository directly under <code>/sdcard</code> or another shared-storage mount when possible. Such locations may have restricted permissions, incomplete symbolic-link support, slower I/O, or behavior that differs from a normal Linux filesystem.</p>
+<p>For a new local repository that is not being cloned:</p>
+<pre><code class="language-bash">mkdir OzvyxScript
+cd OzvyxScript
+git init -b main
+</code></pre>
+<h2 id="cloning-the-repository">Cloning the repository</h2>
+<p>Clone the public repository and enter its directory:</p>
+<pre><code class="language-bash">git clone https://github.com/mixailneAI/OzvyxScript.git
+cd OzvyxScript
+</code></pre>
+<p>Check the top-level layout:</p>
+<pre><code class="language-bash">ls -la
+</code></pre>
+<p>A working checkout contains <code>.git/</code>, <code>compiler/</code>, <code>dist/</code>, <code>examples/</code>, <code>tests/</code>, <code>Russian-Docs/</code>, <code>English-Docs/</code>, <code>README.md</code>, <code>LICENSE</code>, <code>.nojekyll</code>, <code>index.html</code>, and <code>package.json</code>.</p>
+<p>Check the working tree and branches with:</p>
+<pre><code class="language-bash">git status
+git branch -a
+</code></pre>
+<p>To create a local branch that tracks a remote branch:</p>
+<pre><code class="language-bash">git fetch
+git checkout -b local-branch origin/remote-branch
+</code></pre>
+<p>Replace the example branch names with names that exist in the repository.</p>
+<h2 id="installing-dependencies">Installing dependencies</h2>
+<p>From the repository root, run:</p>
+<pre><code class="language-bash">npm install
+</code></pre>
+<p>The project currently has no third-party runtime dependencies. <code>npm install</code> verifies the package metadata and lock file and prepares the local npm installation state. Keep <code>package-lock.json</code> committed so collaborators use the same package metadata.</p>
+<p>If npm reports a corrupted cache or interrupted installation, try:</p>
+<pre><code class="language-bash">npm cache verify
+npm install
+</code></pre>
+<p>Do not delete <code>package-lock.json</code> as a routine troubleshooting step. If the lock file is genuinely inconsistent, regenerate it deliberately and review the resulting diff.</p>
+<p>For network errors, verify the connection and npm registry access:</p>
+<pre><code class="language-bash">curl -I https://registry.npmjs.org
+npm config get registry
+</code></pre>
+<p>A corporate proxy or network policy may require a configured proxy. Do not change DNS or registry settings without understanding the network environment.</p>
+<h2 id="project-checks-and-build">Project checks and build</h2>
+<p>Run the project check:</p>
+<pre><code class="language-bash">npm run check
+</code></pre>
+<p>The check verifies JavaScript syntax, required release files, documentation chapter presence, package metadata, and the relationship between <code>package.json</code> and <code>package-lock.json</code>.</p>
+<p>There is no transpilation or bundling step. The interpreter source is standard JavaScript modules, and <code>dist/cli.js</code> is the CLI entry point maintained in the repository. For compatibility with the documented workflow, <code>npm run build</code> is an alias for the project check:</p>
+<pre><code class="language-bash">npm run build
+</code></pre>
+<p>It does not generate a new <code>dist/</code> directory. If a check fails, read the reported file and fix the underlying source or metadata rather than deleting build output.</p>
+<h2 id="running-the-cli">Running the CLI</h2>
+<p>The CLI can be run directly without a global installation.</p>
+<h3 id="show-the-version">Show the version</h3>
+<pre><code class="language-bash">node dist/cli.js --version
+</code></pre>
+<p>The command prints the version from <code>package.json</code>.</p>
+<h3 id="show-help">Show help</h3>
+<pre><code class="language-bash">node dist/cli.js --help
+</code></pre>
+<h3 id="run-a-script">Run a script</h3>
+<p>Create <code>hello.ozvx</code>:</p>
+<pre><code class="language-ozvx">let message = &quot;Hello from OzvyxScript&quot;
+print(message)
+</code></pre>
+<p>Run it:</p>
+<pre><code class="language-bash">node dist/cli.js run hello.ozvx
+</code></pre>
+<p>A relative path is resolved from the current working directory. Imports within the script are resolved relative to the script's directory.</p>
+<h3 id="check-syntax-without-execution">Check syntax without execution</h3>
+<pre><code class="language-bash">node dist/cli.js check hello.ozvx
+</code></pre>
+<p>The <code>check</code> command tokenizes and parses the file but does not execute its statements.</p>
+<h2 id="development-and-tests">Development and tests</h2>
+<p>Run the full verification suite:</p>
+<pre><code class="language-bash">npm test
+</code></pre>
+<p>The individual commands are:</p>
+<pre><code class="language-bash">npm run test:cases       # language-level expected-output/error fixtures
+npm run test:interpreter # runtime regression tests
+npm run test:examples    # execute every example
+</code></pre>
+<p><code>npm test</code> runs the JavaScript syntax and metadata checks first, then all three test suites. The test scripts locate the repository relative to their own files, so they do not depend on the current working directory.</p>
+<p>There are currently no <code>dev</code>, <code>lint</code>, or <code>format</code> npm scripts. Use the editor's JavaScript tooling or <code>node --check</code> when working on an isolated file; use <code>npm run check</code> and <code>npm test</code> before committing.</p>
+<h2 id="global-cli-command">Global CLI command</h2>
+<p>To link the checkout's <code>ozvyx</code> executable into npm's global command directory, run:</p>
+<pre><code class="language-bash">npm link
+</code></pre>
+<p>Then verify it:</p>
+<pre><code class="language-bash">ozvyx --version
+ozvyx --help
+</code></pre>
+<p>Find the installed executable with:</p>
+<pre><code class="language-bash">which ozvyx
+npm prefix -g
+</code></pre>
+<p>If the global npm binary directory is not in <code>PATH</code>, add the correct <code>bin</code> directory to your shell configuration. For example, a custom prefix can be set with:</p>
+<pre><code class="language-bash">npm config set prefix &quot;$HOME/.npm-global&quot;
+export PATH=&quot;$HOME/.npm-global/bin:$PATH&quot;
+</code></pre>
+<p>Add the <code>export</code> line to <code>~/.bashrc</code> or <code>~/.profile</code> to make it persistent, then restart the shell.</p>
+<h2 id="editor-setup">Editor setup</h2>
+<h3 id="visual-studio-code">Visual Studio Code</h3>
+<p>Recommended project settings:</p>
+<pre><code class="language-json">{
+  &quot;editor.tabSize&quot;: 2,
+  &quot;editor.insertSpaces&quot;: true,
+  &quot;files.trimTrailingWhitespace&quot;: true,
+  &quot;files.insertFinalNewline&quot;: true,
+  &quot;files.encoding&quot;: &quot;utf8&quot;
+}
+</code></pre>
+<p>Use a syntax-highlighting extension for <code>.ozvx</code> files if one is available. The repository does not currently provide a language-server or formatter extension.</p>
+<h3 id="neovim-and-vim">Neovim and Vim</h3>
+<p>Useful settings include line numbers, two-space indentation, UTF-8 encoding, and Markdown syntax highlighting. <code>ripgrep</code> is useful for searching the documentation and interpreter source.</p>
+<h3 id="intellij-idea-and-webstorm">IntelliJ IDEA and WebStorm</h3>
+<p>You can associate <code>.ozvx</code> with a text-file type and configure two-space indentation. Use Markdown support for editing the documentation. Do not enable JavaScript inspections that assume OzvyxScript source files are JavaScript.</p>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<h3 id="node-or-git-is-not-found"><code>node</code> or <code>git</code> is not found</h3>
+<p>Install the missing package and reopen the terminal if necessary:</p>
+<pre><code class="language-bash">pkg install git nodejs
+</code></pre>
+<p>On other operating systems, use the official installer or package manager for that platform.</p>
+<h3 id="nodejs-is-too-old">Node.js is too old</h3>
+<p>Check the version:</p>
+<pre><code class="language-bash">node --version
+</code></pre>
+<p>Install Node.js 20 or newer, then repeat the project checks.</p>
+<h3 id="npm-install-fails"><code>npm install</code> fails</h3>
+<p>Check the registry and network first:</p>
+<pre><code class="language-bash">npm config get registry
+curl -I https://registry.npmjs.org
+</code></pre>
+<p>Then verify the npm cache and retry. Since the project has no third-party runtime packages, a persistent dependency-resolution error may indicate a local npm configuration issue or a damaged lock file.</p>
+<h3 id="npm-run-check-fails"><code>npm run check</code> fails</h3>
+<p>The output identifies a JavaScript file, required release file, or package metadata mismatch. Fix the exact reported item. The project check does not compile or rewrite files.</p>
+<h3 id="the-cli-cannot-find-a-script">The CLI cannot find a script</h3>
+<p>Confirm the current directory and file path:</p>
+<pre><code class="language-bash">pwd
+ls -l path/to/script.ozvx
+node dist/cli.js run path/to/script.ozvx
+</code></pre>
+<p>The script path is relative to the current working directory, while imports are resolved relative to the script file.</p>
+<h3 id="permission-errors-in-termux">Permission errors in Termux</h3>
+<p>Avoid running npm as root. If you previously ran npm with elevated privileges and created root-owned cache files, restore ownership only for the affected directories. Keep the project inside Termux's home directory.</p>
+<h3 id="the-cli-command-is-not-found-after-npm-link">The CLI command is not found after <code>npm link</code></h3>
+<p>Check <code>npm prefix -g</code> and <code>which ozvyx</code>. Ensure the global npm <code>bin</code> directory is included in <code>PATH</code>, then restart the terminal.</p>
+<h3 id="git-reports-a-missing-or-incorrect-remote">Git reports a missing or incorrect remote</h3>
+<p>Inspect the configured remotes:</p>
+<pre><code class="language-bash">git remote -v
+</code></pre>
+<p>Add or correct <code>origin</code> as needed:</p>
+<pre><code class="language-bash">git remote add origin https://github.com/mixailneAI/OzvyxScript.git
+# or, if origin already exists:
+git remote set-url origin https://github.com/mixailneAI/OzvyxScript.git
+</code></pre>
+<h3 id="a-git-update-produces-conflicts">A Git update produces conflicts</h3>
+<p>Use <code>git status</code> to identify conflicted files. Resolve each conflict in the editor, stage the chosen result, and continue the merge or rebase using the command Git reports.</p>
+<h2 id="installation-checklist">Installation checklist</h2>
+<p>Before writing or publishing scripts, verify the environment:</p>
+<pre><code class="language-bash">git --version
+node --version
+npm --version
+pwd
+ls -la
+git status
+git remote -v
+npm run check
+npm test
+node dist/cli.js --version
+node dist/cli.js --help
+node dist/cli.js check examples/hello.ozvx
+node dist/cli.js run examples/hello.ozvx
+</code></pre>
+<p>The repository should be clean unless you intentionally have local changes, Node.js should be 20 or newer, all checks should pass, and the example should print its greeting.</p>
+<p>Continue with the <a href="03-quickstart.html">Quickstart</a>, or consult the <a href="06-cli.html">CLI Guide</a> and <a href="09-errors.html">Error Guide</a> when needed.</p>
+<h2 id="related-documentation">Related documentation</h2>
+<p><a href="03-quickstart.html">Quickstart</a> · <a href="06-cli.html">CLI</a> · <a href="14-migration.html">Migration</a></p>
+</article>
+      <nav class="article-pager" aria-label="Document navigation"><a class="pager-card" href="../English-Docs/01-overview.html"><span>Previous section</span><strong>← OzvyxScript Overview</strong></a><a class="pager-card next" href="../English-Docs/03-quickstart.html"><span>Next section</span><strong>Quickstart →</strong></a></nav>
+      <footer class="article-footer"><span>© 2026 OzvyxScript · MIT License</span><a href="https://github.com/mixailneAI/OzvyxScript" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a></footer>
+    </main>
+    <aside class="toc-panel" aria-label="Table of contents"><div class="toc-sticky"><div class="toc-title">On this page</div><nav id="toc-list"><span class="toc-empty">Page headings will appear here</span></nav><div class="toc-bottom"><span class="toc-line"></span><span>OZVYXSCRIPT / 1.0.0</span></div></div></aside>
+  </div>
+  <script defer src="../site/assets/app.js"></script>
+</body>
+</html>

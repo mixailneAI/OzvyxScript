@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090f1d">
+  <meta name="description" content="Architecture Decision Records — OzvyxScript 1.0.0 → Release Статус документа: исследование вариантов, подготовленное до делегирования решений. Все 12 пунктов теперь разрешены. Авторитетные принятые решения, включая конкр">
+  <meta property="og:title" content="Architecture Decision Records — OzvyxScript 1.0.0 → Release — OzvyxScript">
+  <meta property="og:description" content="Architecture Decision Records — OzvyxScript 1.0.0 → Release Статус документа: исследование вариантов, подготовленное до делегирования решений. Все 12 пунктов теперь разрешены. Авторитетные принятые решения, включая конкр">
+  <meta property="og:type" content="article">
+  <title>Architecture Decision Records — OzvyxScript 1.0.0 → Release — OzvyxScript Docs</title>
+  <link rel="icon" href="../site/assets/brand.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../site/assets/styles.css">
+</head>
+<body data-site-root="../" data-page-id="architecture/adr-0001-0012-ru" data-lang="ru">
+  <div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
+  <header class="topbar">
+    <a class="brand" href="../index.html" aria-label="OzvyxScript home">
+      <span class="brand-mark">O<span>.</span></span><span class="brand-word">Ozvyx<span>Script</span></span>
+    </a>
+    <div class="topbar-center"><span class="topbar-context">Архитектура и разработка</span><span class="release-pill">v1.0.0 <i></i> Release</span></div>
+    <div class="topbar-actions">
+      <label class="global-search"><span class="search-icon">⌕</span><input type="search" id="doc-search" placeholder="Поиск по документации…" autocomplete="off"><kbd>Ctrl K</kbd></label>
+      <div id="search-results" class="search-results" hidden></div>
+      <a class="top-link language-switch" href="../index.html">English</a>
+      <button class="icon-button" id="theme-toggle" type="button" aria-label="Переключить тему" title="Переключить тему">◐</button>
+      <button class="icon-button mobile-menu-button" id="mobile-menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false">☰</button>
+    </div>
+  </header>
+  <div class="mobile-scrim" id="mobile-scrim"></div>
+  <div class="docs-layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-heading"><span>НАВИГАЦИЯ</span><span class="sidebar-version">01 / 1.0.0</span></div>
+      <nav class="side-nav" aria-label="Documentation navigation"><div class="nav-group"><div class="nav-group-title">Руководство</div><div class="nav-items"><a class="nav-link" href="../Russian-Docs/01-overview.html" data-page-link="russian-docs/01-overview"><span class="nav-link-text">Обзор OzvyxScript</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/02-installation.html" data-page-link="russian-docs/02-installation"><span class="nav-link-text">Установка и настройка</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/03-quickstart.html" data-page-link="russian-docs/03-quickstart"><span class="nav-link-text">Быстрый старт</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/04-practices.html" data-page-link="russian-docs/04-practices"><span class="nav-link-text">Практические приёмы</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/05-language.html" data-page-link="russian-docs/05-language"><span class="nav-link-text">Язык и синтаксис</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/06-cli.html" data-page-link="russian-docs/06-cli"><span class="nav-link-text">CLI и командная строка</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/07-syntax-reference.html" data-page-link="russian-docs/07-syntax-reference"><span class="nav-link-text">Справочник по синтаксису</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/08-standard-library.html" data-page-link="russian-docs/08-standard-library"><span class="nav-link-text">Стандартная библиотека</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/09-errors.html" data-page-link="russian-docs/09-errors"><span class="nav-link-text">Руководство по ошибкам и диагностике</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/10-architecture.html" data-page-link="russian-docs/10-architecture"><span class="nav-link-text">Архитектура интерпретатора</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/11-extending.html" data-page-link="russian-docs/11-extending"><span class="nav-link-text">Руководство по расширению и встраиванию</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/12-faq.html" data-page-link="russian-docs/12-faq"><span class="nav-link-text">Часто задаваемые вопросы</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/13-changelog.html" data-page-link="russian-docs/13-changelog"><span class="nav-link-text">История изменений</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/14-migration.html" data-page-link="russian-docs/14-migration"><span class="nav-link-text">Руководство по миграции</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a></div></div><div class="nav-group"><div class="nav-group-title">Спецификация языка</div><div class="nav-items"><a class="nav-link" href="../spec/OzvyxScript-Language-Specification-1.0.0-RU.html" data-page-link="spec/ozvyxscript-language-specification-1.0.0-ru"><span class="nav-link-text">OzvyxScript Language Specification 1.0.0</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../spec/README.html" data-page-link="spec/readme"><span class="nav-link-text">OzvyxScript 1.0.0 Language Specification</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a></div></div><div class="nav-group"><div class="nav-group-title">Архитектура и разработка</div><div class="nav-items"><a class="nav-link is-active" href="../architecture/ADR-0001-0012-RU.html" data-page-link="architecture/adr-0001-0012-ru"><span class="nav-link-text">Architecture Decision Records — OzvyxScript 1.0.0 → Release</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../architecture/COMPATIBILITY-STRATEGY-1.0.0-RU.html" data-page-link="architecture/compatibility-strategy-1.0.0-ru"><span class="nav-link-text">OzvyxScript — Compatibility Strategy 1.0.0</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../architecture/REGRESSION-BASELINE-1.0.0-RU.html" data-page-link="architecture/regression-baseline-1.0.0-ru"><span class="nav-link-text">OzvyxScript 1.0.0 — Regression Baseline и Release QA Plan</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../architecture/RELEASE-DECISIONS-1.0.0.html" data-page-link="architecture/release-decisions-1.0.0"><span class="nav-link-text">OzvyxScript 1.0.0 Release — принятые архитектурные решения</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a></div></div><div class="nav-group"><div class="nav-group-title">О проекте</div><div class="nav-items"><a class="nav-link" href="../BREAKING-CHANGES.html" data-page-link="breaking-changes"><span class="nav-link-text">OzvyxScript 1.0.0 Beta → Release compatibility notes</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../CHANGELOG.html" data-page-link="changelog"><span class="nav-link-text">Changelog</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../CONTRIBUTING.html" data-page-link="contributing"><span class="nav-link-text">Contributing to OzvyxScript</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../README.html" data-page-link="readme"><span class="nav-link-text">OzvyxScript</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../RELEASE-MANIFEST.html" data-page-link="release-manifest"><span class="nav-link-text">OzvyxScript 1.0.0 Release — Build Manifest</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../SECURITY.html" data-page-link="security"><span class="nav-link-text">Security Policy</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a></div></div></nav>
+      <div class="sidebar-bottom"><a href="../README.html">О проекте</a><a href="https://github.com/mixailneAI/OzvyxScript" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+    </aside>
+    <main class="article-main" id="main-content">
+      <div class="article-toolbar">
+        <a class="back-home" href="../index.html">← На главную</a>
+        <div class="article-tools"><span class="reading-time">◷ 15 мин. чтения</span><button class="text-button" type="button" id="print-page">Печать</button></div>
+      </div>
+      <div class="article-heading-meta"><span class="article-category">Архитектура и разработка</span><span class="meta-dot">·</span><span>Русский</span><span class="meta-dot">·</span><span>OzvyxScript 1.0.0</span></div>
+      <div class="article-actions"><a class="download-button" href="../architecture/ADR-0001-0012-RU.md" download>↓ <span>Скачать Markdown</span></a><span class="source-note">Исходный файл сохранён отдельно</span></div>
+      <details class="mobile-toc" id="mobile-toc"><summary>На этой странице</summary><nav id="mobile-toc-list"></nav></details>
+      <article class="prose" id="article"><h1 id="architecture-decision-records--ozvyxscript-100--release">Architecture Decision Records — OzvyxScript 1.0.0 → Release</h1>
+<blockquote>
+<p><strong>Статус документа:</strong> исследование вариантов, подготовленное до делегирования решений. Все 12 пунктов теперь разрешены. Авторитетные принятые решения, включая конкретные изменения Release, находятся в <a href="RELEASE-DECISIONS-1.0.0.html">RELEASE-DECISIONS-1.0.0.md</a>. Формулировки <code>Proposed</code> и <code>Founder decision</code> ниже следует читать как историческое состояние документа; они не означают, что решение остаётся открытым.</p>
+</blockquote>
+<p><strong>Историческая пометка:</strong> на момент составления все ADR имели статус Proposed / Requires Founder Approval. После делегирования полномочий техническому руководителю решения были выбраны и реализованы в Release-дереве. Этот файл сохранён для аудита рассмотренных альтернатив; итоговый статус указан в <code>RELEASE-DECISIONS-1.0.0.md</code>.</p>
+<hr />
+<h2 id="adr-0001--повторные-объявления-let-и-const">ADR-0001 — Повторные объявления <code>let</code> и <code>const</code></h2>
+<p><strong>Статус:</strong> Proposed · Requires Founder Approval<br />
+<strong>Затронуто:</strong> <code>compiler/interpreter.mjs</code>, <code>Environment.define</code>, <code>Environment.set</code>, <code>execLet</code>, <code>execFunction</code>, <code>execImport</code>, <code>execChoice</code>.</p>
+<h3 id="context">Context</h3>
+<p>Текущий <code>Environment.define()</code> выполняет <code>vars.set(name, value)</code> без проверки существующего имени. Если объявление <code>const</code>, имя добавляется в <code>consts</code>; <code>let</code> не удаляет ранее установленный const-marker. Повторное объявление может заменить value, но оставить запрет присваивания.</p>
+<h3 id="problem">Problem</h3>
+<p>Нужно выбрать предсказуемые правила для повторного объявления в одной области видимости, сохранив законное shadowing в дочерних Environment. Также необходимо понять, как правило затрагивает module imports, function declarations и Choice constructors.</p>
+<h3 id="options">Options</h3>
+<ol>
+<li><strong>Reject same-scope redeclaration</strong> — ошибка при любом повторном <code>let</code>/<code>const</code>/function/type binding. Плюсы: однозначная семантика, ранняя диагностика. Минусы: может сломать код, использующий overwrite; потребуется согласовать все binding-producing forms.</li>
+<li><strong>Allow <code>let</code> overwrite, reject <code>const</code> conflicts</strong> — мягче к текущему поведению, но сложнее объяснить и тестировать. Плюсы: меньше изменений для некоторых программ. Минусы: разные правила для видов объявлений.</li>
+<li><strong>Keep current overwrite behavior</strong> — максимальная совместимость с наблюдаемым runtime. Плюсы: нет изменения semantics. Минусы: рискованные случайные перезаписи и sticky const marker.</li>
+</ol>
+<h3 id="compatibility-with-100">Compatibility with 1.0.0</h3>
+<p>Вариант 1 может менять результат программ, где повторное объявление использовалось как overwrite. Вариант 3 сохраняет фактическое поведение, но фиксирует спорную модель. Shadowing в дочерних блоках должно оставаться разрешённым независимо от выбора.</p>
+<h3 id="risks">Risks</h3>
+<p>Неодинаковое поведение переменных, функций, imports и constructors; тесты могут не обнаруживать переопределения встроенных имён; host <code>setVariable()</code> также вызывает <code>define()</code>.</p>
+<h3 id="recommendation">Recommendation</h3>
+<p>Для стабильного языка рекомендую запретить дублирующие объявления в одной Environment и сохранить shadowing в дочерней. Перед релизом нужно составить точный список деклараций, охватываемых правилом, и отдельные тесты для <code>let</code>, <code>const</code>, <code>fn</code>, <code>record</code>, <code>choice</code>, imports и built-ins. Если beta scripts используют overwrite, приложить migration note.</p>
+<p><strong>Founder decision:</strong> выбрать Option 1 / 2 / 3 либо задать иное правило. Не реализовывать до утверждения.</p>
+<hr />
+<h2 id="adr-0002--namespace-и-конструкторы-choice">ADR-0002 — Namespace и конструкторы Choice</h2>
+<p><strong>Статус:</strong> Proposed · Requires Founder Approval<br />
+<strong>Затронуто:</strong> <code>compiler/parser.mjs:parseChoiceDeclaration</code>, <code>compiler/interpreter.mjs:execChoice</code>, <code>callValue</code>, <code>matchPattern</code>.</p>
+<h3 id="context-2">Context</h3>
+<p><code>choice Alpha { Item(Int) }</code> объявляет <code>Item</code> как binding в общем текущем Environment. Другой Choice с вариантом <code>Item</code> может перезаписать его. Сопоставление user Choice pattern проверяет variant name и payload count; часть путей не проверяет <code>choiceName</code>.</p>
+<h3 id="problem-2">Problem</h3>
+<p>Нужно изолировать варианты разных Choice и обеспечить type-safe pattern matching, не разрушив простой синтаксис <code>Item(...)</code>.</p>
+<h3 id="options-2">Options</h3>
+<ol>
+<li><strong>Qualified constructors only</strong> — <code>Alpha.Item(...)</code>, patterns <code>on Alpha.Item(x)</code>. Максимальная ясность и отсутствие коллизий; breaking syntax/API change.</li>
+<li><strong>Qualified namespace plus unqualified aliases</strong> — <code>Alpha.Item(...)</code> — canonical; unqualified <code>Item</code> экспортируется только если уникален в scope. Переходный механизм, но alias ambiguity остаётся.</li>
+<li><strong>Keep global constructor bindings</strong> — совместимо с Beta, но collisions остаются; можно добавить strict warning/error для duplicate names.</li>
+<li><strong>Tagged constructor value with Choice namespace member resolution</strong> — хранить namespace descriptor и разрешать <code>Alpha.Item</code> через member semantics; архитектурно чище, но нужно аккуратно разделить Map и Choice namespace.</li>
+</ol>
+<h3 id="compatibility-with-100-2">Compatibility with 1.0.0</h3>
+<p>Qualified-only — breaking. Namespace-plus-alias позволяет migration. Global names preserve current source but cannot guarantee non-colliding multi-choice code.</p>
+<h3 id="risks-2">Risks</h3>
+<p>Syntax complexity, export/import behavior, built-in names collision, <code>switch</code> matching incorrect constructors from another Choice.</p>
+<h3 id="recommendation-2">Recommendation</h3>
+<p>Canonical namespace <code>ChoiceName.Variant</code> и match по паре <code>(choiceName, variant)</code>. Для перехода можно временно разрешать unqualified constructor только при отсутствии неоднозначности; при нескольких одинаковых variant names выдавать диагностическую ошибку. Это требует отдельного syntax/API proposal: текущий parser supports dot member expressions, но Choice type value сейчас не является namespace object.</p>
+<p><strong>Founder decision:</strong> выбрать global / qualified / transition aliases.</p>
+<hr />
+<h2 id="adr-0003--unicode-identifiers">ADR-0003 — Unicode identifiers</h2>
+<p><strong>Статус:</strong> Proposed · Requires Founder Approval<br />
+<strong>Затронуто:</strong> <code>compiler/lexer.mjs:isIdentStart/isIdentPart</code>, <code>Interpreter.setVariable()</code>.</p>
+<h3 id="context-3">Context</h3>
+<p>Lexer и host <code>setVariable()</code> принимают только ASCII <code>[A-Za-z_][A-Za-z0-9_]*</code>. Строковые значения могут содержать Unicode, но кириллица в identifier вызывает lexical error.</p>
+<h3 id="problem-3">Problem</h3>
+<p>Нужно определить баланс между международной доступностью, переносимостью, security/confusable handling и предсказуемостью tooling.</p>
+<h3 id="options-3">Options</h3>
+<ol>
+<li>ASCII-only forever for 1.x — просто и безопасно, но не поддерживает локальные identifiers.</li>
+<li>Unicode ID_Start/ID_Continue (Unicode standard) — полноценная интернационализация; требует закрепить Unicode version, normalization, bidi/confusables and tooling behavior.</li>
+<li>Unicode BMP letters with ad-hoc ranges — проще частично внедрить, но неполно и непереносимо; не рекомендуется.</li>
+</ol>
+<h3 id="compatibility-with-100-3">Compatibility with 1.0.0</h3>
+<p>Расширение идентификаторов обычно additive, но может менять токенизацию ранее invalid source. Нужно также согласовать normalizing identifiers vs byte-for-byte identity и JS API validator.</p>
+<h3 id="risks-3">Risks</h3>
+<p>Spoofing/confusable names, normalization duplicates, Unicode version drift, offsets in UTF-16 vs code points.</p>
+<h3 id="recommendation-3">Recommendation</h3>
+<p>Для release <code>1.0.0</code> оставить ASCII identifiers, если основатель не считает локальные identifiers обязательным release blocker. Для следующего MINOR спроектировать Unicode <code>ID_Start</code>/<code>ID_Continue</code> с NFC normalization policy и security note. Не внедрять самодельные диапазоны.</p>
+<p><strong>Founder decision:</strong> ASCII-only 1.x / Unicode in 1.0.0 release / Unicode in later MINOR.</p>
+<hr />
+<h2 id="adr-0004--неизвестные-escape-последовательности">ADR-0004 — Неизвестные escape-последовательности</h2>
+<p><strong>Статус:</strong> Proposed · Requires Founder Approval<br />
+<strong>Затронуто:</strong> <code>compiler/lexer.mjs:readString</code>.</p>
+<h3 id="context-4">Context</h3>
+<p>Поддержаны <code>\n</code>, <code>\t</code>, <code>\&quot;</code>, <code>\\</code>. В <code>default</code> branch обратный слеш отбрасывается: <code>\q</code> превращается в <code>q</code>.</p>
+<h3 id="problem-4">Problem</h3>
+<p>Поведение неизвестного escape может тихо менять текст; это опасно для path strings, regex-like text, Windows paths и конфигурационных значений.</p>
+<h3 id="options-4">Options</h3>
+<ol>
+<li><strong>Reject unknown escapes</strong> — лексическая ошибка. Самое строгое и заметное правило.</li>
+<li><strong>Preserve both characters</strong> — <code>\q</code> остаётся двумя символами <code>\</code> + <code>q</code>. Удобно для path-like text, но скрывает typo в escape.</li>
+<li><strong>Keep current strip-backslash behavior</strong> — максимально совместимо с фактическим кодом, но неожиданно.</li>
+<li><strong>Explicit escape table with versioned additions</strong> — один из вариантов 1/2 + дальнейшее расширение строго документируется.</li>
+</ol>
+<h3 id="compatibility-with-100-4">Compatibility with 1.0.0</h3>
+<p>Вариант 1 ломает scripts с unknown escapes. Вариант 2 меняет их actual string values. Вариант 3 сохраняет текущее поведение.</p>
+<h3 id="risks-4">Risks</h3>
+<p>Молчаливая потеря символов; несовместимость между документацией и реализацией; тесты с обратными слешами.</p>
+<h3 id="recommendation-4">Recommendation</h3>
+<p>Для качественного языка рекомендую строгую ошибку на неизвестный escape, но только после проверки всех существующих примеров и migration tests. Если цель — максимально мягкий переход, сохранить <code>\q</code> как два символа и выдать deprecation warning в development mode (warning subsystem пока отсутствует). Для минимального риска exact 1.0.0 release можно временно документировать текущее поведение, если оно будет сознательно принято.</p>
+<p><strong>Founder decision:</strong> reject / preserve / current behavior.</p>
+<hr />
+<h2 id="adr-0005--unicode-semantics-для-строк">ADR-0005 — Unicode semantics для строк</h2>
+<p><strong>Статус:</strong> Proposed · Requires Founder Approval<br />
+<strong>Затронуто:</strong> <code>compiler/builtins.mjs:len</code>, <code>compiler/stdlib.mjs:text.*</code>, runtime string helpers.</p>
+<h3 id="context-5">Context</h3>
+<p>Text values — JavaScript strings. <code>len</code> даёт UTF-16 code units; <code>text.find</code> возвращает JS UTF-16 index; <code>text.reverse</code> делает <code>split('').reverse()</code>, что ломает surrogate pairs.</p>
+<h3 id="problem-5">Problem</h3>
+<p>Требуется выбрать единицу измерения длины, индексации, поиска и обратного порядка. Grapheme clusters — наиболее user-friendly, но дороже и зависят от Unicode segmentation version.</p>
+<h3 id="options-5">Options</h3>
+<ol>
+<li>UTF-16 code units — дешёво, совпадает с JS host, но не соответствует видимым символам.</li>
+<li>Unicode code points — совместимо с <code>[...string]</code> semantics; решает surrogate split, но combining marks и emoji ZWJ sequences остаются составными.</li>
+<li>Extended grapheme clusters — ожидаемое поведение для UI/text; требует <code>Intl.Segmenter</code>/Unicode version support и аккуратной cross-platform consistency.</li>
+<li>Keep current 1.0.0 behavior and add explicit code-unit API later — минимальный риск, но оставляет emoji reverse defect.</li>
+</ol>
+<h3 id="compatibility-with-100-5">Compatibility with 1.0.0</h3>
+<p>Изменение <code>len</code>, <code>find</code>, <code>reverse</code> может менять индексы/вывод существующих программ. Code-point fixes are observable. Grapheme behavior can diverge by runtime Unicode data version.</p>
+<h3 id="risks-5">Risks</h3>
+<p>Разные index units между host JS и language; combining mark tests; cross-node version variation; performance.</p>
+<h3 id="recommendation-5">Recommendation</h3>
+<p>Для <code>1.0.0</code> release зафиксировать UTF-16 as implementation-compatible baseline only if strict compatibility dominates; при этом исправить <code>reverse</code> как code-point safe можно, но это семантическое изменение. Более чистая модель: define text indexing as Unicode code points across all operations, add explicit grapheme helpers later, and document migration. Requires explicit founder choice before release.</p>
+<p><strong>Founder decision:</strong> UTF-16 / code points / grapheme clusters.</p>
+<hr />
+<h2 id="adr-0006--shallow-или-deep-immutability-для-records">ADR-0006 — Shallow или Deep Immutability для Records</h2>
+<p><strong>Статус:</strong> Proposed · Requires Founder Approval<br />
+<strong>Затронуто:</strong> <code>compiler/interpreter.mjs:evalRecordLiteral</code>, <code>evalAssignment</code>, collection mutation methods.</p>
+<h3 id="context-6">Context</h3>
+<p>Direct Record field assignment is rejected. But a Record field may contain a List or Map; that nested collection can be mutated. Thus current behavior is shallow field immutability, not deep immutability.</p>
+<h3 id="problem-6">Problem</h3>
+<p>Требуется определить, защищаются ли только bindings полей или весь достижимый object graph. Deep immutability complicates sharing and performance.</p>
+<h3 id="options-6">Options</h3>
+<ol>
+<li><strong>Shallow immutable fields</strong> — fields cannot be rebound; nested List/Map remain mutable. Simple and current.</li>
+<li><strong>Deep immutable value graph</strong> — recursively freeze nested collections on construction. Stronger semantics; changes alias behavior and mutation APIs.</li>
+<li><strong>Separate immutable collection types / explicit freeze</strong> — add immutable collection types or <code>freeze</code> operations. Flexible but expands language/API.</li>
+</ol>
+<h3 id="compatibility-with-100-6">Compatibility with 1.0.0</h3>
+<p>Option 1 preserves actual behavior. Option 2 may break scripts that mutate a List stored in a Record. Option 3 is additive but not part of 1.0.0.</p>
+<h3 id="risks-6">Risks</h3>
+<p>Cycles/aliasing, shared references, copy cost, interoperability with host JS objects, ambiguous equality.</p>
+<h3 id="recommendation-6">Recommendation</h3>
+<p>Specify current Record fields as shallow immutable in 1.0.0: the field binding cannot be reassigned, but referenced List/Map values remain mutable. Consider deep freeze only as an explicit opt-in future capability.</p>
+<p><strong>Founder decision:</strong> accept shallow immutability / require deep immutability / explicit freeze API.</p>
+<hr />
+<h2 id="adr-0007--source-locations">ADR-0007 — Source Locations</h2>
+<p><strong>Статус:</strong> Proposed · Requires Founder Approval<br />
+<strong>Затронуто:</strong> <code>compiler/lexer.mjs:addToken</code>, Parser AST nodes, <code>compiler/errors.mjs</code>, interpreter error creation.</p>
+<h3 id="context-7">Context</h3>
+<p>Tokens contain <code>{ type, value, line }</code>; AST nodes receive line in selected parser paths; errors store <code>file</code>, <code>line</code>, and callStack. Column, offsets, and ranges are absent.</p>
+<h3 id="problem-7">Problem</h3>
+<p>Debugger, LSP, diagnostics, quick-fixes, source maps and precise error highlights require stable location semantics. Offset units must be defined for Unicode.</p>
+<h3 id="options-7">Options</h3>
+<ol>
+<li>Add <code>line</code> + <code>column</code> only — small API addition, insufficient for range-based tools.</li>
+<li>Add <code>startOffset</code>/<code>endOffset</code> plus <code>startLine</code>/<code>startColumn</code>/<code>endLine</code>/<code>endColumn</code> on tokens/nodes — best tool foundation; more memory.</li>
+<li>Keep source spans external in a source map side table — smaller AST nodes, more indirection.</li>
+</ol>
+<h3 id="compatibility-with-100-7">Compatibility with 1.0.0</h3>
+<p>Adding fields is generally additive for consumers that ignore unknown keys, but AST consumers may deep-compare objects. Public Lexer/Parser exports make this relevant.</p>
+<h3 id="risks-7">Risks</h3>
+<p>Mixing UTF-16 offsets, Unicode scalar columns and visual columns; newline convention CRLF; memory overhead.</p>
+<h3 id="recommendation-7">Recommendation</h3>
+<p>Adopt UTF-16 code-unit offsets to align with JS slicing, while exposing line/column as 1-based values and clearly documenting columns as UTF-16 code units (or choose code points consistently). Store half-open source ranges <code>[startOffset, endOffset)</code> for tokens and relevant AST nodes. Do not promise visual screen columns.</p>
+<p><strong>Founder decision:</strong> approve full source spans / line-column only / defer.</p>
+<hr />
+<h2 id="adr-0008--syntax-check-vs-semantic-check">ADR-0008 — Syntax Check vs Semantic Check</h2>
+<p><strong>Статус:</strong> Proposed · Requires Founder Approval<br />
+<strong>Затронуто:</strong> <code>compiler/index.mjs:check</code>, Lexer, Parser, future analyzer.</p>
+<h3 id="context-8">Context</h3>
+<p><code>check(source)</code> currently tokenizes and parses, returns <code>true</code>, and does not execute or resolve variables/types/imports. Therefore <code>check('print(missing_name)')</code> can return true; undefined name fails only at runtime.</p>
+<h3 id="problem-8">Problem</h3>
+<p>Users may interpret <code>check</code> as whole-program correctness. Adding semantic checks may require module resolution, scope modeling, dynamic type limitations and diagnostics policy.</p>
+<h3 id="options-8">Options</h3>
+<ol>
+<li>Keep <code>check()</code> syntax-only; add explicit <code>analyze()</code> later. Maximum backward compatibility and precise naming.</li>
+<li>Expand <code>check()</code> to syntax + static semantics. More useful but can reject code previously accepted, and dynamic semantics limit completeness.</li>
+<li>Keep check syntax-only but document it more prominently and add a separate <code>validate()</code> API later.</li>
+</ol>
+<h3 id="compatibility-with-100-8">Compatibility with 1.0.0</h3>
+<p>Option 1 preserves behavior. Option 2 is potentially breaking for tools relying on parse-only acceptance and may require import-resolution policy.</p>
+<h3 id="risks-8">Risks</h3>
+<p>False positives in dynamic code, missing types, unresolved modules, host globals, conditional declarations.</p>
+<h3 id="recommendation-8">Recommendation</h3>
+<p>Keep <code>check()</code> syntax-only permanently for API clarity; add a future <code>analyze()</code> or <code>validate()</code> with explicit result/diagnostics shape. Do not claim semantic correctness from <code>check()</code>.</p>
+<p><strong>Founder decision:</strong> approve stable syntax-only check / redefine / add second API.</p>
+<hr />
+<h2 id="adr-0009--future-debugger-architecture">ADR-0009 — Future Debugger Architecture</h2>
+<p><strong>Статус:</strong> Proposed · Requires Founder Approval<br />
+<strong>Затронуто:</strong> <code>Interpreter.execute/evaluate/callValue</code>, AST, Environment, control-flow signals, errors.</p>
+<h3 id="context-9">Context</h3>
+<p>The current Interpreter runs recursively without a stepping protocol. It tracks function names in <code>callStack</code>, but not source frames, instruction pointers, locals snapshots, or breakpoints.</p>
+<h3 id="problem-9">Problem</h3>
+<p>Debugger requires consistent suspension points and inspectable execution state without duplicating interpreter semantics or introducing fragile monkey-patching.</p>
+<h3 id="options-9">Options</h3>
+<ol>
+<li><strong>Instrument existing Interpreter</strong> — add execution hooks before statements/expressions and frame model. Minimal architectural disruption.</li>
+<li><strong>Generator/coroutine-based evaluator</strong> — evaluator yields execution events. Powerful pause/resume and step control; substantial rewrite of control flow.</li>
+<li><strong>Bytecode VM as debugger foundation</strong> — stable instruction pointer and frames; larger initial cost, couples debugger to VM work.</li>
+<li><strong>External source instrumentation</strong> — transform source/AST to inject hooks; less invasive initially, but mapping and semantic fidelity concerns.</li>
+</ol>
+<h3 id="compatibility-with-100-9">Compatibility with 1.0.0</h3>
+<p>Instrumentation can be additive if disabled by default and preserves normal return/error behavior. Generator/VM changes need extensive conformance testing.</p>
+<h3 id="risks-9">Risks</h3>
+<p>Performance overhead, incorrect behavior when paused during side effects, call stack restoration, loop/control-signal handling, breakpoints in imported modules.</p>
+<h3 id="recommendation-9">Recommendation</h3>
+<p>Start with opt-in hooks in the current AST Interpreter and define a Debugger Protocol independent of transport/UI. Track frames with function, file, source span, environment chain, and execution state. Keep hooks disabled with negligible overhead when no debugger is attached. Re-evaluate VM backend only after measuring debugger limitations.</p>
+<p><strong>Founder decision:</strong> approve instrumented Interpreter first / VM first / other.</p>
+<hr />
+<h2 id="adr-0010--runtime-security-model">ADR-0010 — Runtime Security Model</h2>
+<p><strong>Статус:</strong> Proposed · Requires Founder Approval<br />
+<strong>Затронуто:</strong> <code>compiler/stdlib.mjs</code>, <code>compiler/builtins.mjs</code>, <code>Interpreter</code> options and module loader.</p>
+<h3 id="context-10">Context</h3>
+<p><code>io</code> exposes synchronous file operations; <code>env</code> reads/writes <code>process.env</code>; <code>input</code> reads stdin; <code>time.sleep</code> blocks the executing thread. Interpreter explicitly is not a sandbox.</p>
+<h3 id="problem-10">Problem</h3>
+<p>Universal embedding scenarios require hosts to limit capabilities and prevent untrusted scripts from inheriting ambient process authority. In-process checks alone cannot safely isolate arbitrary native/JS code.</p>
+<h3 id="options-10">Options</h3>
+<ol>
+<li><strong>Capability-based in-process Runtime</strong> — host supplies permitted modules/functions. Useful least-privilege boundary but not a security sandbox against runtime bugs or host escapes.</li>
+<li><strong>Worker/process isolation with OS restrictions</strong> — separate process/thread, reduced permissions, resource limits. Stronger boundary, platform complexity.</li>
+<li><strong>Container/OS sandbox integration</strong> — use OS-level namespace/seccomp/job objects/entitlements; stronger but environment-specific.</li>
+<li><strong>No sandbox promise; trusted-code-only</strong> — simplest; document clearly and do not execute untrusted code in same process.</li>
+</ol>
+<h3 id="compatibility-with-100-10">Compatibility with 1.0.0</h3>
+<p>Current default global built-ins and <code>import io/env</code> must remain for existing trusted scripts unless changed by a major policy. Introduce secure profile as opt-in first, not silently strip capabilities.</p>
+<h3 id="risks-10">Risks</h3>
+<p>Confusing capability restriction with true isolation, native dependency escape, symlink/path traversal, process exhaustion, blocking operations, resource accounting bypass.</p>
+<h3 id="recommendation-10">Recommendation</h3>
+<p>Adopt a layered model: explicit capability profile at the API boundary; strict host-controlled module allowlist; path/network/process grants; time/memory limits; OS process isolation for genuinely untrusted code. Until process isolation exists, state clearly that in-process capabilities are not a hardened sandbox.</p>
+<p><strong>Founder decision:</strong> trusted-code-only for 1.0.0 and roadmap / opt-in permissions profile / isolate before release.</p>
+<hr />
+<h2 id="adr-0011--preserve-interpreter-and-investigate-bytecode-vm">ADR-0011 — Preserve Interpreter and investigate Bytecode VM</h2>
+<p><strong>Статус:</strong> Proposed · Requires Founder Approval<br />
+<strong>Затронуто:</strong> Lexer, Parser, AST, Interpreter, tests, benchmarks, future IR.</p>
+<h3 id="context-11">Context</h3>
+<p>Current interpreter is compact, testable and works with 23 language fixtures, 68 assertions and 7 examples. No benchmark suite is present in the archive; earlier raw timing numbers cannot be treated as reproducible.</p>
+<h3 id="problem-11">Problem</h3>
+<p>Need to pursue performance and debugging without replacing a working reference implementation prematurely.</p>
+<h3 id="options-11">Options</h3>
+<ol>
+<li><strong>Keep AST Interpreter as sole engine</strong> — lowest complexity; adequate until benchmark evidence shows otherwise.</li>
+<li><strong>Build Bytecode VM alongside Interpreter</strong> — second backend, differential conformance tests; extra maintenance but allows measured comparison.</li>
+<li><strong>Replace Interpreter with VM immediately</strong> — unified future architecture but high compatibility/regression risk.</li>
+<li><strong>Add JIT/native backend now</strong> — greatest complexity; unsupported by current performance evidence.</li>
+</ol>
+<h3 id="compatibility-with-100-11">Compatibility with 1.0.0</h3>
+<p>Parallel VM can be internal/experimental and keep Interpreter as default. Replacing execution backend requires cross-backend behavioral equivalence.</p>
+<h3 id="risks-11">Risks</h3>
+<p>Two engines diverging; test oracle problems; optimizer changing side effects/errors; debug metadata and source spans.</p>
+<h3 id="recommendation-11">Recommendation</h3>
+<p>Retain Interpreter as reference semantics and default release engine. Define language conformance suite first, create benchmark workloads, then prototype Bytecode VM as optional backend. No JIT until VM benchmarks establish a bottleneck and a speed target.</p>
+<p><strong>Founder decision:</strong> approve Interpreter baseline + optional VM research / choose another sequence.</p>
+<hr />
+<h2 id="adr-0012--garbage-collection-and-ffi-ownership">ADR-0012 — Garbage Collection and FFI ownership</h2>
+<p><strong>Статус:</strong> Proposed · Requires Founder Approval<br />
+<strong>Затронуто:</strong> Runtime tagged values, embedding API, future FFI, host objects, collections.</p>
+<h3 id="context-12">Context</h3>
+<p>The current runtime stores values in JavaScript; memory reclamation is delegated to V8 GC. No language-owned GC exists. Future FFI to C/C++/Rust/Python introduces ownership and lifetime problems.</p>
+<h3 id="problem-12">Problem</h3>
+<p>Need distinguish GC strategy for managed language values from ownership rules at native boundaries. A custom GC is not automatically required simply because the language uses automatic memory management.</p>
+<h3 id="options-12">Options</h3>
+<ol>
+<li><strong>Host GC only (V8)</strong> — current Node runtime; simplest. If future Runtime remains JS-hosted, delegate collection.</li>
+<li><strong>Tracing GC in native Runtime</strong> — mark/sweep or generational; appropriate for a native VM but substantial implementation/runtime burden.</li>
+<li><strong>Reference counting</strong> — deterministic release and FFI integration, but cycles and overhead.</li>
+<li><strong>Hybrid handles/roots at FFI boundary</strong> — host-managed values with explicit handles, pinning and ownership contracts; complements either collector.</li>
+</ol>
+<h3 id="compatibility-with-100-12">Compatibility with 1.0.0</h3>
+<p>V8 GC behavior is already implementation detail. Exposing raw internal object layouts to hosts would make later migration difficult; current API documents primitives as supported host inputs and rejects undefined.</p>
+<h3 id="risks-12">Risks</h3>
+<p>Use-after-free, double-free, cycles, callbacks retaining objects, async callbacks outliving scopes, exception crossing ABI, pinned objects, string encoding.</p>
+<h3 id="recommendation-12">Recommendation</h3>
+<p>Do not implement custom GC for the Node-based 1.0.0 release. Keep language API independent of JS object layout. For future native VM, decide collector only after representation/latency/embedded constraints are benchmarked. Define FFI around opaque handles, explicit ownership (<code>borrowed</code>, <code>owned</code>, <code>shared</code>), rooting/pinning rules, exception translation, and stable C ABI boundary.</p>
+<p><strong>Founder decision:</strong> approve host GC for Node runtime; defer native GC choice until backend/FFI design.</p>
+</article>
+      <nav class="article-pager" aria-label="Document navigation"><span></span><a class="pager-card next" href="../architecture/COMPATIBILITY-STRATEGY-1.0.0-RU.html"><span>Следующий раздел</span><strong>OzvyxScript — Compatibility Strategy 1.0.0 →</strong></a></nav>
+      <footer class="article-footer"><span>© 2026 OzvyxScript · MIT License</span><a href="https://github.com/mixailneAI/OzvyxScript" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a></footer>
+    </main>
+    <aside class="toc-panel" aria-label="Table of contents"><div class="toc-sticky"><div class="toc-title">На этой странице</div><nav id="toc-list"><span class="toc-empty">Заголовки появятся здесь</span></nav><div class="toc-bottom"><span class="toc-line"></span><span>OZVYXSCRIPT / 1.0.0</span></div></div></aside>
+  </div>
+  <script defer src="../site/assets/app.js"></script>
+</body>
+</html>

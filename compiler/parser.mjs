@@ -8,7 +8,8 @@ export class Parser {
   }
 
   error(msg) {
-    throw new OzvyxError(msg, this.current().line, this.file);
+    const token = this.current();
+    throw new OzvyxError(msg, token.line, this.file, token.column ?? null, token.start ?? null, token.end ?? null);
   }
 
   current() { return this.tokens[this.pos]; }
@@ -340,6 +341,13 @@ export class Parser {
       }
       case 'IDENT': {
         const name = this.advance().value;
+        let choiceName = null;
+        let variantName = name;
+        if (this.peek() === 'DOT') {
+          this.advance();
+          choiceName = name;
+          variantName = this.expect('IDENT').value;
+        }
         if (this.peek() === 'LPAREN') {
           this.advance();
           const bindings = [];
@@ -354,9 +362,13 @@ export class Parser {
           }
           this.skipNewlines();
           this.expect('RPAREN');
-          return { type: 'ConstructorPattern', name, bindings };
+          return choiceName
+            ? { type: 'QualifiedConstructorPattern', choiceName, name: variantName, bindings }
+            : { type: 'ConstructorPattern', name: variantName, bindings };
         }
-        return { type: 'IdentifierPattern', name };
+        return choiceName
+          ? { type: 'QualifiedIdentifierPattern', choiceName, name: variantName }
+          : { type: 'IdentifierPattern', name };
       }
       default:
         this.error('Неверный паттерн в switch');

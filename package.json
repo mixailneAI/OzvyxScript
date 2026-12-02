@@ -1,7 +1,7 @@
 {
   "name": "ozvyxscript",
   "version": "1.0.0",
-  "description": "A compact, embeddable scripting language for automation, prototyping, and data processing.",
+  "description": "A readable, embeddable scripting language for automation and data processing.",
   "type": "module",
   "main": "./compiler/index.mjs",
   "exports": {
@@ -16,8 +16,22 @@
     "examples/",
     "English-Docs/",
     "Russian-Docs/",
+    "spec/",
+    "architecture/",
     "README.md",
-    "LICENSE"
+    "CHANGELOG.md",
+    "RELEASE-MANIFEST.md",
+    "BREAKING-CHANGES.md",
+    "LICENSE",
+    "SECURITY.md",
+    "CONTRIBUTING.md",
+    "index.html",
+    "site/",
+    "404.html",
+    "robots.txt",
+    "sitemap.xml",
+    "requirements-site.txt",
+    "scripts/build-site.py"
   ],
   "scripts": {
     "check": "node scripts/check-project.mjs",
@@ -25,8 +39,11 @@
     "test:cases": "node tests/run-tests.mjs",
     "test:interpreter": "node tests/interpreter.test.mjs",
     "test:examples": "node tests/run-examples.mjs",
-    "test": "npm run check && npm run test:cases && npm run test:interpreter && npm run test:examples",
-    "prepublishOnly": "npm test"
+    "test": "npm run check && npm run test:cases && npm run test:interpreter && npm run test:release && npm run test:examples",
+    "prepublishOnly": "npm test",
+    "test:release": "node tests/release-regression.test.mjs",
+    "site:build": "python scripts/build-site.py",
+    "site:check": "python scripts/build-site.py --check"
   },
   "keywords": [
     "ozvyxscript",

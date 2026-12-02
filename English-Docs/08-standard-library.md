@@ -54,7 +54,7 @@ print("x =", 10, "y =", 20)
 
 ### Length: `len`
 
-`len(value)` returns the number of characters in a string, the number of elements in a list, or the number of entries in a map:
+`len(value)` returns the number of Unicode code points in a string, the number of elements in a list, or the number of entries in a map:
 
 ```ozvx
 print(len("ozvyx"))
@@ -223,7 +223,7 @@ Import it with `import text`.
 | `text.trim(value)` | 1 | Removes whitespace at both ends. |
 | `text.replace(value, search, replacement)` | 3 | Replaces all occurrences of the search string. |
 | `text.repeat(value, count)` | 2 | Repeats the string the given number of times. |
-| `text.reverse(value)` | 1 | Reverses the string by UTF-16 code units. |
+| `text.reverse(value)` | 1 | Reverses Unicode code points without splitting surrogate pairs; grapheme clusters are not preserved as units. |
 | `text.split(value, separator)` | 2 | Splits text and returns a list. |
 | `text.join(list, separator)` | 2 | Joins a list's elements into a string. |
 

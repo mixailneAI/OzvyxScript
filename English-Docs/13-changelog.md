@@ -3,7 +3,7 @@
 
 ## Contents
 
-- [1.0.0 — 2026-11-30](#100--2026-11-30)
+- [1.0.0 — 2026-12-02](#100--2026-12-02)
 - [0.x development history](#0x-development-history)
 - [Compatibility policy for 1.x](#compatibility-policy-for-1x)
 - [Release verification](#release-verification)
@@ -12,13 +12,18 @@
 
 This file records user-visible changes. Dates use ISO format (`YYYY-MM-DD`). OzvyxScript follows [Semantic Versioning](https://semver.org/): MAJOR for incompatible language or API changes, MINOR for backward-compatible features, and PATCH for backward-compatible fixes.
 
-## 1.0.0 — 2026-11-30
+## 1.0.0 — 2026-12-02
 
-First stable release.
+Stable Release build prepared from the GitHub Beta source. The archive does not claim that the package has been published to npm or that a GitHub Release has been created.
 
 ### Language and runtime
 
-- Stabilized the lexer, recursive-descent parser, and AST interpreter.
+- Retained the Lexer, recursive-descent Parser, and AST Interpreter; the public execution architecture was not rewritten.
+- Rejected same-scope redeclarations while preserving child-scope shadowing.
+- Added qualified `ChoiceName.Variant` constructors and patterns; unqualified aliases remain when unambiguous.
+- Unknown and unfinished string escapes now raise errors.
+- `len(Text)` and `text.reverse` operate on Unicode code points; `text.find` retains UTF-16 offsets.
+- Lexer tokens now include `column`, `start`, and `end`; parser diagnostics include token columns and UTF-16 source offsets.
 - Kept the v1.0 grammar aligned with the published syntax reference; anonymous function expressions are not part of this release.
 - Added strict argument-count validation for user functions, built-ins, standard-library functions, collection methods, and choice constructors.
 - Accounted for positional default parameters and evaluate defaults in parameter order.
@@ -32,7 +37,7 @@ First stable release.
 ### Tooling and tests
 
 - Published CLI commands `run` and `check`, plus `--version` and `--help`.
-- Added regression coverage for arity, defaults, call stacks, module failures, runtime types, collection boundaries, and embedding behavior.
+- Preserved the existing 23 language fixtures, 68 runtime assertions, and 7 examples; added a separate 42-assertion Release suite for redeclarations, Choice namespaces and typed pattern matching, escapes, Unicode, and source locations.
 - Added runnable examples and a project verification command.
 - Updated package metadata, CLI version reporting, and lockfile to `1.0.0`.
 

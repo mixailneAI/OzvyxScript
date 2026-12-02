@@ -5,6 +5,7 @@
 ## Contents
 
 - [When migration is needed](#when-migration-is-needed)
+- [Moving from `1.0.0 Beta` to `1.0.0 Release`](#moving-from-100-beta-to-100-release)
 - [Moving from 0.x development snapshots to 1.0.0](#moving-from-0x-development-snapshots-to-100)
 - [Function argument validation](#function-argument-validation)
 - [Named function values](#named-function-values)
@@ -18,6 +19,18 @@
 A migration is needed when a project moves from an earlier development snapshot or adopts a release that intentionally changes language or runtime behavior. The 1.0.0 release freezes the documented grammar. For future versions in the 1.x line, existing documented programs are expected to remain compatible.
 
 The repository's 0.x material describes development state and plans rather than a guaranteed published compatibility line. Treat scripts written against those snapshots as source to review, not as code covered by a formal 0.x-to-1.0 compatibility promise.
+
+## Moving from `1.0.0 Beta` to `1.0.0 Release`
+
+The Release build fixes several semantics before the stable contract is frozen:
+
+1. **Redeclarations.** Repeating `let`/`const`/`fn`/`record`/`choice` in the same scope now raises an error. Use `name = value` to update a binding; child-scope shadowing remains allowed.
+2. **Choice namespaces.** Prefer `Result.Ok(value)` and `Result.None`. The short `Ok(value)` form remains while its name does not collide with another binding. `on Result.Ok(value)` patterns verify both Choice type and variant.
+3. **Escape sequences.** Unknown escapes now raise an error. Use `\\` for a literal backslash (for example, `C:\\temp`).
+4. **Unicode text.** `len(text)` counts Unicode code points; `text.reverse(text)` no longer breaks surrogate pairs. `text.find` continues to return a UTF-16 code-unit offset.
+5. **Diagnostics.** Lexer tokens include `line`, `column`, `start`, and `end`; positions use UTF-16 code units, `column` is one-based, `start` is zero-based, and `end` is exclusive.
+
+Run `npm test` on a preserved Beta checkout before upgrading. After migration, run `node dist/cli.js check <file>` and execute real scenarios: syntax checking does not detect unresolved names or runtime errors.
 
 ## Moving from 0.x development snapshots to 1.0.0
 

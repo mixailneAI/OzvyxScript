@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090f1d">
+  <meta name="description" content="OzvyxScript Language Specification 1.0.0 Normative English edition · OzvyxScript 1.0.0 Release Research baseline: the submitted GitHub Beta source archive, SHA-256 d9a03fe6b7cc11ce178ec490c543c2c0e6c1475f6b125c5ab5b90e60">
+  <meta property="og:title" content="OzvyxScript Language Specification 1.0.0 — OzvyxScript">
+  <meta property="og:description" content="OzvyxScript Language Specification 1.0.0 Normative English edition · OzvyxScript 1.0.0 Release Research baseline: the submitted GitHub Beta source archive, SHA-256 d9a03fe6b7cc11ce178ec490c543c2c0e6c1475f6b125c5ab5b90e60">
+  <meta property="og:type" content="article">
+  <title>OzvyxScript Language Specification 1.0.0 — OzvyxScript Docs</title>
+  <link rel="icon" href="../site/assets/brand.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../site/assets/styles.css">
+</head>
+<body data-site-root="../" data-page-id="spec/ozvyxscript-language-specification-1.0.0-en" data-lang="en">
+  <div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
+  <header class="topbar">
+    <a class="brand" href="../index.html" aria-label="OzvyxScript home">
+      <span class="brand-mark">O<span>.</span></span><span class="brand-word">Ozvyx<span>Script</span></span>
+    </a>
+    <div class="topbar-center"><span class="topbar-context">Language specification</span><span class="release-pill">v1.0.0 <i></i> Release</span></div>
+    <div class="topbar-actions">
+      <label class="global-search"><span class="search-icon">⌕</span><input type="search" id="doc-search" placeholder="Search documentation…" autocomplete="off"><kbd>Ctrl K</kbd></label>
+      <div id="search-results" class="search-results" hidden></div>
+      <a class="top-link language-switch" href="../spec/OzvyxScript-Language-Specification-1.0.0-RU.html">Русский</a>
+      <button class="icon-button" id="theme-toggle" type="button" aria-label="Toggle theme" title="Toggle theme">◐</button>
+      <button class="icon-button mobile-menu-button" id="mobile-menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+    </div>
+  </header>
+  <div class="mobile-scrim" id="mobile-scrim"></div>
+  <div class="docs-layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-heading"><span>NAVIGATION</span><span class="sidebar-version">01 / 1.0.0</span></div>
+      <nav class="side-nav" aria-label="Documentation navigation"><div class="nav-group"><div class="nav-group-title">Guides</div><div class="nav-items"><a class="nav-link" href="../English-Docs/01-overview.html" data-page-link="english-docs/01-overview"><span class="nav-link-text">OzvyxScript Overview</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/02-installation.html" data-page-link="english-docs/02-installation"><span class="nav-link-text">Installation and Setup</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/03-quickstart.html" data-page-link="english-docs/03-quickstart"><span class="nav-link-text">Quickstart</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/04-practices.html" data-page-link="english-docs/04-practices"><span class="nav-link-text">Practical Practices</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/05-language.html" data-page-link="english-docs/05-language"><span class="nav-link-text">Language and Syntax</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/06-cli.html" data-page-link="english-docs/06-cli"><span class="nav-link-text">CLI and Command Line</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/07-syntax-reference.html" data-page-link="english-docs/07-syntax-reference"><span class="nav-link-text">Syntax Reference</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/08-standard-library.html" data-page-link="english-docs/08-standard-library"><span class="nav-link-text">Standard Library</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/09-errors.html" data-page-link="english-docs/09-errors"><span class="nav-link-text">Error Handling and Diagnostics</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/10-architecture.html" data-page-link="english-docs/10-architecture"><span class="nav-link-text">Interpreter Architecture</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/11-extending.html" data-page-link="english-docs/11-extending"><span class="nav-link-text">Extending and Embedding OzvyxScript</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/12-faq.html" data-page-link="english-docs/12-faq"><span class="nav-link-text">Frequently Asked Questions</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/13-changelog.html" data-page-link="english-docs/13-changelog"><span class="nav-link-text">Changelog</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/14-migration.html" data-page-link="english-docs/14-migration"><span class="nav-link-text">Migration Guide</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a></div></div><div class="nav-group"><div class="nav-group-title">Language specification</div><div class="nav-items"><a class="nav-link is-active" href="../spec/OzvyxScript-Language-Specification-1.0.0-EN.html" data-page-link="spec/ozvyxscript-language-specification-1.0.0-en"><span class="nav-link-text">OzvyxScript Language Specification 1.0.0</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a></div></div><div class="nav-group"><div class="nav-group-title">Architecture &amp; engineering</div><div class="nav-items"><a class="nav-link" href="../architecture/RELEASE-DECISIONS-1.0.0-EN.html" data-page-link="architecture/release-decisions-1.0.0-en"><span class="nav-link-text">OzvyxScript 1.0.0 Release — Accepted Architecture Decisions</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../architecture/audit/SOURCE-EVIDENCE-INDEX.html" data-page-link="architecture/audit/source-evidence-index"><span class="nav-link-text">Source Evidence Index — OzvyxScript archive</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a></div></div><div class="nav-group"><div class="nav-group-title">Project</div><div class="nav-items"><a class="nav-link" href="../BREAKING-CHANGES.html" data-page-link="breaking-changes"><span class="nav-link-text">OzvyxScript 1.0.0 Beta → Release compatibility notes</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../CHANGELOG.html" data-page-link="changelog"><span class="nav-link-text">Changelog</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../CONTRIBUTING.html" data-page-link="contributing"><span class="nav-link-text">Contributing to OzvyxScript</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../README.html" data-page-link="readme"><span class="nav-link-text">OzvyxScript</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../RELEASE-MANIFEST.html" data-page-link="release-manifest"><span class="nav-link-text">OzvyxScript 1.0.0 Release — Build Manifest</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../SECURITY.html" data-page-link="security"><span class="nav-link-text">Security Policy</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a></div></div></nav>
+      <div class="sidebar-bottom"><a href="../README.html">Project overview</a><a href="https://github.com/mixailneAI/OzvyxScript" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+    </aside>
+    <main class="article-main" id="main-content">
+      <div class="article-toolbar">
+        <a class="back-home" href="../index.html">← Home</a>
+        <div class="article-tools"><span class="reading-time">◷ 25 min read</span><button class="text-button" type="button" id="print-page">Print</button></div>
+      </div>
+      <div class="article-heading-meta"><span class="article-category">Language specification</span><span class="meta-dot">·</span><span>English</span><span class="meta-dot">·</span><span>OzvyxScript 1.0.0</span></div>
+      <div class="article-actions"><a class="download-button" href="../spec/OzvyxScript-Language-Specification-1.0.0-EN.md" download>↓ <span>Download Markdown</span></a><span class="source-note">Original Markdown is preserved</span></div>
+      <details class="mobile-toc" id="mobile-toc"><summary>On this page</summary><nav id="mobile-toc-list"></nav></details>
+      <article class="prose" id="article"><h1 id="ozvyxscript-language-specification-100">OzvyxScript Language Specification 1.0.0</h1>
+<p><strong>Normative English edition · OzvyxScript 1.0.0 Release</strong><br />
+<strong>Research baseline:</strong> the submitted GitHub Beta source archive, SHA-256 <code>d9a03fe6b7cc11ce178ec490c543c2c0e6c1475f6b125c5ab5b90e6031d7e13a</code>.
+<strong>Scope:</strong> the actual behavior of the separate <code>1.0.0 Release</code> source tree prepared from that baseline; future capabilities are excluded.</p>
+<blockquote>
+<p>This is the normative specification for the shipped <code>1.0.0 Release</code> source tree. It documents implemented behavior only. Items explicitly marked as Open Questions or limitations are not promises of future functionality.</p>
+</blockquote>
+<h2 id="1-status-vocabulary">1. Status vocabulary</h2>
+<ul>
+<li><strong>Observed</strong> — confirmed directly by source code and/or execution.</li>
+<li><strong>Documented</strong> — promised by the current project documentation.</li>
+<li><strong>Open Question</strong> — behavior is ambiguous, underspecified, or not covered by tests.</li>
+<li><strong>Not in 1.0.0</strong> — absent; must not be implied by this specification.</li>
+</ul>
+<h2 id="2-language-and-execution-model">2. Language and execution model</h2>
+<p>OzvyxScript 1.0.0 is a dynamically evaluated scripting language. The implementation consists of a Lexer, recursive-descent Parser, AST represented by plain JavaScript objects, and an AST Interpreter. Source files use the <code>.ozvx</code> extension and UTF-8 text encoding.</p>
+<p>Execution proceeds from the first statement in source order. <code>run()</code> returns the result of the last top-level statement. Runtime values use JavaScript primitives and tagged objects.</p>
+<p><strong>Not in 1.0.0:</strong> bytecode compiler/VM, JIT, native code generation, static type checker, semantic analyzer, async/await, a language-owned garbage collector, sandbox, public user-plugin API, macros, reflection, and anonymous function expressions.</p>
+<h2 id="3-lexical-grammar">3. Lexical grammar</h2>
+<h3 id="31-whitespace-and-separators">3.1. Whitespace and separators</h3>
+<ul>
+<li>Space <code>U+0020</code>, tab <code>U+0009</code>, and carriage return <code>U+000D</code> are skipped.</li>
+<li>Line feed <code>U+000A</code> emits a <code>NEWLINE</code> token outside string literals.</li>
+<li>Semicolon <code>;</code> also emits <code>NEWLINE</code>; it is a statement separator, not an operator.</li>
+<li>At program and block level, the Parser skips <code>NEWLINE</code> tokens between statements. It does not require an explicit separator between every possible adjacent pair of statements; relying on adjacency is discouraged.</li>
+<li>The Parser explicitly skips line breaks in function parameter lists, call arguments, Lists, Maps, <code>record</code>/<code>choice</code> declarations, <code>switch</code> branches, pattern bindings, and selected import/export forms. A newline is not a general expression-continuation operator.</li>
+<li>After an <code>if</code> block's closing brace, the Parser temporarily skips newlines while looking for <code>else</code>.</li>
+</ul>
+<p>For portable code, terminate each ordinary statement with a newline or <code>;</code> and only split expressions across lines at Parser-supported positions.</p>
+<h3 id="32-comments">3.2. Comments</h3>
+<p><code>#</code> starts a single-line comment through the next LF or end of file. It may appear on its own line or after code. <code>## ...</code> lines are ordinary line comments used by documentation as doc comments; they have no separate parser semantics. Block comments do not exist.</p>
+<h3 id="33-identifiers">3.3. Identifiers</h3>
+<p>The actual lexical form is:</p>
+<pre><code class="language-ebnf">Identifier = (&quot;A&quot;..&quot;Z&quot; | &quot;a&quot;..&quot;z&quot; | &quot;_&quot;) ,
+             { &quot;A&quot;..&quot;Z&quot; | &quot;a&quot;..&quot;z&quot; | &quot;0&quot;..&quot;9&quot; | &quot;_&quot; } ;
+</code></pre>
+<p>Identifiers are ASCII-only, case-sensitive, and cannot contain hyphens. Unicode letters are not recognized by the current Lexer.</p>
+<p>Unicode identifiers are not supported in <code>1.0.0</code>; identifiers are ASCII-only. Unicode is supported in string literals and comments. Any future identifier expansion requires a specified Unicode version, normalization policy, and protection guidance for visually confusable names.</p>
+<h3 id="34-keywords">3.4. Keywords</h3>
+<p>The actual <code>KEYWORDS</code> set in <code>compiler/lexer.mjs</code> is:</p>
+<pre><code class="language-text">let const fn if else switch on until for in repeat
+break continue return import export from record choice
+true false null some none ok fail
+</code></pre>
+<p><code>from</code> is present in the Lexer and Parser but omitted from the current English syntax-reference keyword table. It is included here as reserved.</p>
+<h3 id="35-numeric-literals">3.5. Numeric literals</h3>
+<pre><code class="language-ebnf">Integer = Digit , { Digit } ;
+Float   = Digit , { Digit } , &quot;.&quot; , Digit , { Digit } ;
+Digit   = &quot;0&quot;..&quot;9&quot; ;
+</code></pre>
+<p>Examples: <code>0</code>, <code>42</code>, <code>19.95</code>, <code>0.5</code>. A sign is not part of the literal: <code>-5</code> is unary minus plus an integer. Exponent notation, digit separators, hexadecimal/binary/octal literals, and leading-dot floats are not implemented.</p>
+<p>Numbers use JavaScript <code>number</code>. Runtime type name is <code>Int</code> when <code>Number.isInteger(value)</code> is true and <code>Float</code> otherwise. Therefore <code>3.0</code> has runtime type <code>Int</code>. Record/Choice field type <code>Float</code> accepts any JS number, including an integer-valued one.</p>
+<h3 id="36-string-literals">3.6. String literals</h3>
+<p>Strings are delimited by double quotes. Implemented escapes:</p>
+<table>
+<thead>
+<tr>
+  <th>Escape</th>
+  <th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>\n</code></td>
+  <td>LF</td>
+</tr>
+<tr>
+  <td><code>\t</code></td>
+  <td>TAB</td>
+</tr>
+<tr>
+  <td><code>\&quot;</code></td>
+  <td><code>&quot;</code></td>
+</tr>
+<tr>
+  <td><code>\\</code></td>
+  <td><code>\\</code></td>
+</tr>
+</tbody>
+</table>
+<p>Only <code>\n</code>, <code>\t</code>, <code>\&quot;</code>, and <code>\\</code> are supported. An unknown or unfinished escape raises <code>OzvyxError</code>; the backslash is never silently discarded. To represent the literal characters <code>\q</code>, write <code>\\q</code>.</p>
+<p>A physical LF inside a quoted string is accepted, appended to the string value, and increments the line counter. This is the observed 1.0.0 Lexer behavior; explicit <code>\n</code> escapes are recommended for portable, readable source. An unterminated string raises <code>OzvyxError</code>.</p>
+<p>Strings are JavaScript UTF-16 strings. <code>len(text)</code> and <code>text.reverse()</code> operate on Unicode code points (not grapheme clusters). <code>text.find()</code> returns a UTF-16 code-unit offset because it delegates to JavaScript <code>indexOf</code>. Combining marks and emoji ZWJ sequences are not treated as a single grapheme cluster.</p>
+<h3 id="37-punctuation-and-operators">3.7. Punctuation and operators</h3>
+<p>Recognized tokens:</p>
+<pre><code class="language-text">+ - * / % = == != &lt; &gt; &lt;= &gt;= ! &amp;&amp; ||
++= -= *= /= %=
+( ) { } [ ] , : . ;
+</code></pre>
+<p>An unknown character raises a lexical error. <code>;</code> is converted into <code>NEWLINE</code>.</p>
+<h2 id="4-syntax">4. Syntax</h2>
+<p>The following compact EBNF describes constructs recognized by the Parser; it does not imply a broader language than the implementation supports.</p>
+<pre><code class="language-ebnf">Program          = { NEWLINE } , { Statement , { NEWLINE } } , EOF ;
+Statement        = VariableDecl | FunctionDecl | IfStmt | UntilStmt
+                 | ForStmt | RepeatStmt | BreakStmt | ContinueStmt
+                 | ReturnStmt | ImportStmt | ExportStmt | RecordDecl
+                 | ChoiceDecl | SwitchStmt | Block | ExpressionStmt ;
+VariableDecl     = (&quot;let&quot; | &quot;const&quot;) , Identifier , &quot;=&quot; , Expression ;
+FunctionDecl     = &quot;fn&quot; , Identifier , &quot;(&quot; , [ Parameters ] , &quot;)&quot; , Block ;
+Parameters       = Parameter , { &quot;,&quot; , Parameter } ;
+Parameter        = Identifier , [ &quot;=&quot; , Expression ] ;
+IfStmt           = &quot;if&quot; , Expression , Block , [ &quot;else&quot; , (IfStmt | Block) ] ;
+UntilStmt        = &quot;until&quot; , Expression , Block ;
+ForStmt          = &quot;for&quot; , Identifier , &quot;in&quot; , Expression , Block ;
+RepeatStmt       = &quot;repeat&quot; , [ Expression ] , Block ;
+BreakStmt        = &quot;break&quot; ;
+ContinueStmt     = &quot;continue&quot; ;
+ReturnStmt       = &quot;return&quot; , [ Expression ] ;
+Block            = &quot;{&quot; , { NEWLINE } , { Statement , { NEWLINE } } , &quot;}&quot; ;
+ExpressionStmt   = Expression ;
+</code></pre>
+<p>Additional productions for imports, type declarations, patterns, and expression hierarchy:</p>
+<pre><code class="language-ebnf">ImportStmt       = &quot;import&quot; , ( Identifier
+                 | &quot;{&quot; , Identifier , { &quot;,&quot; , Identifier } , &quot;}&quot; , &quot;from&quot; , String ) ;
+ExportStmt       = &quot;export&quot; , ( FunctionDecl | VariableDecl | RecordDecl | ChoiceDecl
+                 | &quot;{&quot; , Identifier , { &quot;,&quot; , Identifier } , &quot;}&quot; , &quot;from&quot; , String ) ;
+RecordDecl       = &quot;record&quot; , Identifier , &quot;{&quot; , { NEWLINE } ,
+                   [ RecordField , { [ &quot;,&quot; ] , { NEWLINE } , RecordField } , [ &quot;,&quot; ] ] , &quot;}&quot; ;
+RecordField      = Identifier , &quot;:&quot; , Identifier ;
+ChoiceDecl       = &quot;choice&quot; , Identifier , &quot;{&quot; , { NEWLINE } ,
+                   [ ChoiceVariant , { [ &quot;,&quot; ] , { NEWLINE } , ChoiceVariant } , [ &quot;,&quot; ] ] , &quot;}&quot; ;
+ChoiceVariant    = Identifier , [ &quot;(&quot; , [ Identifier , { &quot;,&quot; , Identifier } ] , &quot;)&quot; ] ;
+SwitchStmt       = &quot;switch&quot; , Expression , &quot;{&quot; , { NEWLINE } ,
+                   { ( &quot;on&quot; , Pattern , Block | &quot;else&quot; , Block ) , { NEWLINE } } , &quot;}&quot; ;
+Pattern          = Literal | &quot;none&quot; | Identifier | QualifiedPattern
+                 | ( Identifier | &quot;some&quot; | &quot;ok&quot; | &quot;fail&quot; ) ,
+                   &quot;(&quot; , [ Identifier , { &quot;,&quot; , Identifier } ] , &quot;)&quot; ;
+QualifiedPattern = Identifier , &quot;.&quot; , Identifier , [ &quot;(&quot; , [ Identifier , { &quot;,&quot; , Identifier } ] , &quot;)&quot; ] ;
+Expression       = Assignment ;
+Assignment       = LogicalOr , [ AssignOperator , Assignment ] ;
+LogicalOr        = LogicalAnd , { &quot;||&quot; , LogicalAnd } ;
+LogicalAnd       = Equality , { &quot;&amp;&amp;&quot; , Equality } ;
+Equality         = Comparison , { ( &quot;==&quot; | &quot;!=&quot; ) , Comparison } ;
+Comparison       = Addition , { ( &quot;&lt;&quot; | &quot;&lt;=&quot; | &quot;&gt;&quot; | &quot;&gt;=&quot; ) , Addition } ;
+Addition         = Multiplication , { ( &quot;+&quot; | &quot;-&quot; ) , Multiplication } ;
+Multiplication   = Unary , { ( &quot;*&quot; | &quot;/&quot; | &quot;%&quot; ) , Unary } ;
+Unary            = [ &quot;!&quot; | &quot;-&quot; ] , Unary | Postfix ;
+Postfix          = Primary , { CallSuffix | IndexSuffix | MemberSuffix | RecordSuffix } ;
+CallSuffix       = &quot;(&quot; , [ Expression , { &quot;,&quot; , Expression } ] , &quot;)&quot; ;
+IndexSuffix      = &quot;[&quot; , Expression , &quot;]&quot; ;
+MemberSuffix     = &quot;.&quot; , Identifier ;
+RecordSuffix     = &quot;{&quot; , Identifier , &quot;:&quot; , Expression ,
+                   { &quot;,&quot; , Identifier , &quot;:&quot; , Expression } , [ &quot;,&quot; ] , &quot;}&quot; ;
+Primary          = Integer | Float | String | &quot;true&quot; | &quot;false&quot; | &quot;null&quot;
+                 | &quot;none&quot; | Identifier | &quot;some&quot; | &quot;ok&quot; | &quot;fail&quot;
+                 | &quot;(&quot; , Expression , &quot;)&quot; | ListLiteral | MapLiteral ;
+ListLiteral      = &quot;[&quot; , [ Expression , { &quot;,&quot; , Expression } , [ &quot;,&quot; ] ] , &quot;]&quot; ;
+MapLiteral       = &quot;{&quot; , [ MapEntry , { &quot;,&quot; , MapEntry } , [ &quot;,&quot; ] ] , &quot;}&quot; ;
+MapEntry         = Expression , &quot;:&quot; , Expression ;
+AssignOperator   = &quot;=&quot; | &quot;+=&quot; | &quot;-=&quot; | &quot;*=&quot; | &quot;/=&quot; | &quot;%=&quot; ;
+String           = double-quoted string literal ;
+Literal          = Integer | Float | String | &quot;true&quot; | &quot;false&quot; | &quot;null&quot; ;
+</code></pre>
+<p>This EBNF normalizes the Parser structure for readability. The exact behavior of optional commas/newlines inside <code>record</code> and <code>choice</code> declarations, and the lack of a mandatory separator between some adjacent statements, remain implementation quirks; add explicit tests before publishing them normatively. <code>RecordSuffix</code> is recognized only after an expression whose AST node is an <code>Identifier</code>; literal fields are comma-separated. Type declaration bodies are more permissive. An empty Record declaration parses, but the current postfix parser does not recognize an empty <code>Name {}</code> literal. The grammar accepts a broader assignment left-hand expression than the runtime allows; assignability is validated during execution.</p>
+<p>Parser details:</p>
+<ul>
+<li>A function declaration must be named; anonymous function expressions are absent.</li>
+<li>Parameter names must be unique within a function.</li>
+<li>Defaults use <code>= expression</code>; arguments are positional only.</li>
+<li><code>return</code> without an expression is accepted before <code>NEWLINE</code>, <code>}</code>, or <code>EOF</code> and returns <code>null</code>.</li>
+<li><code>repeat</code> without a count is an unbounded loop until control flow exits it.</li>
+<li><code>break</code>, <code>continue</code>, and <code>return</code> exist syntactically, but valid context is checked during execution.</li>
+<li><code>record</code> and <code>choice</code> declaration bodies accept comma/newline-separated members; the current Parser does not always require commas between declaration members.</li>
+</ul>
+<h2 id="5-expressions-and-operator-precedence">5. Expressions and operator precedence</h2>
+<p>From highest to lowest:</p>
+<ol>
+<li>Calls <code>f(x)</code>, indexing <code>a[i]</code>, member access <code>a.b</code>.</li>
+<li>Unary <code>!</code>, unary <code>-</code>.</li>
+<li><code>*</code>, <code>/</code>, <code>%</code>.</li>
+<li><code>+</code>, <code>-</code>.</li>
+<li><code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code>.</li>
+<li><code>==</code>, <code>!=</code>.</li>
+<li><code>&amp;&amp;</code>.</li>
+<li><code>||</code>.</li>
+<li><code>=</code>, <code>+=</code>, <code>-=</code>, <code>*=</code>, <code>/=</code>, <code>%=</code>.</li>
+</ol>
+<p>Call/index/member chains are parsed as postfix expressions. Assignment is right-associative; the other binary levels are left-associative.</p>
+<h3 id="51-arithmetic-and-comparisons">5.1. Arithmetic and comparisons</h3>
+<ul>
+<li><code>+</code> adds two numbers; concatenates two texts; or concatenates a text with a number using <code>toString</code>. Other combinations raise a runtime error.</li>
+<li><code>-</code>, <code>*</code>, <code>/</code>, <code>%</code> require two numbers.</li>
+<li>Division or remainder by zero raises a runtime error.</li>
+<li><code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>&gt;=</code> accept two strings or two numbers.</li>
+<li><code>==</code> and <code>!=</code> use runtime equality. Structural comparison is implemented for Lists, Maps, Records, Choices, Maybe, and Outcome in the corresponding <code>isEqual</code> branches.</li>
+<li>Numeric operations follow JavaScript <code>number</code> behavior.</li>
+</ul>
+<h3 id="52-logic-and-truthiness">5.2. Logic and truthiness</h3>
+<p><code>&amp;&amp;</code> and <code>||</code> short-circuit and return one of their operand values, not necessarily a Boolean. <code>!</code> returns a Boolean.</p>
+<p>False-like values: <code>null</code>, internal/host <code>undefined</code>, <code>none</code>, <code>false</code>, numeric zero, empty text, empty List, and empty Map. Other values are truthy.</p>
+<h3 id="53-assignment">5.3. Assignment</h3>
+<p>Supported targets are Identifier, IndexExpression, and Map MemberExpression. Compound assignment operators are those listed above. List indexes must already exist; Map index assignment may create a key. Record fields cannot be assigned. Assignment to an undeclared identifier raises an error.</p>
+<h2 id="6-statements-and-control-flow">6. Statements and control flow</h2>
+<h3 id="61-variables-and-constants">6.1. Variables and constants</h3>
+<p><code>let name = expr</code> declares a binding; <code>const name = expr</code> declares a binding that <code>Environment.set</code> will not reassign. A declaration evaluates to its initializer value.</p>
+<p><code>const</code> protects the binding, not a deep-frozen object: List/Map contents can still be mutated through collection operations. Direct Record field assignment is forbidden.</p>
+<p>Redeclaring a name in the same Environment is rejected for <code>let</code>, <code>const</code>, functions, Record, and Choice types. The attempt raises <code>OzvyxError</code>. The check occurs before evaluating a <code>let</code>/<code>const</code> initializer. Shadowing in a child scope is allowed. A child declaration may shadow a binding from a parent Environment, including a built-in or host-provided binding.</p>
+<h3 id="62-scope">6.2. Scope</h3>
+<p>An Environment contains a <code>Map</code> of bindings, a <code>Set</code> of constant names, and an optional parent Environment. Lookup and assignment walk the parent chain. Blocks create child Environments. Function calls create an Environment whose parent is the closure Environment. <code>for</code> creates a separate loop Environment for each element.</p>
+<p>A function captures its current Environment (lexical closure). Functions are first-class values: named functions can be passed as arguments and stored in variables.</p>
+<h3 id="63-conditions">6.3. Conditions</h3>
+<p><code>if expression { ... } [else if ... | else { ... }]</code>. Conditions use truthiness. Exactly one branch executes; the statement result is the executed block result or <code>null</code> when no branch matches.</p>
+<h3 id="64-loops">6.4. Loops</h3>
+<ul>
+<li><code>until condition { ... }</code>: condition is checked before each iteration; body repeats while condition is false-like and exits when it becomes truthy.</li>
+<li><code>for name in expression { ... }</code>: supports only List and Map. A List yields elements; a Map yields a Map with <code>key</code> and <code>value</code> fields for each entry. Other values raise an error.</li>
+<li><code>repeat count { ... }</code>: count must be a non-negative integer-valued number.</li>
+<li><code>repeat { ... }</code>: unbounded loop, normally exited with <code>break</code>.</li>
+<li><code>break</code> exits the nearest loop or switch.</li>
+<li><code>continue</code> advances the nearest loop; switch does not consume it.</li>
+</ul>
+<p>Loop statements return <code>null</code>.</p>
+<h3 id="65-return-and-control-flow-signals">6.5. Return and control-flow signals</h3>
+<p><code>return [expression]</code> exits the current function. Without an expression it returns <code>null</code>. A <code>return</code> that escapes outside a function is converted to <code>OzvyxError</code>. Escaping <code>break</code>/<code>continue</code> likewise become errors; <code>break</code> may be consumed by a loop or switch, <code>continue</code> by a loop.</p>
+<h2 id="7-collections">7. Collections</h2>
+<h3 id="71-list">7.1. List</h3>
+<p>Literal <code>[]</code> or <code>[expr, ...]</code>; a trailing comma is accepted. Lists are ordered and may contain mixed runtime types. Indexes are zero-based. Only an existing index can be read or assigned. <code>.length</code> is a read-only member.</p>
+<p>Instance methods:</p>
+<ul>
+<li><code>push(value)</code> — mutates the List and returns <code>null</code>.</li>
+<li><code>pop()</code> — removes/returns the final element; an empty List returns <code>null</code>.</li>
+<li><code>remove_at(index)</code> — removes/returns an element; invalid indexes raise an error.</li>
+</ul>
+<h3 id="72-map">7.2. Map</h3>
+<p>Literal <code>{}</code> or <code>{ key: value, ... }</code>; trailing comma is accepted. Runtime storage is a null-prototype object. Keys are effectively converted to JavaScript property strings. Reading a missing key through <code>[]</code> or <code>.member</code> raises an error.</p>
+<p>Instance methods:</p>
+<ul>
+<li><code>has(key)</code> → Boolean.</li>
+<li><code>get(key)</code> → value or <code>null</code>.</li>
+<li><code>get(key, fallback)</code> → value or fallback.</li>
+<li><code>set(key, value)</code> → mutates the Map and returns <code>null</code>.</li>
+<li><code>remove(key)</code> → deletes the key and returns <code>null</code>.</li>
+</ul>
+<p>Dot access on a Map is key access except for special method calls.</p>
+<h3 id="73-record">7.3. Record</h3>
+<p>Declaration: <code>record Name { field: Type, ... }</code>. Field names must be unique within the declaration. Literal: <code>Name { field: expression, ... }</code>. Every declared field must be supplied exactly once; unknown or duplicate fields raise a runtime error.</p>
+<p>Supported declared types:</p>
+<pre><code class="language-text">Int Float Text Bool Null List Map Function Record Choice Maybe Outcome
+</code></pre>
+<p>Declared Record/Choice type names are also supported. Validation occurs when a value is created, not statically. <code>Int</code> requires an integer-valued JS number; <code>Float</code> accepts any JS number; <code>Record</code>/<code>Choice</code> accept any value of the respective broad category.</p>
+<p>Direct Record-field assignment is rejected. The implementation does not deep-freeze nested Lists/Maps.</p>
+<h3 id="74-choice">7.4. Choice</h3>
+<p>Declaration: <code>choice Name { Variant, Payload(Type, ...) }</code>. A zero-payload variant creates a Choice value; a payload variant declares a callable constructor. Construction validates exact arity and declared payload types.</p>
+<p>The canonical constructor form is <code>ChoiceName.Variant(...)</code>; a zero-payload variant is <code>ChoiceName.Variant</code>. The unqualified <code>Variant(...)</code>/<code>Variant</code> form remains as a compatibility alias only when the name is not already used in the current or parent Environment. On collision, use the qualified form. If a Choice declares a payload variant with the same name as the Choice type, <code>ChoiceName(...)</code> is also callable and delegates to that variant. <code>switch</code> supports <code>on ChoiceName.Variant(binding, ...)</code> and <code>on ChoiceName.Variant</code>. Qualified matching checks both the Choice name and the variant name.</p>
+<h2 id="8-switch-and-pattern-matching">8. Switch and pattern matching</h2>
+<p>Form:</p>
+<pre><code class="language-ozvx">switch expression {
+  on pattern { ... }
+  else { ... }
+}
+</code></pre>
+<p>The switch expression is evaluated once. Cases are tested in source order; the first matching branch executes. At most one <code>else</code> branch is accepted. The parser does not enforce <code>else</code> as the final branch, though placing it last is recommended.</p>
+<p>Supported patterns:</p>
+<ul>
+<li>String, integer, fractional, <code>true</code>, <code>false</code>, and <code>null</code> literals.</li>
+<li><code>none</code>.</li>
+<li>Bare identifier: a binding pattern for non-Choice values. For a Choice value, it matches only a zero-payload variant of the same name when the identifier resolves to the corresponding unambiguous Choice alias; otherwise the branch does not match and no binding is created.</li>
+<li><code>some(name)</code>, <code>ok(name)</code>, <code>fail(name)</code> — corresponding value with one binding.</li>
+<li><code>Variant(name, ...)</code> — compatible unqualified Choice pattern; when the alias is unambiguous, its Choice type is checked. <code>ChoiceName.Variant(name, ...)</code> — qualified pattern that checks both the Choice type and variant.</li>
+</ul>
+<p>Pattern variables are added to a branch-local Environment. List/Map/Record destructuring, guards, wildcard syntax, alternation, exhaustiveness checking, and compile-time type narrowing are absent.</p>
+<p>An unqualified <code>Variant(...)</code> pattern is resolved only when the corresponding short alias is actually bound to an unambiguous Choice constructor. If that name is occupied by another binding, the unqualified pattern does not match a Choice value; use <code>ChoiceName.Variant(...)</code>. Qualified patterns always verify both the Choice type and the variant. The same rule applies to zero-payload Choices.</p>
+<h2 id="9-maybe-and-outcome">9. Maybe and Outcome</h2>
+<p>Global constructors:</p>
+<ul>
+<li><code>some(value)</code> — present <code>Maybe</code> value.</li>
+<li><code>none</code> — a distinct literal, not equal to <code>null</code>.</li>
+<li><code>ok(value)</code> — successful <code>Outcome</code>.</li>
+<li><code>fail(value)</code> — unsuccessful <code>Outcome</code>.</li>
+</ul>
+<p><code>some</code>, <code>ok</code>, and <code>fail</code> each accept exactly one argument. These values are not exceptions. They can be matched with <code>some(x)</code>, <code>none</code>, <code>ok(x)</code>, and <code>fail(x)</code> patterns.</p>
+<h2 id="10-modules-imports-and-exports">10. Modules: imports and exports</h2>
+<p>Supported forms:</p>
+<pre><code class="language-ozvx">import math
+import helpers
+import { name, other } from &quot;./helpers.ozvx&quot;
+export fn public_fn() { ... }
+export let value = 1
+export const LIMIT = 10
+export record User { name: Text }
+export choice Status { Ready }
+export { name, other } from &quot;./source.ozvx&quot;
+</code></pre>
+<ul>
+<li><code>import &lt;identifier&gt;</code> first resolves a known standard-library module; otherwise it tries <code>&lt;identifier&gt;.ozvx</code> relative to <code>basePath</code>.</li>
+<li><code>import { names } from &quot;path&quot;</code> loads a file and binds selected exports.</li>
+<li><code>export</code> supports function/let/const/record/choice declarations.</li>
+<li>Re-export supports selected names from a file.</li>
+<li>No default exports, wildcard imports, aliases, package resolver, or package registry exist.</li>
+<li>File modules execute in a separate Environment whose parent is the global Environment.</li>
+<li>Only explicitly exported bindings are visible to importers.</li>
+<li>Successfully initialized modules are cached by resolved absolute path per Interpreter instance.</li>
+<li>A module already being loaded is treated as a circular import and rejected.</li>
+<li>Failed initialization is not stored as a successful cache entry; the loading marker is removed in <code>finally</code>.</li>
+<li>Namespace imports are represented as Map-like runtime values.</li>
+</ul>
+<p>The CLI entry file path is resolved from the shell working directory; imports are resolved relative to the importing file.</p>
+<h2 id="11-built-ins-and-standard-library">11. Built-ins and standard library</h2>
+<h3 id="111-global-built-ins">11.1. Global built-ins</h3>
+<table>
+<thead>
+<tr>
+  <th>Name</th>
+  <th style="text-align:right">Arity</th>
+  <th>Behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>print(...values)</code></td>
+  <td style="text-align:right">0..∞</td>
+  <td>Writes values separated by spaces and LF; returns null.</td>
+</tr>
+<tr>
+  <td><code>len(value)</code></td>
+  <td style="text-align:right">1</td>
+  <td>Number of Unicode code points in Text, number of List elements, or number of Map entries.</td>
+</tr>
+<tr>
+  <td><code>type(value)</code></td>
+  <td style="text-align:right">1</td>
+  <td>Runtime type name.</td>
+</tr>
+<tr>
+  <td><code>str(value)</code></td>
+  <td style="text-align:right">1</td>
+  <td>Runtime string representation.</td>
+</tr>
+<tr>
+  <td><code>int(value)</code></td>
+  <td style="text-align:right">1</td>
+  <td>Truncates number; parseInt string; Bool → 1/0.</td>
+</tr>
+<tr>
+  <td><code>float(value)</code></td>
+  <td style="text-align:right">1</td>
+  <td>Number unchanged; parseFloat string; Bool → 1/0.</td>
+</tr>
+<tr>
+  <td><code>bool(value)</code></td>
+  <td style="text-align:right">1</td>
+  <td>Applies truthiness.</td>
+</tr>
+<tr>
+  <td><code>is_int(value)</code></td>
+  <td style="text-align:right">1</td>
+  <td>Number and <code>Number.isInteger</code>.</td>
+</tr>
+<tr>
+  <td><code>is_float(value)</code></td>
+  <td style="text-align:right">1</td>
+  <td>Number and not <code>Number.isInteger</code>.</td>
+</tr>
+<tr>
+  <td><code>is_text(value)</code></td>
+  <td style="text-align:right">1</td>
+  <td>String.</td>
+</tr>
+<tr>
+  <td><code>is_bool(value)</code></td>
+  <td style="text-align:right">1</td>
+  <td>Boolean.</td>
+</tr>
+<tr>
+  <td><code>is_null(value)</code></td>
+  <td style="text-align:right">1</td>
+  <td>null.</td>
+</tr>
+<tr>
+  <td><code>is_list(value)</code></td>
+  <td style="text-align:right">1</td>
+  <td>List tag.</td>
+</tr>
+<tr>
+  <td><code>is_map(value)</code></td>
+  <td style="text-align:right">1</td>
+  <td>Map tag.</td>
+</tr>
+<tr>
+  <td><code>input([prompt])</code></td>
+  <td style="text-align:right">0..1</td>
+  <td>Synchronously reads stdin; writes optional prompt.</td>
+</tr>
+<tr>
+  <td><code>error(message)</code></td>
+  <td style="text-align:right">1</td>
+  <td>Throws OzvyxError.</td>
+</tr>
+<tr>
+  <td><code>assert(condition[, message])</code></td>
+  <td style="text-align:right">1..2</td>
+  <td>Throws when condition is false-like.</td>
+</tr>
+<tr>
+  <td><code>some(value)</code></td>
+  <td style="text-align:right">1</td>
+  <td>Maybe constructor.</td>
+</tr>
+<tr>
+  <td><code>ok(value)</code></td>
+  <td style="text-align:right">1</td>
+  <td>Outcome success constructor.</td>
+</tr>
+<tr>
+  <td><code>fail(value)</code></td>
+  <td style="text-align:right">1</td>
+  <td>Outcome failure constructor.</td>
+</tr>
+</tbody>
+</table>
+<p>Exact implementation details: <code>int(&quot;12x&quot;)</code> may return <code>12</code>, and <code>float(&quot;1.5x&quot;)</code> may return <code>1.5</code>, because <code>parseInt</code>/<code>parseFloat</code> are used rather than strict numeric parsing. <code>is_float(3.0)</code> is false because numbers use one JS Number representation.</p>
+<h3 id="112-standard-library-modules">11.2. Standard-library modules</h3>
+<p>Modules are imported using <code>import &lt;name&gt;</code>.</p>
+<p><strong><code>math</code></strong></p>
+<ul>
+<li>Constants: <code>pi</code>, <code>e</code>.</li>
+<li><code>abs(1)</code>, <code>sqrt(1)</code>, <code>pow(2)</code>, <code>floor(1)</code>, <code>ceil(1)</code>, <code>round(1)</code>, <code>sin(1)</code>, <code>cos(1)</code>, <code>tan(1)</code>, <code>random(0)</code>, <code>random_int(2)</code>.</li>
+<li><code>random_int(min,max)</code> requires integer bounds and <code>min &lt;= max</code>; maximum is inclusive.</li>
+</ul>
+<p><strong><code>text</code></strong></p>
+<ul>
+<li><code>upper(1)</code>, <code>lower(1)</code>, <code>contains(2)</code>, <code>find(2)</code>, <code>starts_with(2)</code>, <code>ends_with(2)</code>, <code>trim(1)</code>, <code>replace(3)</code>, <code>repeat(2)</code>, <code>reverse(1)</code>, <code>split(2)</code>, <code>join(2)</code>.</li>
+<li>Implementation delegates to JavaScript string APIs. <code>reverse</code> reverses Unicode code points and preserves surrogate pairs. Grapheme-aware reversal is not implemented.</li>
+</ul>
+<p><strong><code>list</code></strong></p>
+<ul>
+<li><code>range(2..3)</code>, <code>contains(2)</code>, <code>index(2)</code>, <code>map(2)</code>, <code>filter(2)</code>, <code>reduce(3)</code>, <code>sum(1)</code>, <code>min(1)</code>, <code>max(1)</code>, <code>reverse(1)</code>, <code>sort(1)</code>.</li>
+<li><code>range(start,end[,step])</code> excludes <code>end</code>, defaults step to 1, rejects step 0, and requires finite numeric arguments.</li>
+<li><code>map</code>/<code>filter</code>/<code>reduce</code> invoke callables through the Interpreter.</li>
+<li><code>min</code>/<code>max</code> reject empty Lists; <code>sort</code> uses numeric comparator <code>a-b</code>.</li>
+</ul>
+<p><strong><code>map</code></strong></p>
+<ul>
+<li><code>keys(1)</code>, <code>values(1)</code>, <code>has(2)</code>, <code>get(2..3)</code>, <code>set(3)</code>, <code>remove(2)</code>, <code>merge(2)</code>.</li>
+<li><code>map.set</code>, <code>map.remove</code>, and <code>map.merge</code> return new Map values (pure helpers), unlike mutating instance methods.</li>
+</ul>
+<p><strong><code>io</code></strong></p>
+<ul>
+<li><code>read_file(1)</code>, <code>read_lines(1)</code>, <code>write_file(2)</code>, <code>append_file(2)</code>, <code>exists(1)</code>, <code>remove(1)</code>.</li>
+<li>Uses synchronous Node.js <code>fs</code>; these are real filesystem operations. <code>append_file</code> appends LF. <code>remove</code> calls <code>unlinkSync</code>.</li>
+</ul>
+<p><strong><code>json</code></strong></p>
+<ul>
+<li><code>parse(1)</code>, <code>stringify(1..2)</code>.</li>
+<li>Converts JSON objects to Maps and arrays to Lists; serializes primitives/Lists/Maps; other tagged values are serialized using <code>toString</code>.</li>
+</ul>
+<p><strong><code>time</code></strong></p>
+<ul>
+<li><code>now(0)</code> — <code>Date.now()</code> milliseconds since Unix epoch.</li>
+<li><code>sleep(1)</code> — synchronous blocking through <code>Atomics.wait</code>; accepts finite milliseconds ≥ 0.</li>
+<li><code>format(2)</code> — local JS Date/time; replaces <code>YYYY</code>, <code>MM</code>, <code>DD</code>, <code>HH</code>, <code>mm</code>, <code>ss</code>.</li>
+</ul>
+<p><strong><code>env</code></strong></p>
+<ul>
+<li><code>get(1)</code>, <code>set(2)</code>, <code>has(1)</code> — reads/writes the current Node.js process <code>process.env</code>.</li>
+</ul>
+<h2 id="12-runtime-errors-and-diagnostics">12. Runtime errors and diagnostics</h2>
+<p>The main error type is <code>OzvyxError</code>, with <code>name</code>, <code>message</code>, <code>line</code>, <code>file</code>, <code>column</code>, <code>start</code>, <code>end</code>, and <code>callStack</code> fields plus <code>format()</code>. <code>start</code>/<code>end</code> are UTF-16 offsets and <code>end</code> is exclusive. Lexer tokens carry <code>line</code>, <code>column</code>, <code>start</code>, and <code>end</code>; Parser syntax errors use the current token position. Runtime errors may still have only <code>line</code> and <code>file</code> when the AST node does not retain an exact position. The implementation may also set <code>.cause</code> when wrapping native errors. Stable numeric diagnostic codes do not exist.</p>
+<p>Error sources include lexer/parser failures, undefined bindings, constant reassignment, invalid operand types, division/remainder by zero, invalid calls/arity, invalid List indexes, missing Map keys, Record field/type validation, Choice payload validation, invalid loop iterable/count, missing module, missing export, circular import, and standard-library failures.</p>
+<p>Lexer tokens carry <code>line</code>, <code>column</code>, <code>start</code>, and <code>end</code>; columns and offsets are measured in UTF-16 code units, columns are one-based, offsets are zero-based, and <code>end</code> is exclusive. Parser syntax errors use the current token position. Runtime diagnostics do not yet guarantee a full source range for every AST expression. The call stack stores language function names; it is not a full JS stack and does not provide a separate source line for every frame.</p>
+<h2 id="13-cli">13. CLI</h2>
+<p>Actual <code>dist/cli.js</code> commands:</p>
+<pre><code class="language-text">ozvyx run &lt;file&gt;
+ozvyx check &lt;file&gt;
+ozvyx --version | -v
+ozvyx --help | -h
+</code></pre>
+<p><code>run</code> executes one <code>.ozvx</code> file. <code>check</code> lexes and parses without execution and prints <code>Синтаксис корректен</code>. <code>--help</code> and a missing command show help. <code>run</code>/<code>check</code> require exactly one path; script arguments are unsupported. Unknown commands or invalid argument counts exit with code 1; help/version exit 0; runtime failures set <code>process.exitCode = 1</code>.</p>
+<p>The CLI resolves the file path relative to <code>process.cwd()</code> and sets the script directory as <code>basePath</code> for module imports. <code>input</code> reads stdin, <code>print</code> writes stdout, and errors go to stderr.</p>
+<p><code>npm run build</code> aliases <code>npm run check</code>; there is no separate transpile/bundle build step.</p>
+<h2 id="14-public-javascript-api">14. Public JavaScript API</h2>
+<p>The package is ESM. <code>package.json</code> points <code>main</code> and export <code>.</code> to <code>compiler/index.mjs</code>, registers <code>dist/cli.js</code> as <code>ozvyx</code>, and requires Node.js <code>&gt;=20</code>.</p>
+<p>Actual package-root exports:</p>
+<ul>
+<li><code>run(source, options = {})</code>: Lexer → Parser → new Interpreter(options) → execute; <code>options.file</code> defaults to <code>&lt;unknown&gt;</code>.</li>
+<li><code>check(source, options = {})</code>: Lexer → Parser → <code>true</code>; it does not execute code or perform semantic/type analysis.</li>
+<li><code>Lexer</code>.</li>
+<li><code>Parser</code>.</li>
+<li><code>Interpreter</code>.</li>
+</ul>
+<p>Confirmed Interpreter methods:</p>
+<ul>
+<li><code>new Interpreter(options = {})</code>, using <code>basePath</code> and <code>file</code>.</li>
+<li><code>setVariable(name, value, isConst = false)</code> — validates the name against an ASCII identifier regex, rejects <code>undefined</code>, and returns <code>this</code>. The documentation recommends JS primitive host values (<code>string</code>, <code>number</code>, <code>boolean</code>, <code>null</code>); the implementation does not strictly validate other host-value types.</li>
+<li><code>getVariable(name)</code> — reads a global binding and throws if absent.</li>
+<li><code>run(sourceOrProgram)</code> — accepts source text or a Program AST and returns the last statement result.</li>
+</ul>
+<p><code>OzvyxError</code>, <code>Environment</code>, internal control-flow signals, and AST node classes are not exported from the package root. Although <code>Lexer</code>, <code>Parser</code>, and <code>Interpreter.run(Program AST)</code> are exposed, stability of low-level token/AST representation is not defined by a separate versioned API contract — Open Question.</p>
+<h2 id="15-known-limitations-and-open-questions">15. Known limitations and Open Questions</h2>
+<p>The following items do not block this release, but they limit the contract or require separate decisions for a future MINOR/MAJOR:</p>
+<ol>
+<li><strong>Low-level API:</strong> <code>Lexer</code> and <code>Parser</code> are exported, and <code>Interpreter.run()</code> accepts a Program AST, but Token/AST structure is not yet declared a separately versioned stable API. Prefer high-level <code>run()</code> and <code>check()</code> until an AST contract is published.</li>
+<li><strong>Runtime source locations:</strong> Lexer tokens and Parser syntax errors include line/column/offset/range. Not every AST node retains a complete source span; some runtime errors therefore contain only file/line.</li>
+<li><strong>String positions:</strong> <code>len()</code> and <code>text.reverse()</code> operate on Unicode code points, while <code>text.find()</code> returns a UTF-16 code-unit offset. Grapheme-aware indexing/reversal is not implemented.</li>
+<li><strong>Multiline source:</strong> a physical LF inside a quoted string is accepted by the current implementation; general line continuation for arbitrary expressions is not supported. Portable code should follow the explicit Parser-supported newline positions.</li>
+<li><strong>Statement separators:</strong> in selected cases the Parser accepts adjacent statements without an explicit <code>NEWLINE</code>/<code>;</code>. This is discouraged and must not be used as a code-compression technique.</li>
+<li><strong>Numeric model:</strong> numbers use JavaScript <code>number</code>; distinct Int64/BigInt/Decimal types and strict decimal arithmetic are not part of 1.0.0.</li>
+<li><strong>Security:</strong> the Runtime is not a sandbox and must not execute untrusted code without external process isolation.</li>
+</ol>
+<p>Decisions accepted for 1.0.0 Release are listed in Appendix A. They are not unresolved items from the earlier ADR review.</p>
+<h2 id="appendix-a-accepted-release-architecture-decisions">Appendix A. Accepted Release architecture decisions</h2>
+<ul>
+<li>Same-scope redeclarations are rejected; child-scope shadowing is preserved.</li>
+<li><code>ChoiceName.Variant</code> is canonical; unqualified constructors remain compatibility aliases only when unambiguous. Qualified patterns verify the Choice type.</li>
+<li>Identifiers remain ASCII-only in 1.0.0.</li>
+<li>Unknown escapes are errors.</li>
+<li><code>len</code> and <code>text.reverse</code> operate on Unicode code points; <code>text.find</code> returns UTF-16 code-unit offsets.</li>
+<li>Record fields are shallowly immutable; nested Lists/Maps remain mutable.</li>
+<li>Lexer tokens and parser syntax diagnostics carry UTF-16 source positions. Full runtime source maps are deferred.</li>
+<li><code>check()</code> remains a syntax check, not a semantic or type checker.</li>
+<li>The AST Interpreter remains the reference execution engine. Bytecode VM/JIT are research items, not 1.0.0 features.</li>
+<li>The Runtime is not a sandbox. Execute only trusted scripts or isolate the host process externally.</li>
+<li>Memory management is provided by the Node.js/V8 host. No native FFI contract is shipped.</li>
+</ul>
+</article>
+      <nav class="article-pager" aria-label="Document navigation"><span></span><span></span></nav>
+      <footer class="article-footer"><span>© 2026 OzvyxScript · MIT License</span><a href="https://github.com/mixailneAI/OzvyxScript" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a></footer>
+    </main>
+    <aside class="toc-panel" aria-label="Table of contents"><div class="toc-sticky"><div class="toc-title">On this page</div><nav id="toc-list"><span class="toc-empty">Page headings will appear here</span></nav><div class="toc-bottom"><span class="toc-line"></span><span>OZVYXSCRIPT / 1.0.0</span></div></div></aside>
+  </div>
+  <script defer src="../site/assets/app.js"></script>
+</body>
+</html>

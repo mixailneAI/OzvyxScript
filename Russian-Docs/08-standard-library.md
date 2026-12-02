@@ -76,7 +76,7 @@ x = 10 y = 20
 
 `len` — возвращает длину значения.
 
-Для строк возвращает количество символов:
+Для строк возвращает количество Unicode code points. Сочетания базового символа и combining mark могут считаться несколькими code points:
 
 ```ozvx
 print(len("ozvyx"))
@@ -625,7 +625,7 @@ print(text.repeat("ab", 3))
 ababab
 ```
 
-`text.reverse` — переворачивает строку.
+`text.reverse` — переворачивает строку по Unicode code points; суррогатные пары не разрушаются. Составные grapheme clusters могут менять визуальный порядок.
 
 ```ozvx
 print(text.reverse("ozvyx"))

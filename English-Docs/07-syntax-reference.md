@@ -90,6 +90,8 @@ let let = 1           # reserved keyword
 
 The language does not enforce a naming style. Recommended conventions are `snake_case` for variables and functions, `PascalCase` for record and choice names, `UPPER_CASE` for constants, and a leading underscore for internal helper names.
 
+In v1.0.0, identifiers use ASCII letters `A-Z`/`a-z`, digits `0-9`, and `_`; the first character must be a letter or `_`. Cyrillic and other Unicode letters are valid inside strings, but not in identifiers. Names are case-sensitive.
+
 ## Literals
 
 A literal writes a value directly in source code.
@@ -108,7 +110,7 @@ The runtime stores numeric values as JavaScript `number` values. `Int` checks re
 
 ### Strings
 
-Strings use double quotes and support the common escape sequences shown here:
+Strings use double quotes. The only supported escapes are `\n`, `\t`, `\"`, and `\\`. Unknown or unfinished escapes raise an error. To preserve the literal characters `\q`, write `\\q`. The current Lexer accepts physical line feeds inside a string, but portable source should use `\n`.
 
 ```ozvx
 let name = "Ozvyx"
@@ -158,7 +160,7 @@ const VERSION = 1
 const APP_NAME = "OzvyxScript"
 ```
 
-Attempting to assign to a constant raises a runtime error. `const` protects the binding from reassignment; it is not a general deep-freeze operation for nested collection values.
+Attempting to assign to a constant raises a runtime error. Redeclaring an existing name in the same scope is also rejected; use ordinary assignment (`name = value`) to update it. A nested block may shadow an outer name without changing the outer binding. `const` protects the binding from reassignment; it is not a general deep-freeze operation for nested collection values.
 
 ### Block scope
 
@@ -624,12 +626,16 @@ Zero-payload variants are values; payload variants provide constructors.
 
 ### Creating choice values
 
+The canonical form qualifies a variant with its Choice type:
+
 ```ozvx
-let circle = Circle(5.0)
-let square = Square(3.0)
-let ready = Ready
-let failed = Failed("network unavailable")
+let circle = Shape.Circle(5.0)
+let square = Shape.Square(3.0)
+let ready = Status.Ready
+let failed = Status.Failed("network unavailable")
 ```
+
+The short form (`Circle(5.0)`) remains for compatibility when the variant name is unambiguous. When multiple Choice types use the same variant name, use the qualified form.
 
 A payload constructor requires exactly the declared number of arguments. Payload types are checked at construction time.
 
@@ -660,13 +666,13 @@ A payload pattern binds each payload value to the corresponding name:
 ```ozvx
 fn area(shape) {
   switch shape {
-    on Circle(radius) {
+    on Shape.Circle(radius) {
       return 3.14159 * radius * radius
     }
-    on Square(side) {
+    on Shape.Square(side) {
       return side * side
     }
-    on Rectangle(width, height) {
+    on Shape.Rectangle(width, height) {
       return width * height
     }
   }

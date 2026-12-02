@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090f1d">
+  <meta name="description" content="Error Handling and Diagnostics Русская версия · Project README Contents Diagnostic format Lexical and syntax errors Runtime errors Argument-count errors Type and value errors Modules and file operations Call stacks Handl">
+  <meta property="og:title" content="Error Handling and Diagnostics — OzvyxScript">
+  <meta property="og:description" content="Error Handling and Diagnostics Русская версия · Project README Contents Diagnostic format Lexical and syntax errors Runtime errors Argument-count errors Type and value errors Modules and file operations Call stacks Handl">
+  <meta property="og:type" content="article">
+  <title>Error Handling and Diagnostics — OzvyxScript Docs</title>
+  <link rel="icon" href="../site/assets/brand.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../site/assets/styles.css">
+</head>
+<body data-site-root="../" data-page-id="english-docs/09-errors" data-lang="en">
+  <div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
+  <header class="topbar">
+    <a class="brand" href="../index.html" aria-label="OzvyxScript home">
+      <span class="brand-mark">O<span>.</span></span><span class="brand-word">Ozvyx<span>Script</span></span>
+    </a>
+    <div class="topbar-center"><span class="topbar-context">Guides</span><span class="release-pill">v1.0.0 <i></i> Release</span></div>
+    <div class="topbar-actions">
+      <label class="global-search"><span class="search-icon">⌕</span><input type="search" id="doc-search" placeholder="Search documentation…" autocomplete="off"><kbd>Ctrl K</kbd></label>
+      <div id="search-results" class="search-results" hidden></div>
+      <a class="top-link language-switch" href="../Russian-Docs/09-errors.html">Русский</a>
+      <button class="icon-button" id="theme-toggle" type="button" aria-label="Toggle theme" title="Toggle theme">◐</button>
+      <button class="icon-button mobile-menu-button" id="mobile-menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+    </div>
+  </header>
+  <div class="mobile-scrim" id="mobile-scrim"></div>
+  <div class="docs-layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-heading"><span>NAVIGATION</span><span class="sidebar-version">01 / 1.0.0</span></div>
+      <nav class="side-nav" aria-label="Documentation navigation"><div class="nav-group"><div class="nav-group-title">Guides</div><div class="nav-items"><a class="nav-link" href="../English-Docs/01-overview.html" data-page-link="english-docs/01-overview"><span class="nav-link-text">OzvyxScript Overview</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/02-installation.html" data-page-link="english-docs/02-installation"><span class="nav-link-text">Installation and Setup</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/03-quickstart.html" data-page-link="english-docs/03-quickstart"><span class="nav-link-text">Quickstart</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/04-practices.html" data-page-link="english-docs/04-practices"><span class="nav-link-text">Practical Practices</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/05-language.html" data-page-link="english-docs/05-language"><span class="nav-link-text">Language and Syntax</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/06-cli.html" data-page-link="english-docs/06-cli"><span class="nav-link-text">CLI and Command Line</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/07-syntax-reference.html" data-page-link="english-docs/07-syntax-reference"><span class="nav-link-text">Syntax Reference</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/08-standard-library.html" data-page-link="english-docs/08-standard-library"><span class="nav-link-text">Standard Library</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link is-active" href="../English-Docs/09-errors.html" data-page-link="english-docs/09-errors"><span class="nav-link-text">Error Handling and Diagnostics</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/10-architecture.html" data-page-link="english-docs/10-architecture"><span class="nav-link-text">Interpreter Architecture</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/11-extending.html" data-page-link="english-docs/11-extending"><span class="nav-link-text">Extending and Embedding OzvyxScript</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/12-faq.html" data-page-link="english-docs/12-faq"><span class="nav-link-text">Frequently Asked Questions</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/13-changelog.html" data-page-link="english-docs/13-changelog"><span class="nav-link-text">Changelog</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/14-migration.html" data-page-link="english-docs/14-migration"><span class="nav-link-text">Migration Guide</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a></div></div><div class="nav-group"><div class="nav-group-title">Language specification</div><div class="nav-items"><a class="nav-link" href="../spec/OzvyxScript-Language-Specification-1.0.0-EN.html" data-page-link="spec/ozvyxscript-language-specification-1.0.0-en"><span class="nav-link-text">OzvyxScript Language Specification 1.0.0</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a></div></div><div class="nav-group"><div class="nav-group-title">Architecture &amp; engineering</div><div class="nav-items"><a class="nav-link" href="../architecture/RELEASE-DECISIONS-1.0.0-EN.html" data-page-link="architecture/release-decisions-1.0.0-en"><span class="nav-link-text">OzvyxScript 1.0.0 Release — Accepted Architecture Decisions</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../architecture/audit/SOURCE-EVIDENCE-INDEX.html" data-page-link="architecture/audit/source-evidence-index"><span class="nav-link-text">Source Evidence Index — OzvyxScript archive</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a></div></div><div class="nav-group"><div class="nav-group-title">Project</div><div class="nav-items"><a class="nav-link" href="../BREAKING-CHANGES.html" data-page-link="breaking-changes"><span class="nav-link-text">OzvyxScript 1.0.0 Beta → Release compatibility notes</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../CHANGELOG.html" data-page-link="changelog"><span class="nav-link-text">Changelog</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../CONTRIBUTING.html" data-page-link="contributing"><span class="nav-link-text">Contributing to OzvyxScript</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../README.html" data-page-link="readme"><span class="nav-link-text">OzvyxScript</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../RELEASE-MANIFEST.html" data-page-link="release-manifest"><span class="nav-link-text">OzvyxScript 1.0.0 Release — Build Manifest</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../SECURITY.html" data-page-link="security"><span class="nav-link-text">Security Policy</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a></div></div></nav>
+      <div class="sidebar-bottom"><a href="../README.html">Project overview</a><a href="https://github.com/mixailneAI/OzvyxScript" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+    </aside>
+    <main class="article-main" id="main-content">
+      <div class="article-toolbar">
+        <a class="back-home" href="../index.html">← Home</a>
+        <div class="article-tools"><span class="reading-time">◷ 5 min read</span><button class="text-button" type="button" id="print-page">Print</button></div>
+      </div>
+      <div class="article-heading-meta"><span class="article-category">Guides</span><span class="meta-dot">·</span><span>English</span><span class="meta-dot">·</span><span>OzvyxScript 1.0.0</span></div>
+      <div class="article-actions"><a class="download-button" href="../English-Docs/09-errors.md" download>↓ <span>Download Markdown</span></a><span class="source-note">Original Markdown is preserved</span></div>
+      <details class="mobile-toc" id="mobile-toc"><summary>On this page</summary><nav id="mobile-toc-list"></nav></details>
+      <article class="prose" id="article"><h1 id="error-handling-and-diagnostics">Error Handling and Diagnostics</h1>
+<p><a href="../Russian-Docs/09-errors.html">Русская версия</a> · <a href="../README.html">Project README</a></p>
+<h2 id="contents">Contents</h2>
+<ul>
+<li><a href="#diagnostic-format">Diagnostic format</a></li>
+<li><a href="#lexical-and-syntax-errors">Lexical and syntax errors</a></li>
+<li><a href="#runtime-errors">Runtime errors</a></li>
+<li><a href="#argument-count-errors">Argument-count errors</a></li>
+<li><a href="#type-and-value-errors">Type and value errors</a></li>
+<li><a href="#modules-and-file-operations">Modules and file operations</a></li>
+<li><a href="#call-stacks">Call stacks</a></li>
+<li><a href="#handling-expected-failures">Handling expected failures</a></li>
+<li><a href="#a-practical-debugging-workflow">A practical debugging workflow</a></li>
+<li><a href="#what-is-not-implemented">What is not implemented</a></li>
+</ul>
+<h2 id="diagnostic-format">Diagnostic format</h2>
+<p>Language errors are represented by <code>OzvyxError</code>. The CLI formats an error with the source file and line when that information is available:</p>
+<pre><code class="language-text">Ошибка в файле &quot;script.ozvx&quot;, строка 4:
+  Переменная &quot;missing&quot; не объявлена
+
+Стек вызовов:
+  в main
+  в load_value
+</code></pre>
+<p>The diagnostic text is currently Russian, including when the surrounding documentation or host application is in English. A syntax error may also include a character position, depending on the lexer or parser error.</p>
+<p>The runtime does not currently expose stable machine-readable error codes. Do not write tooling that depends on numeric identifiers or on exact wording of every message; error details can be refined in patch releases.</p>
+<h2 id="lexical-and-syntax-errors">Lexical and syntax errors</h2>
+<p>A lexical error occurs when the lexer encounters a character or literal that cannot be tokenized. A parser error occurs when the token sequence does not match the grammar. Common causes include:</p>
+<ul>
+<li>an unterminated string or block comment;</li>
+<li>an unexpected character;</li>
+<li>a missing <code>)</code>, <code>]</code>, or <code>}</code>;</li>
+<li>a keyword used where an identifier is required;</li>
+<li>a malformed declaration or expression.</li>
+</ul>
+<p>Run the syntax checker to isolate parsing problems:</p>
+<pre><code class="language-bash">node dist/cli.js check script.ozvx
+</code></pre>
+<p><code>check</code> does not execute the file. It therefore cannot detect errors that occur only during evaluation, such as an undeclared variable reached on a particular branch.</p>
+<h2 id="runtime-errors">Runtime errors</h2>
+<p>Runtime errors occur while evaluating a valid syntax tree. Examples include reading an undeclared variable, assigning to a constant, calling a non-function value, using an unsupported operand combination, or accessing a collection incorrectly.</p>
+<p>Use small checks before operations that depend on external or user-provided data. For example:</p>
+<pre><code class="language-ozvx">fn divide(numerator, denominator) {
+  if denominator == 0 {
+    return fail(&quot;denominator must not be zero&quot;)
+  }
+  return ok(numerator / denominator)
+}
+</code></pre>
+<p>This example returns an <code>Outcome</code> value rather than throwing. See <a href="07-syntax-reference.html#maybe-and-outcome">Maybe and Outcome</a>.</p>
+<h2 id="argument-count-errors">Argument-count errors</h2>
+<p>OzvyxScript validates the number of arguments for user functions, built-ins, standard-library functions, collection methods, and choice constructors. Default parameters reduce the minimum number of required arguments; they do not make a parameter optional when a later required positional parameter cannot be supplied.</p>
+<p>For example:</p>
+<pre><code class="language-ozvx">fn greet(name, punctuation = &quot;!&quot;) {
+  return &quot;Hello, &quot; + name + punctuation
+}
+
+greet(&quot;Ada&quot;)       # valid: punctuation uses its default
+greet(&quot;Ada&quot;, &quot;.&quot;)  # valid
+greet()              # error: name is required
+greet(&quot;Ada&quot;, &quot;!&quot;, &quot;?&quot;) # error: too many arguments
+</code></pre>
+<p>Arity is checked before argument expressions are evaluated. A call rejected for the wrong number of arguments therefore does not run side effects inside those argument expressions.</p>
+<p>The message identifies the callable, the expected argument count or range, and the actual count.</p>
+<h2 id="type-and-value-errors">Type and value errors</h2>
+<p>Records validate required fields and declared field types when they are constructed. Choice constructors validate their payload count and declared payload types. Examples:</p>
+<pre><code class="language-ozvx">record User { age: Int }
+let user = User { age: &quot;unknown&quot; } # runtime type error
+
+choice Shape { Circle(Float) }
+let shape = Circle(&quot;wide&quot;)         # runtime type error
+</code></pre>
+<p><code>Int</code> requires an integer number. <code>Float</code> accepts a JavaScript number; both integer and fractional numeric values are represented by JavaScript's <code>number</code> type. Other type names and runtime rules are documented in the <a href="07-syntax-reference.html">syntax reference</a>.</p>
+<p>A method or standard-library function may reject an unsupported value with a language error. Native JavaScript exceptions raised from a standard-library callable are wrapped as <code>OzvyxError</code> and annotated with source information when possible.</p>
+<h2 id="modules-and-file-operations">Modules and file operations</h2>
+<p>Import failures can result from a missing file, an unavailable export, or a circular import. The loader caches successful module initialization, detects a module that is already being initialized, and removes an unsuccessful module from its loading state so a later attempt is not blocked by a poisoned cache entry.</p>
+<p>The <code>io</code> module accesses the host filesystem. File paths are interpreted by the Node.js process working directory, not automatically relative to the <code>.ozvx</code> source file. File-system permission errors and missing paths are surfaced as runtime errors.</p>
+<h2 id="call-stacks">Call stacks</h2>
+<p>When an error crosses a user-defined function call, the interpreter records the language-level function names. It also restores the interpreter's call-stack and current-source state when a call exits, including when it throws.</p>
+<p>The stack is a language-level trace, not a complete JavaScript stack trace. It does not currently provide a separate source line for every individual frame.</p>
+<h2 id="handling-expected-failures">Handling expected failures</h2>
+<p>Use <code>Maybe</code> when a value may be absent and <code>Outcome</code> when an operation should carry either a success value or an error value:</p>
+<pre><code class="language-ozvx">fn find_user(users, wanted_id) {
+  for user in users {
+    if user.id == wanted_id {
+      return some(user)
+    }
+  }
+  return none
+}
+
+fn parse_port(value) {
+  let port = int(value)
+  if port &lt;= 0 || port &gt; 65535 {
+    return fail(&quot;port is outside the valid range&quot;)
+  }
+  return ok(port)
+}
+</code></pre>
+<p>Use <code>error(message)</code> for an intentional exceptional failure and <code>assert(condition, message)</code> for an invariant that must hold. These are exceptions, not substitutes for ordinary branch handling.</p>
+<h2 id="a-practical-debugging-workflow">A practical debugging workflow</h2>
+<ol>
+<li>Run <code>node dist/cli.js check &lt;file&gt;</code> to rule out lexical and syntax errors.</li>
+<li>Read the reported file and line before changing code.</li>
+<li>Inspect the failing expression's input values and types.</li>
+<li>If a function call fails, check its declared parameters and defaults.</li>
+<li>Reduce the failing case to a short script and run it again.</li>
+<li>Re-run <code>npm test</code> after changing the interpreter or language behavior.</li>
+</ol>
+<h2 id="what-is-not-implemented">What is not implemented</h2>
+<p>The current release does not include a static analyzer that emits unused-variable or missing-return warnings. It also does not provide stable numeric diagnostic codes. Such capabilities must not be inferred from this runtime guide or from future-looking design notes.</p>
+<h2 id="related-documentation">Related documentation</h2>
+<p><a href="06-cli.html">CLI</a> · <a href="10-architecture.html">Architecture</a> · <a href="12-faq.html">FAQ</a></p>
+</article>
+      <nav class="article-pager" aria-label="Document navigation"><a class="pager-card" href="../English-Docs/08-standard-library.html"><span>Previous section</span><strong>← Standard Library</strong></a><a class="pager-card next" href="../English-Docs/10-architecture.html"><span>Next section</span><strong>Interpreter Architecture →</strong></a></nav>
+      <footer class="article-footer"><span>© 2026 OzvyxScript · MIT License</span><a href="https://github.com/mixailneAI/OzvyxScript" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a></footer>
+    </main>
+    <aside class="toc-panel" aria-label="Table of contents"><div class="toc-sticky"><div class="toc-title">On this page</div><nav id="toc-list"><span class="toc-empty">Page headings will appear here</span></nav><div class="toc-bottom"><span class="toc-line"></span><span>OZVYXSCRIPT / 1.0.0</span></div></div></aside>
+  </div>
+  <script defer src="../site/assets/app.js"></script>
+</body>
+</html>

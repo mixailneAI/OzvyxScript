@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090f1d">
+  <meta name="description" content="CLI и командная строка English version · README проекта Содержание Назначение CLI Справка и версия Выполнение скрипта Проверка синтаксиса Глобальная установка Коды завершения и ошибки Ограничения CLI версии 1.0 Назначени">
+  <meta property="og:title" content="CLI и командная строка — OzvyxScript">
+  <meta property="og:description" content="CLI и командная строка English version · README проекта Содержание Назначение CLI Справка и версия Выполнение скрипта Проверка синтаксиса Глобальная установка Коды завершения и ошибки Ограничения CLI версии 1.0 Назначени">
+  <meta property="og:type" content="article">
+  <title>CLI и командная строка — OzvyxScript Docs</title>
+  <link rel="icon" href="../site/assets/brand.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../site/assets/styles.css">
+</head>
+<body data-site-root="../" data-page-id="russian-docs/06-cli" data-lang="ru">
+  <div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
+  <header class="topbar">
+    <a class="brand" href="../index.html" aria-label="OzvyxScript home">
+      <span class="brand-mark">O<span>.</span></span><span class="brand-word">Ozvyx<span>Script</span></span>
+    </a>
+    <div class="topbar-center"><span class="topbar-context">Руководство</span><span class="release-pill">v1.0.0 <i></i> Release</span></div>
+    <div class="topbar-actions">
+      <label class="global-search"><span class="search-icon">⌕</span><input type="search" id="doc-search" placeholder="Поиск по документации…" autocomplete="off"><kbd>Ctrl K</kbd></label>
+      <div id="search-results" class="search-results" hidden></div>
+      <a class="top-link language-switch" href="../English-Docs/06-cli.html">English</a>
+      <button class="icon-button" id="theme-toggle" type="button" aria-label="Переключить тему" title="Переключить тему">◐</button>
+      <button class="icon-button mobile-menu-button" id="mobile-menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false">☰</button>
+    </div>
+  </header>
+  <div class="mobile-scrim" id="mobile-scrim"></div>
+  <div class="docs-layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-heading"><span>НАВИГАЦИЯ</span><span class="sidebar-version">01 / 1.0.0</span></div>
+      <nav class="side-nav" aria-label="Documentation navigation"><div class="nav-group"><div class="nav-group-title">Руководство</div><div class="nav-items"><a class="nav-link" href="../Russian-Docs/01-overview.html" data-page-link="russian-docs/01-overview"><span class="nav-link-text">Обзор OzvyxScript</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/02-installation.html" data-page-link="russian-docs/02-installation"><span class="nav-link-text">Установка и настройка</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/03-quickstart.html" data-page-link="russian-docs/03-quickstart"><span class="nav-link-text">Быстрый старт</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/04-practices.html" data-page-link="russian-docs/04-practices"><span class="nav-link-text">Практические приёмы</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/05-language.html" data-page-link="russian-docs/05-language"><span class="nav-link-text">Язык и синтаксис</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link is-active" href="../Russian-Docs/06-cli.html" data-page-link="russian-docs/06-cli"><span class="nav-link-text">CLI и командная строка</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/07-syntax-reference.html" data-page-link="russian-docs/07-syntax-reference"><span class="nav-link-text">Справочник по синтаксису</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/08-standard-library.html" data-page-link="russian-docs/08-standard-library"><span class="nav-link-text">Стандартная библиотека</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/09-errors.html" data-page-link="russian-docs/09-errors"><span class="nav-link-text">Руководство по ошибкам и диагностике</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/10-architecture.html" data-page-link="russian-docs/10-architecture"><span class="nav-link-text">Архитектура интерпретатора</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/11-extending.html" data-page-link="russian-docs/11-extending"><span class="nav-link-text">Руководство по расширению и встраиванию</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/12-faq.html" data-page-link="russian-docs/12-faq"><span class="nav-link-text">Часто задаваемые вопросы</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/13-changelog.html" data-page-link="russian-docs/13-changelog"><span class="nav-link-text">История изменений</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/14-migration.html" data-page-link="russian-docs/14-migration"><span class="nav-link-text">Руководство по миграции</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a></div></div><div class="nav-group"><div class="nav-group-title">Спецификация языка</div><div class="nav-items"><a class="nav-link" href="../spec/OzvyxScript-Language-Specification-1.0.0-RU.html" data-page-link="spec/ozvyxscript-language-specification-1.0.0-ru"><span class="nav-link-text">OzvyxScript Language Specification 1.0.0</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../spec/README.html" data-page-link="spec/readme"><span class="nav-link-text">OzvyxScript 1.0.0 Language Specification</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a></div></div><div class="nav-group"><div class="nav-group-title">Архитектура и разработка</div><div class="nav-items"><a class="nav-link" href="../architecture/ADR-0001-0012-RU.html" data-page-link="architecture/adr-0001-0012-ru"><span class="nav-link-text">Architecture Decision Records — OzvyxScript 1.0.0 → Release</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../architecture/COMPATIBILITY-STRATEGY-1.0.0-RU.html" data-page-link="architecture/compatibility-strategy-1.0.0-ru"><span class="nav-link-text">OzvyxScript — Compatibility Strategy 1.0.0</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../architecture/REGRESSION-BASELINE-1.0.0-RU.html" data-page-link="architecture/regression-baseline-1.0.0-ru"><span class="nav-link-text">OzvyxScript 1.0.0 — Regression Baseline и Release QA Plan</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../architecture/RELEASE-DECISIONS-1.0.0.html" data-page-link="architecture/release-decisions-1.0.0"><span class="nav-link-text">OzvyxScript 1.0.0 Release — принятые архитектурные решения</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a></div></div><div class="nav-group"><div class="nav-group-title">О проекте</div><div class="nav-items"><a class="nav-link" href="../BREAKING-CHANGES.html" data-page-link="breaking-changes"><span class="nav-link-text">OzvyxScript 1.0.0 Beta → Release compatibility notes</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../CHANGELOG.html" data-page-link="changelog"><span class="nav-link-text">Changelog</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../CONTRIBUTING.html" data-page-link="contributing"><span class="nav-link-text">Contributing to OzvyxScript</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../README.html" data-page-link="readme"><span class="nav-link-text">OzvyxScript</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../RELEASE-MANIFEST.html" data-page-link="release-manifest"><span class="nav-link-text">OzvyxScript 1.0.0 Release — Build Manifest</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../SECURITY.html" data-page-link="security"><span class="nav-link-text">Security Policy</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a></div></div></nav>
+      <div class="sidebar-bottom"><a href="../README.html">О проекте</a><a href="https://github.com/mixailneAI/OzvyxScript" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+    </aside>
+    <main class="article-main" id="main-content">
+      <div class="article-toolbar">
+        <a class="back-home" href="../index.html">← На главную</a>
+        <div class="article-tools"><span class="reading-time">◷ 2 мин. чтения</span><button class="text-button" type="button" id="print-page">Печать</button></div>
+      </div>
+      <div class="article-heading-meta"><span class="article-category">Руководство</span><span class="meta-dot">·</span><span>Русский</span><span class="meta-dot">·</span><span>OzvyxScript 1.0.0</span></div>
+      <div class="article-actions"><a class="download-button" href="../Russian-Docs/06-cli.md" download>↓ <span>Скачать Markdown</span></a><span class="source-note">Исходный файл сохранён отдельно</span></div>
+      <details class="mobile-toc" id="mobile-toc"><summary>На этой странице</summary><nav id="mobile-toc-list"></nav></details>
+      <article class="prose" id="article"><h1 id="cli-и-командная-строка">CLI и командная строка</h1>
+<p><a href="../English-Docs/06-cli.html">English version</a> · <a href="../README.html">README проекта</a></p>
+<h2 id="содержание">Содержание</h2>
+<ul>
+<li><a href="#%D0%BD%D0%B0%D0%B7%D0%BD%D0%B0%D1%87%D0%B5%D0%BD%D0%B8%D0%B5-cli">Назначение CLI</a></li>
+<li><a href="#%D1%81%D0%BF%D1%80%D0%B0%D0%B2%D0%BA%D0%B0-%D0%B8-%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D1%8F">Справка и версия</a></li>
+<li><a href="#%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D0%B5-%D1%81%D0%BA%D1%80%D0%B8%D0%BF%D1%82%D0%B0">Выполнение скрипта</a></li>
+<li><a href="#%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BA%D0%B0-%D1%81%D0%B8%D0%BD%D1%82%D0%B0%D0%BA%D1%81%D0%B8%D1%81%D0%B0">Проверка синтаксиса</a></li>
+<li><a href="#%D0%B3%D0%BB%D0%BE%D0%B1%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F-%D1%83%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BA%D0%B0">Глобальная установка</a></li>
+<li><a href="#%D0%BA%D0%BE%D0%B4%D1%8B-%D0%B7%D0%B0%D0%B2%D0%B5%D1%80%D1%88%D0%B5%D0%BD%D0%B8%D1%8F-%D0%B8-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8">Коды завершения и ошибки</a></li>
+<li><a href="#%D0%BE%D0%B3%D1%80%D0%B0%D0%BD%D0%B8%D1%87%D0%B5%D0%BD%D0%B8%D1%8F-cli-%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8-10">Ограничения CLI версии 1.0</a></li>
+</ul>
+<h2 id="назначение-cli">Назначение CLI</h2>
+<p>CLI — интерфейс командной строки для выполнения файлов OzvyxScript и проверки их синтаксиса. Точка входа находится в <code>dist/cli.js</code>.</p>
+<p>При запуске из клонированного репозитория используйте <code>node dist/cli.js</code>. После <code>npm link</code> доступна команда <code>ozvyx</code>.</p>
+<h2 id="справка-и-версия">Справка и версия</h2>
+<pre><code class="language-bash">node dist/cli.js --help
+node dist/cli.js --version
+</code></pre>
+<p>Также поддерживаются короткие варианты <code>-h</code> и <code>-v</code>.</p>
+<h2 id="выполнение-скрипта">Выполнение скрипта</h2>
+<pre><code class="language-bash">node dist/cli.js run examples/hello.ozvx
+</code></pre>
+<p>Путь к файлу разрешается относительно текущего рабочего каталога shell. CLI передаёт интерпретатору имя файла и его каталог как базовый путь для импорта файловых модулей.</p>
+<p>Для другого файла укажите путь:</p>
+<pre><code class="language-bash">node dist/cli.js run scripts/report.ozvx
+</code></pre>
+<p>Пример исходного файла:</p>
+<pre><code class="language-ozvx">let message = &quot;OzvyxScript is running&quot;
+print(message)
+</code></pre>
+<h2 id="проверка-синтаксиса">Проверка синтаксиса</h2>
+<p>Команда <code>check</code> запускает лексер и парсер, но не выполняет программу:</p>
+<pre><code class="language-bash">node dist/cli.js check scripts/report.ozvx
+</code></pre>
+<p>При успехе CLI выводит <code>Синтаксис корректен</code>. Эта команда обнаруживает лексические и синтаксические ошибки, но не проверяет ветви исполнения, значения переменных или корректность данных во время выполнения.</p>
+<h2 id="глобальная-установка">Глобальная установка</h2>
+<p>В каталоге проекта выполните:</p>
+<pre><code class="language-bash">npm link
+</code></pre>
+<p>После этого:</p>
+<pre><code class="language-bash">ozvyx --version
+ozvyx run examples/hello.ozvx
+ozvyx check examples/hello.ozvx
+</code></pre>
+<p>Команда <code>npm link</code> создаёт локальную глобальную ссылку на пакет. Для отключения ссылки используйте <code>npm unlink -g ozvyxscript</code>.</p>
+<h2 id="коды-завершения-и-ошибки">Коды завершения и ошибки</h2>
+<p>При успешной работе команды завершаются с кодом <code>0</code>. Ошибки чтения файла, синтаксиса и выполнения выводятся в <code>stderr</code>; CLI возвращает ненулевой код завершения. Языковые ошибки форматируются с именем файла и номером строки, если они доступны. При ошибках внутри вложенных вызовов может выводиться стек имён функций.</p>
+<h2 id="ограничения-cli-версии-10">Ограничения CLI версии 1.0</h2>
+<p>В этой версии поддерживаются только следующие команды:</p>
+<table>
+<thead>
+<tr>
+  <th>Команда</th>
+  <th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>ozvyx --help</code></td>
+  <td>Справка</td>
+</tr>
+<tr>
+  <td><code>ozvyx --version</code></td>
+  <td>Версия пакета</td>
+</tr>
+<tr>
+  <td><code>ozvyx run &lt;file&gt;</code></td>
+  <td>Выполнить один файл</td>
+</tr>
+<tr>
+  <td><code>ozvyx check &lt;file&gt;</code></td>
+  <td>Проверить синтаксис одного файла</td>
+</tr>
+</tbody>
+</table>
+<p>CLI не поддерживает <code>--debug</code>, <code>--log</code>, интерактивную REPL, передачу произвольных аргументов в скрипт, пакетный запуск файлов, отдельный dev-сервер или команду форматирования. Для пакетной обработки можно вызвать <code>ozvyx run</code> из shell-скрипта, например:</p>
+<pre><code class="language-bash">for file in examples/*.ozvx; do
+  ozvyx run &quot;$file&quot; || exit 1
+done
+</code></pre>
+<h2 id="связанные-документы">Связанные документы</h2>
+<ul>
+<li><a href="02-installation.html">Установка и настройка</a></li>
+<li><a href="07-syntax-reference.html">Справочник по синтаксису</a></li>
+<li><a href="09-errors.html">Руководство по ошибкам</a></li>
+</ul>
+</article>
+      <nav class="article-pager" aria-label="Document navigation"><a class="pager-card" href="../Russian-Docs/05-language.html"><span>Предыдущий раздел</span><strong>← Язык и синтаксис</strong></a><a class="pager-card next" href="../Russian-Docs/07-syntax-reference.html"><span>Следующий раздел</span><strong>Справочник по синтаксису →</strong></a></nav>
+      <footer class="article-footer"><span>© 2026 OzvyxScript · MIT License</span><a href="https://github.com/mixailneAI/OzvyxScript" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a></footer>
+    </main>
+    <aside class="toc-panel" aria-label="Table of contents"><div class="toc-sticky"><div class="toc-title">На этой странице</div><nav id="toc-list"><span class="toc-empty">Заголовки появятся здесь</span></nav><div class="toc-bottom"><span class="toc-line"></span><span>OZVYXSCRIPT / 1.0.0</span></div></div></aside>
+  </div>
+  <script defer src="../site/assets/app.js"></script>
+</body>
+</html>

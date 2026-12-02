@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090f1d">
+  <meta name="description" content="Language and Syntax Russian version · Project README Contents Source files Execution order Lexical elements Literals Operators Expressions Variables Functions Conditions Scope Runtime errors Complete example Source files">
+  <meta property="og:title" content="Language and Syntax — OzvyxScript">
+  <meta property="og:description" content="Language and Syntax Russian version · Project README Contents Source files Execution order Lexical elements Literals Operators Expressions Variables Functions Conditions Scope Runtime errors Complete example Source files">
+  <meta property="og:type" content="article">
+  <title>Language and Syntax — OzvyxScript Docs</title>
+  <link rel="icon" href="../site/assets/brand.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../site/assets/styles.css">
+</head>
+<body data-site-root="../" data-page-id="english-docs/05-language" data-lang="en">
+  <div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
+  <header class="topbar">
+    <a class="brand" href="../index.html" aria-label="OzvyxScript home">
+      <span class="brand-mark">O<span>.</span></span><span class="brand-word">Ozvyx<span>Script</span></span>
+    </a>
+    <div class="topbar-center"><span class="topbar-context">Guides</span><span class="release-pill">v1.0.0 <i></i> Release</span></div>
+    <div class="topbar-actions">
+      <label class="global-search"><span class="search-icon">⌕</span><input type="search" id="doc-search" placeholder="Search documentation…" autocomplete="off"><kbd>Ctrl K</kbd></label>
+      <div id="search-results" class="search-results" hidden></div>
+      <a class="top-link language-switch" href="../Russian-Docs/05-language.html">Русский</a>
+      <button class="icon-button" id="theme-toggle" type="button" aria-label="Toggle theme" title="Toggle theme">◐</button>
+      <button class="icon-button mobile-menu-button" id="mobile-menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+    </div>
+  </header>
+  <div class="mobile-scrim" id="mobile-scrim"></div>
+  <div class="docs-layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-heading"><span>NAVIGATION</span><span class="sidebar-version">01 / 1.0.0</span></div>
+      <nav class="side-nav" aria-label="Documentation navigation"><div class="nav-group"><div class="nav-group-title">Guides</div><div class="nav-items"><a class="nav-link" href="../English-Docs/01-overview.html" data-page-link="english-docs/01-overview"><span class="nav-link-text">OzvyxScript Overview</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/02-installation.html" data-page-link="english-docs/02-installation"><span class="nav-link-text">Installation and Setup</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/03-quickstart.html" data-page-link="english-docs/03-quickstart"><span class="nav-link-text">Quickstart</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/04-practices.html" data-page-link="english-docs/04-practices"><span class="nav-link-text">Practical Practices</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link is-active" href="../English-Docs/05-language.html" data-page-link="english-docs/05-language"><span class="nav-link-text">Language and Syntax</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/06-cli.html" data-page-link="english-docs/06-cli"><span class="nav-link-text">CLI and Command Line</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/07-syntax-reference.html" data-page-link="english-docs/07-syntax-reference"><span class="nav-link-text">Syntax Reference</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/08-standard-library.html" data-page-link="english-docs/08-standard-library"><span class="nav-link-text">Standard Library</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/09-errors.html" data-page-link="english-docs/09-errors"><span class="nav-link-text">Error Handling and Diagnostics</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/10-architecture.html" data-page-link="english-docs/10-architecture"><span class="nav-link-text">Interpreter Architecture</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/11-extending.html" data-page-link="english-docs/11-extending"><span class="nav-link-text">Extending and Embedding OzvyxScript</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/12-faq.html" data-page-link="english-docs/12-faq"><span class="nav-link-text">Frequently Asked Questions</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/13-changelog.html" data-page-link="english-docs/13-changelog"><span class="nav-link-text">Changelog</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/14-migration.html" data-page-link="english-docs/14-migration"><span class="nav-link-text">Migration Guide</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a></div></div><div class="nav-group"><div class="nav-group-title">Language specification</div><div class="nav-items"><a class="nav-link" href="../spec/OzvyxScript-Language-Specification-1.0.0-EN.html" data-page-link="spec/ozvyxscript-language-specification-1.0.0-en"><span class="nav-link-text">OzvyxScript Language Specification 1.0.0</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a></div></div><div class="nav-group"><div class="nav-group-title">Architecture &amp; engineering</div><div class="nav-items"><a class="nav-link" href="../architecture/RELEASE-DECISIONS-1.0.0-EN.html" data-page-link="architecture/release-decisions-1.0.0-en"><span class="nav-link-text">OzvyxScript 1.0.0 Release — Accepted Architecture Decisions</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../architecture/audit/SOURCE-EVIDENCE-INDEX.html" data-page-link="architecture/audit/source-evidence-index"><span class="nav-link-text">Source Evidence Index — OzvyxScript archive</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a></div></div><div class="nav-group"><div class="nav-group-title">Project</div><div class="nav-items"><a class="nav-link" href="../BREAKING-CHANGES.html" data-page-link="breaking-changes"><span class="nav-link-text">OzvyxScript 1.0.0 Beta → Release compatibility notes</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../CHANGELOG.html" data-page-link="changelog"><span class="nav-link-text">Changelog</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../CONTRIBUTING.html" data-page-link="contributing"><span class="nav-link-text">Contributing to OzvyxScript</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../README.html" data-page-link="readme"><span class="nav-link-text">OzvyxScript</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../RELEASE-MANIFEST.html" data-page-link="release-manifest"><span class="nav-link-text">OzvyxScript 1.0.0 Release — Build Manifest</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../SECURITY.html" data-page-link="security"><span class="nav-link-text">Security Policy</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a></div></div></nav>
+      <div class="sidebar-bottom"><a href="../README.html">Project overview</a><a href="https://github.com/mixailneAI/OzvyxScript" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+    </aside>
+    <main class="article-main" id="main-content">
+      <div class="article-toolbar">
+        <a class="back-home" href="../index.html">← Home</a>
+        <div class="article-tools"><span class="reading-time">◷ 9 min read</span><button class="text-button" type="button" id="print-page">Print</button></div>
+      </div>
+      <div class="article-heading-meta"><span class="article-category">Guides</span><span class="meta-dot">·</span><span>English</span><span class="meta-dot">·</span><span>OzvyxScript 1.0.0</span></div>
+      <div class="article-actions"><a class="download-button" href="../English-Docs/05-language.md" download>↓ <span>Download Markdown</span></a><span class="source-note">Original Markdown is preserved</span></div>
+      <details class="mobile-toc" id="mobile-toc"><summary>On this page</summary><nav id="mobile-toc-list"></nav></details>
+      <article class="prose" id="article"><h1 id="language-and-syntax">Language and Syntax</h1>
+<p><a href="../Russian-Docs/05-language.html">Russian version</a> · <a href="../README.html">Project README</a></p>
+<h2 id="contents">Contents</h2>
+<ul>
+<li><a href="#source-files">Source files</a></li>
+<li><a href="#execution-order">Execution order</a></li>
+<li><a href="#lexical-elements">Lexical elements</a></li>
+<li><a href="#literals">Literals</a></li>
+<li><a href="#operators">Operators</a></li>
+<li><a href="#expressions">Expressions</a></li>
+<li><a href="#variables">Variables</a></li>
+<li><a href="#functions">Functions</a></li>
+<li><a href="#conditions">Conditions</a></li>
+<li><a href="#scope">Scope</a></li>
+<li><a href="#runtime-errors">Runtime errors</a></li>
+<li><a href="#complete-example">Complete example</a></li>
+</ul>
+<h2 id="source-files">Source files</h2>
+<p>OzvyxScript programs are UTF-8 text files with the <code>.ozvx</code> extension. The interpreter processes statements in source order. Blank lines do not affect execution and can be used to separate logical sections.</p>
+<pre><code class="language-ozvx">print(&quot;Ozvyx&quot;)
+</code></pre>
+<p>Run a file from the repository root with:</p>
+<pre><code class="language-bash">node dist/cli.js run script.ozvx
+</code></pre>
+<h2 id="execution-order">Execution order</h2>
+<p>Statements execute from top to bottom. A variable can be declared, then used by a function declared later in the same source file:</p>
+<pre><code class="language-ozvx">let name = &quot;Ozvyx&quot;
+
+fn makeMessage(value) {
+  return &quot;Hello, &quot; + value
+}
+
+print(makeMessage(name))
+</code></pre>
+<p>Output:</p>
+<pre><code class="language-text">Hello, Ozvyx
+</code></pre>
+<h2 id="lexical-elements">Lexical elements</h2>
+<p>The lexer recognizes identifiers, literals, operators, delimiters, comments, and keywords.</p>
+<h3 id="identifiers">Identifiers</h3>
+<p>An identifier starts with a letter or underscore and may contain letters, digits, and underscores. Examples:</p>
+<pre><code class="language-ozvx">let value = 1
+let user_name = &quot;Ozvyx&quot;
+let counter2 = 10
+
+fn getName() {
+  return &quot;Ozvyx&quot;
+}
+</code></pre>
+<p>An identifier cannot begin with a digit.</p>
+<h3 id="keywords">Keywords</h3>
+<p>The language includes keywords for declarations, functions, branching, loops, pattern matching, modules, records, and choices. The complete list is in the <a href="07-syntax-reference.html#keywords">Syntax Reference</a>.</p>
+<p>Some frequently used keywords are <code>let</code>, <code>const</code>, <code>fn</code>, <code>if</code>, <code>else</code>, <code>return</code>, <code>true</code>, and <code>false</code>.</p>
+<h3 id="delimiters">Delimiters</h3>
+<p>Parentheses are used for function arguments and grouped expressions. Braces delimit function bodies, control-flow blocks, records, and maps. Commas separate arguments, parameters, elements, and fields.</p>
+<pre><code class="language-ozvx">fn add(a, b) {
+  return a + b
+}
+
+print(add(2, 3))
+</code></pre>
+<h2 id="literals">Literals</h2>
+<p>A literal writes a value directly in source code.</p>
+<h3 id="numeric-literals">Numeric literals</h3>
+<p>Integers and fractional values are written without quotes:</p>
+<pre><code class="language-ozvx">let count = 10
+let price = 250
+let ratio = 0.5
+
+print(count)
+print(price)
+print(ratio)
+</code></pre>
+<p>The runtime stores both integer-valued and fractional values as JavaScript numbers. <code>is_int</code> checks whether a numeric value has no fractional part; <code>is_float</code> checks for a fractional numeric value.</p>
+<h3 id="string-literals">String literals</h3>
+<p>Strings are enclosed in double quotes and can be concatenated with <code>+</code>:</p>
+<pre><code class="language-ozvx">let first = &quot;Ozvyx&quot;
+let second = &quot;Script&quot;
+print(first + second)
+</code></pre>
+<h3 id="boolean-and-null-literals">Boolean and null literals</h3>
+<p><code>true</code> and <code>false</code> represent boolean values. <code>null</code> explicitly represents the absence of a value:</p>
+<pre><code class="language-ozvx">let enabled = true
+let result = null
+print(enabled)
+print(is_null(result))
+</code></pre>
+<p>The <code>none</code> value is a separate <code>Maybe</code> variant; it is not the same value as <code>null</code>.</p>
+<h2 id="operators">Operators</h2>
+<h3 id="arithmetic-operators">Arithmetic operators</h3>
+<p>The arithmetic operators are <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, and <code>%</code>.</p>
+<pre><code class="language-ozvx">let a = 10
+let b = 4
+print(a + b)  # 14
+print(a - b)  # 6
+print(a * b)  # 40
+print(a / b)  # 2.5
+print(a % b)  # 2
+</code></pre>
+<p>Division and remainder by zero raise a runtime error.</p>
+<h3 id="comparison-operators">Comparison operators</h3>
+<p>The comparison operators are <code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, and <code>&gt;=</code>. They return boolean values.</p>
+<pre><code class="language-ozvx">let x = 7
+print(x &gt; 5)
+print(x == 7)
+print(x != 7)
+</code></pre>
+<h3 id="assignment">Assignment</h3>
+<p><code>=</code> assigns a new value to a mutable <code>let</code> binding. Compound assignments such as <code>+=</code>, <code>-=</code>, <code>*=</code>, and <code>/=</code> update an assignable variable, list element, or map entry.</p>
+<p>A <code>const</code> binding cannot be reassigned. Record fields are immutable after construction.</p>
+<h3 id="string-concatenation">String concatenation</h3>
+<p>The <code>+</code> operator concatenates two text values or a text value and a number. A Boolean, list, map, or other value cannot be concatenated implicitly:</p>
+<pre><code class="language-ozvx">let name = &quot;Ozvyx&quot;
+let version = 1
+print(name + &quot; v&quot; + version)
+</code></pre>
+<h2 id="expressions">Expressions</h2>
+<p>An expression produces a value. Examples include arithmetic, text concatenation, comparisons, variable references, collection literals, and function calls:</p>
+<pre><code class="language-ozvx">1 + 2
+&quot;Ozvyx&quot; + &quot;Script&quot;
+5 &gt; 3
+</code></pre>
+<p>Expressions can be nested:</p>
+<pre><code class="language-ozvx">let a = 2
+let b = 3
+let doubled = (a + b) * 2
+print(doubled)
+</code></pre>
+<h3 id="calling-a-function-as-an-expression">Calling a function as an expression</h3>
+<p>A function call produces the value returned by that function. It can be assigned, printed, used in an operator, or passed as an argument to another call:</p>
+<pre><code class="language-ozvx">fn sum(a, b) {
+  return a + b
+}
+
+let total = sum(2, 3)
+print(total)
+print(sum(4, 5) * 2)
+</code></pre>
+<h2 id="variables">Variables</h2>
+<p>Use <code>let</code> for a mutable binding and <code>const</code> for a binding that cannot be reassigned:</p>
+<pre><code class="language-ozvx">let title = &quot;OzvyxScript&quot;
+const majorVersion = 1
+</code></pre>
+<p>A <code>let</code> binding can be assigned a new value later. A <code>const</code> binding cannot. Choose names that explain the value's meaning; <code>width</code>, <code>height</code>, and <code>area</code> are more useful than <code>x</code>, <code>y</code>, and <code>z</code> in a geometry calculation.</p>
+<h3 id="reassignment">Reassignment</h3>
+<p>A mutable <code>let</code> binding can receive a new value after its declaration:</p>
+<pre><code class="language-ozvx">let counter = 1
+counter = counter + 1
+counter += 1
+print(counter)
+</code></pre>
+<p>The final value is <code>3</code>. A <code>const</code> binding cannot be assigned again.</p>
+<h3 id="variable-names">Variable names</h3>
+<p>Choose names that show the role of a value. <code>user_name</code>, <code>total_price</code>, and <code>is_ready</code> are easier to understand than <code>x</code>, <code>tmp</code>, or <code>flag</code>. Identifiers are case-sensitive and cannot contain hyphens or begin with a digit.</p>
+<h3 id="variables-and-functions">Variables and functions</h3>
+<p>Functions can read values from their enclosing environment, while parameters and local declarations belong to the function's local scope. Prefer passing a value as a parameter when doing so makes a function's inputs clearer:</p>
+<pre><code class="language-ozvx">let project_name = &quot;Ozvyx&quot;
+
+fn welcome(name) {
+  return &quot;Hello, &quot; + name
+}
+
+print(welcome(project_name))
+</code></pre>
+<h2 id="functions">Functions</h2>
+<p>A function is declared with <code>fn</code>, followed by a name, a parameter list, and a braced body:</p>
+<pre><code class="language-ozvx">fn add(a, b) {
+  return a + b
+}
+
+print(add(2, 3))
+</code></pre>
+<p>Arguments are positional and their order matters. The interpreter checks the number of supplied arguments before evaluating argument expressions. A mismatch produces an error that names the function and reports expected and actual counts.</p>
+<h3 id="arguments">Arguments</h3>
+<p>Arguments are supplied positionally, in the order declared by the function. Every call must provide the required number of arguments. The interpreter checks the count before evaluating the argument expressions, so an invalid call does not trigger side effects in those expressions.</p>
+<h3 id="default-arguments">Default arguments</h3>
+<p>A parameter can have a default expression:</p>
+<pre><code class="language-ozvx">fn greet(name = &quot;stranger&quot;) {
+  return &quot;Hello, &quot; + name
+}
+
+print(greet())
+print(greet(&quot;Ozvyx&quot;))
+</code></pre>
+<p>Default expressions are evaluated in parameter order and can refer to earlier parameters. Parameters bind positionally; a required parameter after an optional one still requires all preceding positions. See the <a href="07-syntax-reference.html#default-parameter-values">Syntax Reference</a> for the exact rule.</p>
+<h3 id="return-values">Return values</h3>
+<p>Use <code>return</code> to finish a function and pass a value to its caller:</p>
+<pre><code class="language-ozvx">fn isPositive(value) {
+  if value &gt; 0 {
+    return true
+  }
+  return false
+}
+</code></pre>
+<p>A function that reaches its end without <code>return</code> returns <code>null</code>.</p>
+<h3 id="named-functions-as-values">Named functions as values</h3>
+<p>A declared function can be passed to another function:</p>
+<pre><code class="language-ozvx">fn double(value) {
+  return value * 2
+}
+
+print(list.map([1, 2, 3], double))
+</code></pre>
+<p>Anonymous function expressions are not part of the v1.0 grammar.</p>
+<h2 id="conditions">Conditions</h2>
+<p>Use <code>if</code> and <code>else</code> to choose a branch:</p>
+<pre><code class="language-ozvx">let value = 8
+
+if value &gt; 5 {
+  print(&quot;high&quot;)
+} else {
+  print(&quot;low&quot;)
+}
+</code></pre>
+<p>Multiple conditions can be expressed with <code>else if</code> or with sequential <code>if</code> statements where that is clearer. Conditions use the interpreter's truthiness rules; see the <a href="07-syntax-reference.html#conditions">Syntax Reference</a>.</p>
+<h3 id="a-condition-inside-a-function">A condition inside a function</h3>
+<p>A function can use a condition to select the value it returns:</p>
+<pre><code class="language-ozvx">fn access_label(age) {
+  if age &gt;= 18 {
+    return &quot;allowed&quot;
+  }
+  return &quot;denied&quot;
+}
+
+print(access_label(21))
+print(access_label(15))
+</code></pre>
+<h3 id="multiple-checks">Multiple checks</h3>
+<p>Use separate <code>if</code> statements when the checks are independent, or an <code>else if</code> chain when exactly one branch should be selected. Arrange conditions so a broad check does not hide a more specific one:</p>
+<pre><code class="language-ozvx">fn level(score) {
+  if score &gt; 90 {
+    return &quot;expert&quot;
+  } else if score &gt; 60 {
+    return &quot;normal&quot;
+  }
+  return &quot;basic&quot;
+}
+</code></pre>
+<h3 id="comparing-strings">Comparing strings</h3>
+<p>Text values can be compared with <code>==</code> and <code>!=</code>. Ordered comparisons between two strings are also supported and use JavaScript's string ordering:</p>
+<pre><code class="language-ozvx">let state = &quot;ready&quot;
+print(state == &quot;ready&quot;)
+print(state != &quot;failed&quot;)
+print(&quot;alpha&quot; &lt; &quot;beta&quot;)
+</code></pre>
+<h2 id="scope">Scope</h2>
+<p>The global environment is visible to functions declared in the top-level script. Function calls create local environments; blocks create nested scopes. A local binding is not visible outside the scope in which it was declared.</p>
+<pre><code class="language-ozvx">let name = &quot;Ozvyx&quot;
+
+fn show() {
+  let label = &quot;Project: &quot; + name
+  return label
+}
+
+print(show())
+</code></pre>
+<p>Keep temporary values local to the function or block that needs them. This prevents unrelated sections of a script from depending on hidden shared state.</p>
+<h3 id="keeping-actions-local">Keeping actions local</h3>
+<p>A helper function should keep temporary calculations and decisions inside its own body. Return the result to the caller instead of relying on an unrelated global variable or printing from every helper. This makes the function easier to combine and test.</p>
+<h2 id="runtime-errors">Runtime errors</h2>
+<p>Runtime errors can arise from a missing variable, a bad function call, invalid indexing, division by zero, missing modules, or standard-library operations. A formatted error includes the source file and line when available; failures inside function calls can include a language-level call stack.</p>
+<h3 id="file-not-found">File not found</h3>
+<p>A file-system or module error usually means that the path is incorrect or that the process is running from a different working directory than expected. Check the file name and the current directory before changing the script logic.</p>
+<h3 id="syntax-error">Syntax error</h3>
+<p>A syntax error is reported while tokenizing or parsing the source. Check the reported line, delimiters, braces, commas, and keyword spelling. Run <code>check</code> to isolate syntax validation from program execution.</p>
+<h3 id="undefined-variable">Undefined variable</h3>
+<p>A reference to a name that has not been declared in the current or parent scope causes a runtime error. Verify the spelling and the scope in which the binding is declared.</p>
+<h3 id="wrong-number-of-arguments">Wrong number of arguments</h3>
+<p>A function call must match its positional parameter list. Default parameters reduce the minimum number of required arguments; they do not allow arbitrary omission of a parameter in the middle of the list. The diagnostic identifies the function and reports the expected and actual counts.</p>
+<p>For common causes and recovery examples, see the <a href="09-errors.html">Error Guide</a>. To verify syntax without running a file, use:</p>
+<pre><code class="language-bash">node dist/cli.js check script.ozvx
+</code></pre>
+<h2 id="complete-example">Complete example</h2>
+<pre><code class="language-ozvx">let service = &quot;gateway&quot;
+let port = 8080
+let isOpen = true
+
+fn stateText(state) {
+  if state {
+    return &quot;open&quot;
+  }
+  return &quot;closed&quot;
+}
+
+fn endpoint(name, number, state) {
+  return name + &quot;:&quot; + number + &quot; is &quot; + stateText(state)
+}
+
+print(endpoint(service, port, isOpen))
+</code></pre>
+<p>The script keeps data declarations, reusable functions, and the final operation separate. This simple shape works well for small, readable automation tasks.</p>
+<h2 id="related-documentation">Related documentation</h2>
+<p><a href="07-syntax-reference.html">Syntax reference</a> · <a href="08-standard-library.html">Standard library</a> · <a href="09-errors.html">Errors and diagnostics</a></p>
+</article>
+      <nav class="article-pager" aria-label="Document navigation"><a class="pager-card" href="../English-Docs/04-practices.html"><span>Previous section</span><strong>← Practical Practices</strong></a><a class="pager-card next" href="../English-Docs/06-cli.html"><span>Next section</span><strong>CLI and Command Line →</strong></a></nav>
+      <footer class="article-footer"><span>© 2026 OzvyxScript · MIT License</span><a href="https://github.com/mixailneAI/OzvyxScript" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a></footer>
+    </main>
+    <aside class="toc-panel" aria-label="Table of contents"><div class="toc-sticky"><div class="toc-title">On this page</div><nav id="toc-list"><span class="toc-empty">Page headings will appear here</span></nav><div class="toc-bottom"><span class="toc-line"></span><span>OZVYXSCRIPT / 1.0.0</span></div></div></aside>
+  </div>
+  <script defer src="../site/assets/app.js"></script>
+</body>
+</html>

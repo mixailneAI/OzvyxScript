@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090f1d">
+  <meta name="description" content="OzvyxScript 1.0.0 — Regression Baseline и Release QA Plan Статус: исходная Beta-база сохранена; Release regression suite реализован и прошёл локально. Полный fuzz/security/performance/platform plan остаётся будущей работ">
+  <meta property="og:title" content="OzvyxScript 1.0.0 — Regression Baseline и Release QA Plan — OzvyxScript">
+  <meta property="og:description" content="OzvyxScript 1.0.0 — Regression Baseline и Release QA Plan Статус: исходная Beta-база сохранена; Release regression suite реализован и прошёл локально. Полный fuzz/security/performance/platform plan остаётся будущей работ">
+  <meta property="og:type" content="article">
+  <title>OzvyxScript 1.0.0 — Regression Baseline и Release QA Plan — OzvyxScript Docs</title>
+  <link rel="icon" href="../site/assets/brand.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../site/assets/styles.css">
+</head>
+<body data-site-root="../" data-page-id="architecture/regression-baseline-1.0.0-ru" data-lang="ru">
+  <div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
+  <header class="topbar">
+    <a class="brand" href="../index.html" aria-label="OzvyxScript home">
+      <span class="brand-mark">O<span>.</span></span><span class="brand-word">Ozvyx<span>Script</span></span>
+    </a>
+    <div class="topbar-center"><span class="topbar-context">Архитектура и разработка</span><span class="release-pill">v1.0.0 <i></i> Release</span></div>
+    <div class="topbar-actions">
+      <label class="global-search"><span class="search-icon">⌕</span><input type="search" id="doc-search" placeholder="Поиск по документации…" autocomplete="off"><kbd>Ctrl K</kbd></label>
+      <div id="search-results" class="search-results" hidden></div>
+      <a class="top-link language-switch" href="../index.html">English</a>
+      <button class="icon-button" id="theme-toggle" type="button" aria-label="Переключить тему" title="Переключить тему">◐</button>
+      <button class="icon-button mobile-menu-button" id="mobile-menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false">☰</button>
+    </div>
+  </header>
+  <div class="mobile-scrim" id="mobile-scrim"></div>
+  <div class="docs-layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-heading"><span>НАВИГАЦИЯ</span><span class="sidebar-version">01 / 1.0.0</span></div>
+      <nav class="side-nav" aria-label="Documentation navigation"><div class="nav-group"><div class="nav-group-title">Руководство</div><div class="nav-items"><a class="nav-link" href="../Russian-Docs/01-overview.html" data-page-link="russian-docs/01-overview"><span class="nav-link-text">Обзор OzvyxScript</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/02-installation.html" data-page-link="russian-docs/02-installation"><span class="nav-link-text">Установка и настройка</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/03-quickstart.html" data-page-link="russian-docs/03-quickstart"><span class="nav-link-text">Быстрый старт</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/04-practices.html" data-page-link="russian-docs/04-practices"><span class="nav-link-text">Практические приёмы</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/05-language.html" data-page-link="russian-docs/05-language"><span class="nav-link-text">Язык и синтаксис</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/06-cli.html" data-page-link="russian-docs/06-cli"><span class="nav-link-text">CLI и командная строка</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/07-syntax-reference.html" data-page-link="russian-docs/07-syntax-reference"><span class="nav-link-text">Справочник по синтаксису</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/08-standard-library.html" data-page-link="russian-docs/08-standard-library"><span class="nav-link-text">Стандартная библиотека</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/09-errors.html" data-page-link="russian-docs/09-errors"><span class="nav-link-text">Руководство по ошибкам и диагностике</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/10-architecture.html" data-page-link="russian-docs/10-architecture"><span class="nav-link-text">Архитектура интерпретатора</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/11-extending.html" data-page-link="russian-docs/11-extending"><span class="nav-link-text">Руководство по расширению и встраиванию</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/12-faq.html" data-page-link="russian-docs/12-faq"><span class="nav-link-text">Часто задаваемые вопросы</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/13-changelog.html" data-page-link="russian-docs/13-changelog"><span class="nav-link-text">История изменений</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/14-migration.html" data-page-link="russian-docs/14-migration"><span class="nav-link-text">Руководство по миграции</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a></div></div><div class="nav-group"><div class="nav-group-title">Спецификация языка</div><div class="nav-items"><a class="nav-link" href="../spec/OzvyxScript-Language-Specification-1.0.0-RU.html" data-page-link="spec/ozvyxscript-language-specification-1.0.0-ru"><span class="nav-link-text">OzvyxScript Language Specification 1.0.0</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../spec/README.html" data-page-link="spec/readme"><span class="nav-link-text">OzvyxScript 1.0.0 Language Specification</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a></div></div><div class="nav-group"><div class="nav-group-title">Архитектура и разработка</div><div class="nav-items"><a class="nav-link" href="../architecture/ADR-0001-0012-RU.html" data-page-link="architecture/adr-0001-0012-ru"><span class="nav-link-text">Architecture Decision Records — OzvyxScript 1.0.0 → Release</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../architecture/COMPATIBILITY-STRATEGY-1.0.0-RU.html" data-page-link="architecture/compatibility-strategy-1.0.0-ru"><span class="nav-link-text">OzvyxScript — Compatibility Strategy 1.0.0</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link is-active" href="../architecture/REGRESSION-BASELINE-1.0.0-RU.html" data-page-link="architecture/regression-baseline-1.0.0-ru"><span class="nav-link-text">OzvyxScript 1.0.0 — Regression Baseline и Release QA Plan</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../architecture/RELEASE-DECISIONS-1.0.0.html" data-page-link="architecture/release-decisions-1.0.0"><span class="nav-link-text">OzvyxScript 1.0.0 Release — принятые архитектурные решения</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a></div></div><div class="nav-group"><div class="nav-group-title">О проекте</div><div class="nav-items"><a class="nav-link" href="../BREAKING-CHANGES.html" data-page-link="breaking-changes"><span class="nav-link-text">OzvyxScript 1.0.0 Beta → Release compatibility notes</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../CHANGELOG.html" data-page-link="changelog"><span class="nav-link-text">Changelog</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../CONTRIBUTING.html" data-page-link="contributing"><span class="nav-link-text">Contributing to OzvyxScript</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../README.html" data-page-link="readme"><span class="nav-link-text">OzvyxScript</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../RELEASE-MANIFEST.html" data-page-link="release-manifest"><span class="nav-link-text">OzvyxScript 1.0.0 Release — Build Manifest</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../SECURITY.html" data-page-link="security"><span class="nav-link-text">Security Policy</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a></div></div></nav>
+      <div class="sidebar-bottom"><a href="../README.html">О проекте</a><a href="https://github.com/mixailneAI/OzvyxScript" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+    </aside>
+    <main class="article-main" id="main-content">
+      <div class="article-toolbar">
+        <a class="back-home" href="../index.html">← На главную</a>
+        <div class="article-tools"><span class="reading-time">◷ 7 мин. чтения</span><button class="text-button" type="button" id="print-page">Печать</button></div>
+      </div>
+      <div class="article-heading-meta"><span class="article-category">Архитектура и разработка</span><span class="meta-dot">·</span><span>Русский</span><span class="meta-dot">·</span><span>OzvyxScript 1.0.0</span></div>
+      <div class="article-actions"><a class="download-button" href="../architecture/REGRESSION-BASELINE-1.0.0-RU.md" download>↓ <span>Скачать Markdown</span></a><span class="source-note">Исходный файл сохранён отдельно</span></div>
+      <details class="mobile-toc" id="mobile-toc"><summary>На этой странице</summary><nav id="mobile-toc-list"></nav></details>
+      <article class="prose" id="article"><h1 id="ozvyxscript-100--regression-baseline-и-release-qa-plan">OzvyxScript 1.0.0 — Regression Baseline и Release QA Plan</h1>
+<p><strong>Статус:</strong> исходная Beta-база сохранена; Release regression suite реализован и прошёл локально. Полный fuzz/security/performance/platform plan остаётся будущей работой.</p>
+<h2 id="1-точная-baseline-среда">1. Точная baseline-среда</h2>
+<ul>
+<li>Source archive: <code>OzvyxScript-v1.0.0-source.tar(1).gz</code></li>
+<li>SHA-256: <code>d9a03fe6b7cc11ce178ec490c543c2c0e6c1475f6b125c5ab5b90e6031d7e13a</code></li>
+<li>Node.js: <code>22.16.0</code></li>
+<li>npm: <code>10.9.2</code></li>
+<li>package version in archive: <code>1.0.0</code></li>
+<li>External package dependencies: отсутствуют в <code>package.json</code>.</li>
+</ul>
+<p>Архив распакован отдельно; исходники не редактировались.</p>
+<h2 id="2-подтверждённая-исходная-тестовая-база">2. Подтверждённая исходная тестовая база</h2>
+<p>Повторный запуск <code>npm test</code> в каталоге проекта завершился успешно:</p>
+<table>
+<thead>
+<tr>
+  <th>Suite</th>
+  <th>Команда</th>
+  <th style="text-align:right">Результат</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Project check</td>
+  <td><code>npm run check</code></td>
+  <td style="text-align:right">PASS — обновлённое число JS/Markdown файлов, local links, release metadata</td>
+</tr>
+<tr>
+  <td>Language fixtures</td>
+  <td><code>npm run test:cases</code></td>
+  <td style="text-align:right">23 passed, 0 failed, 0 skipped</td>
+</tr>
+<tr>
+  <td>Interpreter assertions</td>
+  <td><code>npm run test:interpreter</code></td>
+  <td style="text-align:right">68 assertions passed</td>
+</tr>
+<tr>
+  <td>Release regressions</td>
+  <td><code>npm run test:release</code></td>
+  <td style="text-align:right">35 assertions passed</td>
+</tr>
+<tr>
+  <td>Examples</td>
+  <td><code>npm run test:examples</code></td>
+  <td style="text-align:right">7 passed, 0 failed</td>
+</tr>
+<tr>
+  <td>Aggregate</td>
+  <td><code>npm test</code></td>
+  <td style="text-align:right">PASS</td>
+</tr>
+</tbody>
+</table>
+<p>Полный baseline — не только общий PASS, но и конкретные файлы в <code>tests/cases/</code>, <code>tests/interpreter.test.mjs</code>, <code>examples/</code> и фактический вывод runner-ов. Их нужно сохранить неизменными при расширении test set.</p>
+<h2 id="3-правила-расширения">3. Правила расширения</h2>
+<ol>
+<li>Не удалять, не пропускать и не ослаблять текущие 23 fixtures, 68 assertions и 7 examples.</li>
+<li>Не менять expected output только для зелёного статуса. Каждое изменение golden result сопровождается объяснением, спецификацией и review.</li>
+<li>Отделять <code>language conformance</code>, <code>runtime regression</code>, <code>API compatibility</code>, <code>security</code>, <code>performance</code> и <code>platform</code> suites.</li>
+<li>Каждый обнаруженный дефект сначала превращать в failing regression test; только затем исправлять.</li>
+<li>Для Beta → Release сохранить копию baseline и запустить те же fixtures на Beta и Release candidate.</li>
+<li>Отмечать тестовые категории, которые пока не покрываются, чтобы не выдавать отсутствие теста за PASS.</li>
+</ol>
+<h2 id="4-новая-матрица-регрессии">4. Новая матрица регрессии</h2>
+<h3 id="41-lexer">4.1. Lexer</h3>
+<ul>
+<li>ASCII identifier boundaries: <code>_x</code>, <code>x0</code>, invalid digit-first, hyphen.</li>
+<li>Все reserved words, отдельно <code>from</code>.</li>
+<li>Integer/decimal boundary: <code>0</code>, <code>001</code>, <code>1.0</code>, <code>1.</code>, <code>.5</code>, exponent syntax.</li>
+<li>Каждая поддерживаемая escape sequence.</li>
+<li>Unknown escape <code>\\q</code>, trailing backslash, unterminated string.</li>
+<li>Raw Unicode inside string; Unicode identifier rejection/acceptance согласно утверждённому ADR.</li>
+<li>LF, CRLF, CR, tab, semicolon, comment at EOF.</li>
+<li>Unexpected punctuation and exact line reporting.</li>
+</ul>
+<h3 id="42-parser-и-grammar">4.2. Parser и grammar</h3>
+<ul>
+<li>Все statement forms и expression forms из spec.</li>
+<li>Precedence/associativity pairwise tests.</li>
+<li>Nested calls, indexing and member chains.</li>
+<li>Assignment l-values: identifier, List index, Map index/member, Record member rejection.</li>
+<li>Function parameter duplicates, default expressions, required parameter after default.</li>
+<li>Trailing commas and newline locations in calls/List/Map/Record/Choice.</li>
+<li>Export/import syntactic variants.</li>
+<li>Invalid patterns and duplicate <code>else</code>.</li>
+<li>Parser error location and token boundary cases.</li>
+</ul>
+<h3 id="43-binding--environment">4.3. Binding / Environment</h3>
+<ul>
+<li>First declaration and reads.</li>
+<li><code>let</code> reassignment; <code>const</code> reassignment failure.</li>
+<li>Same-scope duplicate <code>let</code>/<code>const</code>/function/record/choice according to ADR.</li>
+<li><code>let</code> vs existing <code>const</code> and <code>const</code> vs existing <code>let</code>.</li>
+<li>Child-block shadowing and parent assignment.</li>
+<li>Closure capture, recursion, nested closures.</li>
+<li>Host <code>setVariable</code> validation and const behavior.</li>
+</ul>
+<h3 id="44-values-operations-and-collections">4.4. Values, operations and collections</h3>
+<ul>
+<li>Numeric type boundaries, negative numbers, NaN/Infinity generated via built-ins.</li>
+<li>Strict operand type combinations for each operator.</li>
+<li>Zero division/remainder.</li>
+<li>Truthiness table and short-circuit side effects.</li>
+<li>Structural equality for every tagged value.</li>
+<li>List bounds, mutators, empty pop, remove_at.</li>
+<li>Map key coercion, missing key, dot/bracket access, instance vs stdlib method mutation behavior.</li>
+<li>Record every required/unknown/duplicate/missing field and all built-in/custom types.</li>
+<li>Shallow immutability behavior for nested List/Map.</li>
+<li>Choice constructor arity/types, same variant names across Choice types, pattern matching pair identity.</li>
+<li>Maybe/Outcome success/failure and pattern binding.</li>
+</ul>
+<h3 id="45-functions-and-control-flow">4.5. Functions and control flow</h3>
+<ul>
+<li>Arity validated before side effects in arguments.</li>
+<li>Defaults evaluated left-to-right in function environment.</li>
+<li>Positional binding around optional/required slots.</li>
+<li>Calls through variable, module member and collection higher-order functions.</li>
+<li><code>return</code> inside nested blocks/loops/switch.</li>
+<li>Escaping return/break/continue errors.</li>
+<li><code>break</code> from switch and loop; <code>continue</code> through switch nested in loop.</li>
+<li><code>until</code> pre-test behavior; finite and infinite <code>repeat</code>; zero count; invalid count.</li>
+<li><code>for</code> list/map iteration, key/value entry shape, invalid iterable.</li>
+</ul>
+<h3 id="46-modules">4.6. Modules</h3>
+<ul>
+<li>Standard module import precedence over file <code>&lt;name&gt;.ozvx</code>.</li>
+<li>Namespace import, selected import, re-export.</li>
+<li>Private symbol rejection and missing named export.</li>
+<li>Relative imports from nested modules.</li>
+<li>Module cache per Interpreter instance.</li>
+<li>One-time side effects on cached module.</li>
+<li>Circular import and failed-module retry cleanup.</li>
+<li>Two Interpreter instances have independent caches/environments.</li>
+</ul>
+<h3 id="47-standard-library">4.7. Standard Library</h3>
+<ul>
+<li>Exact arity for every function in <code>callables.mjs</code>.</li>
+<li>Boundary and invalid inputs for each builtin.</li>
+<li><code>int</code>/<code>float</code> permissive parsing behavior.</li>
+<li>UTF-16 vs Unicode behavior after ADR decision.</li>
+<li><code>list.range</code> positive/negative step, exclusive end, zero step, finite inputs.</li>
+<li>JSON round-trip and unsupported tagged values.</li>
+<li>File operations in an isolated temporary directory; no tests may mutate repository files.</li>
+<li><code>env</code> tests use unique temporary variable names and restore prior state.</li>
+<li><code>time.sleep</code> tests should use small delays and avoid flaky timing assertions.</li>
+</ul>
+<h3 id="48-error-behavior">4.8. Error behavior</h3>
+<ul>
+<li>Error class/name/message/file/line/callStack/format output.</li>
+<li>Syntax vs runtime errors.</li>
+<li>Builtin native error wrapping and <code>.cause</code>.</li>
+<li>Arity errors occur before argument side effects.</li>
+<li>Error state restored correctly after nested module/function failure.</li>
+<li>No assertion on unstable full error text unless text is an accepted public contract.</li>
+</ul>
+<h3 id="49-public-api--package--cli">4.9. Public API / package / CLI</h3>
+<ul>
+<li>Root exports exactly <code>run</code>, <code>check</code>, <code>Lexer</code>, <code>Parser</code>, <code>Interpreter</code> unless ADR approves additive API.</li>
+<li><code>run(source, options)</code> result and file/basePath behavior.</li>
+<li><code>check()</code> returns true for syntactically valid but semantically unresolved identifiers; this is current syntax-only contract.</li>
+<li><code>Interpreter</code> source and Program-AST entry paths.</li>
+<li><code>setVariable</code>/<code>getVariable</code>, undefined rejection, invalid host identifier.</li>
+<li>Package ESM import from a clean temporary consumer project.</li>
+<li><code>ozvyx --help</code>, <code>--version</code>, <code>run</code>, <code>check</code>, unknown command, missing path, too many paths, missing file.</li>
+<li>Exit codes, stdout and stderr separation.</li>
+<li>Relative entry path vs module import path behavior.</li>
+</ul>
+<h2 id="5-differential-beta--release-testing">5. Differential Beta → Release testing</h2>
+<p>Сформировать immutable snapshot папки текущего Beta source и fixture corpus. Для каждого portable script запускать Beta и Release candidate и сравнивать:</p>
+<ul>
+<li>stdout;</li>
+<li>return value (через JS embedding harness);</li>
+<li>error class/message/location;</li>
+<li>filesystem/env side effects where relevant;</li>
+<li>module cache / export behavior.</li>
+</ul>
+<p>Исключения допускаются только по утверждённым compatibility ADR и должны быть внесены в <code>BREAKING-CHANGES.md</code>/migration notes. Не использовать автоматически сгенерированный diff как единственный критерий корректности.</p>
+<h2 id="6-fuzzing-и-robustness--отдельный-следующий-слой">6. Fuzzing и robustness — отдельный следующий слой</h2>
+<ul>
+<li>Lexer mutation fuzz: random bytes/Unicode, unterminated strings, nested delimiters.</li>
+<li>Grammar-based AST/source generation для expressions, loops, modules и patterns.</li>
+<li>Runtime stress: deeply nested calls, recursion limit, large Lists/Maps, repeated imports.</li>
+<li>Differential parse/run checks against baseline interpreter where semantics are expected unchanged.</li>
+<li>Timeouts и memory caps на уровне test process; fuzz corpus сохранять для воспроизводимости.</li>
+<li>Minimize crashing inputs и конвертировать их в permanent regression fixtures.</li>
+</ul>
+<p>Fuzzing ещё не запускался и не должен считаться частью пройденного baseline.</p>
+<h2 id="7-performance-и-platform-matrix">7. Performance и platform matrix</h2>
+<p>Performance suite должна измерять отдельно Lexer, Parser, Interpreter execution, module load/cache, stdlib operations, memory peak and GC pressure. Benchmark harness фиксирует Node version, OS, CPU, warm-up, iterations, median/p95, variance, input size и commit SHA. Сравнение выполняется на одной машине/окружении; не сравнивать прежние одиночные timings с новым harness.</p>
+<p>Минимальный release smoke matrix: Node.js minimum supported major (сейчас <code>&gt;=20</code>) и текущая выбранная LTS; Linux, Windows, macOS — только если фактически доступны runners. Android/iOS/embedded остаются unsupported targets до отдельной реализации и проверки.</p>
+<h2 id="8-release-gates">8. Release gates</h2>
+<ul>
+<li>Все legacy suites проходят без ослабления.</li>
+<li>Все new mandatory tests проходят.</li>
+<li>Нет незакрытых Critical/High defects.</li>
+<li>Каждое известное отклонение от spec перечислено.</li>
+<li>Package installation и CLI smoke проходят в чистом окружении.</li>
+<li>Regression corpus Beta → RC имеет reviewed diff.</li>
+<li>Test report содержит команды, Node/npm, OS, commit SHA и archive checksum.</li>
+</ul>
+<h2 id="9-что-не-является-подтверждённым-сейчас">9. Что не является подтверждённым сейчас</h2>
+<p>На текущем этапе не выполнены fuzzing, security audit, full coverage, benchmark comparison и cross-platform CI. Этот файл — план их проведения, а не отчёт о завершении.</p>
+<h2 id="10-фактический-release-прогон">10. Фактический Release-прогон</h2>
+<p>Локально выполнено на Node.js 22.16.0 / npm 10.9.2: <code>npm test</code> проходит; текущие suites дают 23 language fixtures, 68 legacy runtime assertions, 42 release regression assertions и 7 runnable examples. <code>npm pack</code> создан; clean consumer installation подтвердил ESM imports, <code>run</code>, <code>check</code>, <code>Interpreter</code>, <code>Lexer</code>, <code>Parser</code> и CLI <code>run</code>/<code>check</code>/<code>--version</code>. GitHub Actions workflow содержит Node.js 20/22/24 matrix, но удалённые runners в этой среде не запускались и не считаются подтверждёнными.</p>
+</article>
+      <nav class="article-pager" aria-label="Document navigation"><a class="pager-card" href="../architecture/COMPATIBILITY-STRATEGY-1.0.0-RU.html"><span>Предыдущий раздел</span><strong>← OzvyxScript — Compatibility Strategy 1.0.0</strong></a><a class="pager-card next" href="../architecture/RELEASE-DECISIONS-1.0.0.html"><span>Следующий раздел</span><strong>OzvyxScript 1.0.0 Release — принятые архитектурные решения →</strong></a></nav>
+      <footer class="article-footer"><span>© 2026 OzvyxScript · MIT License</span><a href="https://github.com/mixailneAI/OzvyxScript" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a></footer>
+    </main>
+    <aside class="toc-panel" aria-label="Table of contents"><div class="toc-sticky"><div class="toc-title">На этой странице</div><nav id="toc-list"><span class="toc-empty">Заголовки появятся здесь</span></nav><div class="toc-bottom"><span class="toc-line"></span><span>OZVYXSCRIPT / 1.0.0</span></div></div></aside>
+  </div>
+  <script defer src="../site/assets/app.js"></script>
+</body>
+</html>

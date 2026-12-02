@@ -14,6 +14,9 @@ export class Environment {
   }
 
   define(name, value, isConst = false) {
+    if (this.vars.has(name)) {
+      throw new OzvyxError(`Имя "${name}" уже объявлено в этой области видимости`);
+    }
     this.vars.set(name, value);
     if (isConst) this.consts.add(name);
   }
@@ -142,12 +145,18 @@ export class Interpreter {
   }
 
   execLet(node, env) {
+    if (env.vars.has(node.name)) {
+      throw new OzvyxError(`Имя "${node.name}" уже объявлено в этой области видимости`, node.line, this.file);
+    }
     const value = this.evaluate(node.value, env);
     env.define(node.name, value, node.isConst);
     return value;
   }
 
   execFunction(node, env) {
+    if (env.vars.has(node.name)) {
+      throw new OzvyxError(`Имя "${node.name}" уже объявлено в этой области видимости`, node.line, this.file);
+    }
     const fn = {
       kind: 'function',
       name: node.name,
@@ -367,6 +376,9 @@ export class Interpreter {
   }
 
   execRecord(node, env) {
+    if (env.vars.has(node.name)) {
+      throw new OzvyxError(`Имя "${node.name}" уже объявлено в этой области видимости`, node.line, this.file);
+    }
     const recordType = { kind: 'recordType', name: node.name, fields: node.fields };
     env.define(node.name, recordType);
     if (node.exported) {
@@ -375,32 +387,44 @@ export class Interpreter {
   }
 
   execChoice(node, env) {
-    const choiceType = { kind: 'choiceType', name: node.name, variants: node.variants };
+    if (env.vars.has(node.name)) {
+      throw new OzvyxError(`Имя "${node.name}" уже объявлено в этой области видимости`, node.line, this.file);
+    }
+    const choiceType = {
+      kind: 'choiceType',
+      name: node.name,
+      variants: node.variants,
+      members: Object.create(null)
+    };
     env.define(node.name, choiceType);
     if (node.exported) this.exports.set(node.name, choiceType);
 
     for (const variant of node.variants) {
+      let member;
       if (variant.types.length === 0) {
-        const choiceValue = {
+        member = {
           kind: 'choice',
           choiceName: node.name,
           variant: variant.name,
           values: []
         };
-        env.define(variant.name, choiceValue);
-        if (node.exported) this.exports.set(variant.name, choiceValue);
-        continue;
+      } else {
+        member = {
+          kind: 'choiceConstructor',
+          choiceName: node.name,
+          variant: variant.name,
+          arity: variant.types.length,
+          types: variant.types
+        };
       }
+      choiceType.members[variant.name] = member;
 
-      const constructor = {
-        kind: 'choiceConstructor',
-        choiceName: node.name,
-        variant: variant.name,
-        arity: variant.types.length,
-        types: variant.types
-      };
-      env.define(variant.name, constructor);
-      if (node.exported) this.exports.set(variant.name, constructor);
+      // Preserve the original unqualified syntax when the name is unambiguous.
+      // A collision never overwrites an existing binding; use Choice.Variant instead.
+      if (!env.has(variant.name)) {
+        env.define(variant.name, member);
+        if (node.exported) this.exports.set(variant.name, member);
+      }
     }
   }
 
@@ -444,11 +468,14 @@ export class Interpreter {
       case 'NonePattern':
         return (value && value.kind === 'none') ? {} : null;
       case 'IdentifierPattern': {
-        if (value && value.kind === 'choice' && value.variant === pattern.name && value.values.length === 0) {
-          return {};
-        }
         if (value && value.kind === 'choice') {
-          return null;
+          const alias = env.has(pattern.name) ? env.get(pattern.name) : null;
+          const expectedChoice = alias?.kind === 'choice'
+            ? alias.choiceName
+            : alias?.kind === 'choiceConstructor' ? alias.choiceName : null;
+          const choiceMatches = expectedChoice !== null && value.variant === pattern.name &&
+            value.values.length === 0 && expectedChoice === value.choiceName;
+          return choiceMatches ? {} : null;
         }
         return { [pattern.name]: value };
       }
@@ -471,9 +498,12 @@ export class Interpreter {
           }
           return null;
         }
+        const alias = env.has(pattern.name) ? env.get(pattern.name) : null;
+        const expectedChoice = alias?.kind === 'choiceConstructor' || alias?.kind === 'choice' ? alias.choiceName : null;
         if (
-          value && value.kind === 'choice' && value.variant === pattern.name &&
-          value.values.length === pattern.bindings.length
+          expectedChoice !== null && value && value.kind === 'choice' &&
+          value.variant === pattern.name && value.values.length === pattern.bindings.length &&
+          expectedChoice === value.choiceName
         ) {
           const bindings = Object.create(null);
           for (let i = 0; i < pattern.bindings.length; i++) {
@@ -482,6 +512,19 @@ export class Interpreter {
           return bindings;
         }
         return null;
+      }
+      case 'QualifiedIdentifierPattern': {
+        return value && value.kind === 'choice' && value.choiceName === pattern.choiceName &&
+          value.variant === pattern.name && value.values.length === 0 ? {} : null;
+      }
+      case 'QualifiedConstructorPattern': {
+        if (!value || value.kind !== 'choice' || value.choiceName !== pattern.choiceName ||
+            value.variant !== pattern.name || value.values.length !== pattern.bindings.length) return null;
+        const bindings = Object.create(null);
+        for (let i = 0; i < pattern.bindings.length; i++) {
+          bindings[pattern.bindings[i]] = value.values[i];
+        }
+        return bindings;
       }
       default:
         return null;
@@ -723,7 +766,8 @@ export class Interpreter {
     return Boolean(value && (
       value.kind === 'builtin' ||
       value.kind === 'function' ||
-      value.kind === 'choiceConstructor'
+      value.kind === 'choiceConstructor' ||
+      (value.kind === 'choiceType' && value.members?.[value.name]?.kind === 'choiceConstructor')
     ));
   }
 
@@ -748,6 +792,9 @@ export class Interpreter {
   }
 
   validateCallArity(fn, actual, line = null) {
+    if (fn.kind === 'choiceType') {
+      return this.validateCallArity(fn.members[fn.name], actual, line);
+    }
     if (fn.kind === 'function') {
       const { min, max } = this.getFunctionArity(fn);
       if (actual < min || actual > max) {
@@ -833,6 +880,9 @@ export class Interpreter {
       throw new OzvyxError('Значение не является функцией', line, this.file);
     }
     this.validateCallArity(fn, args.length, line);
+    if (fn.kind === 'choiceType') {
+      return this.callValue(fn.members[fn.name], args, line);
+    }
 
     if (fn.kind === 'builtin') {
       this.callStack.push(fn.name);
@@ -922,6 +972,11 @@ export class Interpreter {
   }
 
   readMember(obj, property, node) {
+    if (obj && obj.kind === 'choiceType') {
+      if (Object.hasOwn(obj.members, property)) return obj.members[property];
+      throw new OzvyxError(`Вариант "${property}" не найден в Choice ${obj.name}`, node.line, this.file);
+    }
+
     if (obj && obj.kind === 'record') {
       if (Object.hasOwn(obj.fields, property)) return obj.fields[property];
       throw new OzvyxError(`Поле "${property}" не найдено в записи`, node.line, this.file);

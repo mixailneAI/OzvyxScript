@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090f1d">
+  <meta name="description" content="Migration Guide Русская версия · Project README Contents When migration is needed Moving from 1.0.0 Beta to 1.0.0 Release Moving from 0.x development snapshots to 1.0.0 Function argument validation Named function values ">
+  <meta property="og:title" content="Migration Guide — OzvyxScript">
+  <meta property="og:description" content="Migration Guide Русская версия · Project README Contents When migration is needed Moving from 1.0.0 Beta to 1.0.0 Release Moving from 0.x development snapshots to 1.0.0 Function argument validation Named function values ">
+  <meta property="og:type" content="article">
+  <title>Migration Guide — OzvyxScript Docs</title>
+  <link rel="icon" href="../site/assets/brand.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../site/assets/styles.css">
+</head>
+<body data-site-root="../" data-page-id="english-docs/14-migration" data-lang="en">
+  <div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
+  <header class="topbar">
+    <a class="brand" href="../index.html" aria-label="OzvyxScript home">
+      <span class="brand-mark">O<span>.</span></span><span class="brand-word">Ozvyx<span>Script</span></span>
+    </a>
+    <div class="topbar-center"><span class="topbar-context">Guides</span><span class="release-pill">v1.0.0 <i></i> Release</span></div>
+    <div class="topbar-actions">
+      <label class="global-search"><span class="search-icon">⌕</span><input type="search" id="doc-search" placeholder="Search documentation…" autocomplete="off"><kbd>Ctrl K</kbd></label>
+      <div id="search-results" class="search-results" hidden></div>
+      <a class="top-link language-switch" href="../Russian-Docs/14-migration.html">Русский</a>
+      <button class="icon-button" id="theme-toggle" type="button" aria-label="Toggle theme" title="Toggle theme">◐</button>
+      <button class="icon-button mobile-menu-button" id="mobile-menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+    </div>
+  </header>
+  <div class="mobile-scrim" id="mobile-scrim"></div>
+  <div class="docs-layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-heading"><span>NAVIGATION</span><span class="sidebar-version">01 / 1.0.0</span></div>
+      <nav class="side-nav" aria-label="Documentation navigation"><div class="nav-group"><div class="nav-group-title">Guides</div><div class="nav-items"><a class="nav-link" href="../English-Docs/01-overview.html" data-page-link="english-docs/01-overview"><span class="nav-link-text">OzvyxScript Overview</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/02-installation.html" data-page-link="english-docs/02-installation"><span class="nav-link-text">Installation and Setup</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/03-quickstart.html" data-page-link="english-docs/03-quickstart"><span class="nav-link-text">Quickstart</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/04-practices.html" data-page-link="english-docs/04-practices"><span class="nav-link-text">Practical Practices</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/05-language.html" data-page-link="english-docs/05-language"><span class="nav-link-text">Language and Syntax</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/06-cli.html" data-page-link="english-docs/06-cli"><span class="nav-link-text">CLI and Command Line</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/07-syntax-reference.html" data-page-link="english-docs/07-syntax-reference"><span class="nav-link-text">Syntax Reference</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/08-standard-library.html" data-page-link="english-docs/08-standard-library"><span class="nav-link-text">Standard Library</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/09-errors.html" data-page-link="english-docs/09-errors"><span class="nav-link-text">Error Handling and Diagnostics</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/10-architecture.html" data-page-link="english-docs/10-architecture"><span class="nav-link-text">Interpreter Architecture</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/11-extending.html" data-page-link="english-docs/11-extending"><span class="nav-link-text">Extending and Embedding OzvyxScript</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/12-faq.html" data-page-link="english-docs/12-faq"><span class="nav-link-text">Frequently Asked Questions</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/13-changelog.html" data-page-link="english-docs/13-changelog"><span class="nav-link-text">Changelog</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link is-active" href="../English-Docs/14-migration.html" data-page-link="english-docs/14-migration"><span class="nav-link-text">Migration Guide</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a></div></div><div class="nav-group"><div class="nav-group-title">Language specification</div><div class="nav-items"><a class="nav-link" href="../spec/OzvyxScript-Language-Specification-1.0.0-EN.html" data-page-link="spec/ozvyxscript-language-specification-1.0.0-en"><span class="nav-link-text">OzvyxScript Language Specification 1.0.0</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a></div></div><div class="nav-group"><div class="nav-group-title">Architecture &amp; engineering</div><div class="nav-items"><a class="nav-link" href="../architecture/RELEASE-DECISIONS-1.0.0-EN.html" data-page-link="architecture/release-decisions-1.0.0-en"><span class="nav-link-text">OzvyxScript 1.0.0 Release — Accepted Architecture Decisions</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../architecture/audit/SOURCE-EVIDENCE-INDEX.html" data-page-link="architecture/audit/source-evidence-index"><span class="nav-link-text">Source Evidence Index — OzvyxScript archive</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a></div></div><div class="nav-group"><div class="nav-group-title">Project</div><div class="nav-items"><a class="nav-link" href="../BREAKING-CHANGES.html" data-page-link="breaking-changes"><span class="nav-link-text">OzvyxScript 1.0.0 Beta → Release compatibility notes</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../CHANGELOG.html" data-page-link="changelog"><span class="nav-link-text">Changelog</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../CONTRIBUTING.html" data-page-link="contributing"><span class="nav-link-text">Contributing to OzvyxScript</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../README.html" data-page-link="readme"><span class="nav-link-text">OzvyxScript</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../RELEASE-MANIFEST.html" data-page-link="release-manifest"><span class="nav-link-text">OzvyxScript 1.0.0 Release — Build Manifest</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../SECURITY.html" data-page-link="security"><span class="nav-link-text">Security Policy</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a></div></div></nav>
+      <div class="sidebar-bottom"><a href="../README.html">Project overview</a><a href="https://github.com/mixailneAI/OzvyxScript" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+    </aside>
+    <main class="article-main" id="main-content">
+      <div class="article-toolbar">
+        <a class="back-home" href="../index.html">← Home</a>
+        <div class="article-tools"><span class="reading-time">◷ 5 min read</span><button class="text-button" type="button" id="print-page">Print</button></div>
+      </div>
+      <div class="article-heading-meta"><span class="article-category">Guides</span><span class="meta-dot">·</span><span>English</span><span class="meta-dot">·</span><span>OzvyxScript 1.0.0</span></div>
+      <div class="article-actions"><a class="download-button" href="../English-Docs/14-migration.md" download>↓ <span>Download Markdown</span></a><span class="source-note">Original Markdown is preserved</span></div>
+      <details class="mobile-toc" id="mobile-toc"><summary>On this page</summary><nav id="mobile-toc-list"></nav></details>
+      <article class="prose" id="article"><h1 id="migration-guide">Migration Guide</h1>
+<p><a href="../Russian-Docs/14-migration.html">Русская версия</a> · <a href="../README.html">Project README</a></p>
+<h2 id="contents">Contents</h2>
+<ul>
+<li><a href="#when-migration-is-needed">When migration is needed</a></li>
+<li><a href="#moving-from-100-beta-to-100-release">Moving from <code>1.0.0 Beta</code> to <code>1.0.0 Release</code></a></li>
+<li><a href="#moving-from-0x-development-snapshots-to-100">Moving from 0.x development snapshots to 1.0.0</a></li>
+<li><a href="#function-argument-validation">Function argument validation</a></li>
+<li><a href="#named-function-values">Named function values</a></li>
+<li><a href="#module-and-runtime-behavior">Module and runtime behavior</a></li>
+<li><a href="#migration-checklist">Migration checklist</a></li>
+<li><a href="#compatibility-within-1x">Compatibility within 1.x</a></li>
+<li><a href="#rollback">Rollback</a></li>
+</ul>
+<h2 id="when-migration-is-needed">When migration is needed</h2>
+<p>A migration is needed when a project moves from an earlier development snapshot or adopts a release that intentionally changes language or runtime behavior. The 1.0.0 release freezes the documented grammar. For future versions in the 1.x line, existing documented programs are expected to remain compatible.</p>
+<p>The repository's 0.x material describes development state and plans rather than a guaranteed published compatibility line. Treat scripts written against those snapshots as source to review, not as code covered by a formal 0.x-to-1.0 compatibility promise.</p>
+<h2 id="moving-from-100-beta-to-100-release">Moving from <code>1.0.0 Beta</code> to <code>1.0.0 Release</code></h2>
+<p>The Release build fixes several semantics before the stable contract is frozen:</p>
+<ol>
+<li><strong>Redeclarations.</strong> Repeating <code>let</code>/<code>const</code>/<code>fn</code>/<code>record</code>/<code>choice</code> in the same scope now raises an error. Use <code>name = value</code> to update a binding; child-scope shadowing remains allowed.</li>
+<li><strong>Choice namespaces.</strong> Prefer <code>Result.Ok(value)</code> and <code>Result.None</code>. The short <code>Ok(value)</code> form remains while its name does not collide with another binding. <code>on Result.Ok(value)</code> patterns verify both Choice type and variant.</li>
+<li><strong>Escape sequences.</strong> Unknown escapes now raise an error. Use <code>\\</code> for a literal backslash (for example, <code>C:\\temp</code>).</li>
+<li><strong>Unicode text.</strong> <code>len(text)</code> counts Unicode code points; <code>text.reverse(text)</code> no longer breaks surrogate pairs. <code>text.find</code> continues to return a UTF-16 code-unit offset.</li>
+<li><strong>Diagnostics.</strong> Lexer tokens include <code>line</code>, <code>column</code>, <code>start</code>, and <code>end</code>; positions use UTF-16 code units, <code>column</code> is one-based, <code>start</code> is zero-based, and <code>end</code> is exclusive.</li>
+</ol>
+<p>Run <code>npm test</code> on a preserved Beta checkout before upgrading. After migration, run <code>node dist/cli.js check &lt;file&gt;</code> and execute real scenarios: syntax checking does not detect unresolved names or runtime errors.</p>
+<h2 id="moving-from-0x-development-snapshots-to-100">Moving from 0.x development snapshots to 1.0.0</h2>
+<p>Compare each script with the normative <a href="07-syntax-reference.html">syntax reference</a>. The most reliable migration process is to run <code>check</code>, correct syntax differences, then run the script and verify its behavior with representative input.</p>
+<h3 id="variable-and-function-declarations">Variable and function declarations</h3>
+<p>The current declaration forms are <code>let</code> / <code>const</code> and named <code>fn</code> declarations:</p>
+<pre><code class="language-ozvx">let count = 3
+const label = &quot;items&quot;
+
+fn describe(value) {
+  return label + &quot;: &quot; + str(value)
+}
+</code></pre>
+<p>Do not assume that draft syntax mentioned in older development notes is supported. The current syntax reference is authoritative.</p>
+<h3 id="loop-semantics">Loop semantics</h3>
+<p>OzvyxScript uses <code>until</code>, whose body repeats while the condition is false:</p>
+<pre><code class="language-ozvx">let index = 0
+until index &gt;= 5 {
+  print(index)
+  index += 1
+}
+</code></pre>
+<p>When migrating from a loop construct whose condition meant “continue while true,” invert the condition carefully and verify boundary cases such as zero iterations and the final iteration.</p>
+<h2 id="function-argument-validation">Function argument validation</h2>
+<p>Version 1.0 validates argument counts for user-defined functions and callable runtime values. Calls that previously relied on ignored extra arguments or missing required arguments now fail explicitly.</p>
+<pre><code class="language-ozvx">fn greet(name, suffix = &quot;!&quot;) {
+  return &quot;Hello, &quot; + name + suffix
+}
+
+greet(&quot;Ada&quot;)       # valid
+greet(&quot;Ada&quot;, &quot;.&quot;)  # valid
+greet(&quot;Ada&quot;, &quot;!&quot;, &quot;?&quot;) # rejected: too many arguments
+</code></pre>
+<p>Audit each call against its declaration. A parameter with a default can be omitted, but every required positional parameter must be supplied. Default expressions are evaluated in declaration order.</p>
+<h2 id="named-function-values">Named function values</h2>
+<p>Standard-library operations such as <code>list.map</code> and <code>list.filter</code> accept callable values. In v1.0, pass a named function:</p>
+<pre><code class="language-ozvx">fn is_positive(value) {
+  return value &gt; 0
+}
+
+let positives = list.filter([-1, 0, 2, 5], is_positive)
+</code></pre>
+<p>Anonymous function expressions are not part of the v1.0 grammar. If an older local example used an inline <code>fn(...) { ... }</code> callback, extract it into a named top-level function and pass the function name.</p>
+<h2 id="module-and-runtime-behavior">Module and runtime behavior</h2>
+<p>Review code that imports file modules. Paths are resolved relative to the importing module. Only exported names are available to an importer. Successful modules are cached by an interpreter instance, and circular imports are reported.</p>
+<p>Runtime diagnostics include file and line information when available. Code that parsed successfully may still fail at runtime because of undeclared variables, invalid types, collection bounds, or incorrect arity; use <code>check</code> and then execute tests to cover both stages.</p>
+<h2 id="migration-checklist">Migration checklist</h2>
+<ol>
+<li>Keep a version-control snapshot of the current project.</li>
+<li>Read the current <a href="07-syntax-reference.html">syntax reference</a> and <a href="08-standard-library.html">standard-library reference</a>.</li>
+<li>Run <code>node dist/cli.js check &lt;file&gt;</code> for every script.</li>
+<li>Replace unsupported draft syntax; use named functions for callbacks.</li>
+<li>Review every function and built-in call for required/default/extra arguments.</li>
+<li>Verify imported module paths and explicit exports.</li>
+<li>Run representative scripts and compare outputs with expected results.</li>
+<li>Run <code>npm test</code> when working from the OzvyxScript repository.</li>
+</ol>
+<h2 id="compatibility-within-1x">Compatibility within 1.x</h2>
+<p>The syntax reference defines the supported language contract. A 1.x MINOR release may add compatible capabilities; a PATCH release may fix defects or improve diagnostics. Existing documented behavior must not be removed or changed incompatibly within the 1.x line. Any future deprecation policy will be documented before a construct is removed; v1.0 does not implement automatic deprecation warnings.</p>
+<h2 id="rollback">Rollback</h2>
+<p>Use version control to restore both source files and package metadata to the last known good revision. If the project consumes OzvyxScript as an npm dependency, pin the exact version during incident recovery rather than relying on a floating range. Re-run the project's regression tests after rollback.</p>
+<h2 id="related-documentation">Related documentation</h2>
+<p><a href="07-syntax-reference.html">Syntax reference</a> · <a href="09-errors.html">Errors and diagnostics</a> · <a href="13-changelog.html">Changelog</a></p>
+</article>
+      <nav class="article-pager" aria-label="Document navigation"><a class="pager-card" href="../English-Docs/13-changelog.html"><span>Previous section</span><strong>← Changelog</strong></a><span></span></nav>
+      <footer class="article-footer"><span>© 2026 OzvyxScript · MIT License</span><a href="https://github.com/mixailneAI/OzvyxScript" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a></footer>
+    </main>
+    <aside class="toc-panel" aria-label="Table of contents"><div class="toc-sticky"><div class="toc-title">On this page</div><nav id="toc-list"><span class="toc-empty">Page headings will appear here</span></nav><div class="toc-bottom"><span class="toc-line"></span><span>OZVYXSCRIPT / 1.0.0</span></div></div></aside>
+  </div>
+  <script defer src="../site/assets/app.js"></script>
+</body>
+</html>

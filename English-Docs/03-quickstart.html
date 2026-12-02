@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090f1d">
+  <meta name="description" content="Quickstart Русская версия · Project README Contents Requirements Get the project Run the first script Understanding the first script Variables and expressions Reusing values Functions and default parameters Returning a r">
+  <meta property="og:title" content="Quickstart — OzvyxScript">
+  <meta property="og:description" content="Quickstart Русская версия · Project README Contents Requirements Get the project Run the first script Understanding the first script Variables and expressions Reusing values Functions and default parameters Returning a r">
+  <meta property="og:type" content="article">
+  <title>Quickstart — OzvyxScript Docs</title>
+  <link rel="icon" href="../site/assets/brand.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../site/assets/styles.css">
+</head>
+<body data-site-root="../" data-page-id="english-docs/03-quickstart" data-lang="en">
+  <div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
+  <header class="topbar">
+    <a class="brand" href="../index.html" aria-label="OzvyxScript home">
+      <span class="brand-mark">O<span>.</span></span><span class="brand-word">Ozvyx<span>Script</span></span>
+    </a>
+    <div class="topbar-center"><span class="topbar-context">Guides</span><span class="release-pill">v1.0.0 <i></i> Release</span></div>
+    <div class="topbar-actions">
+      <label class="global-search"><span class="search-icon">⌕</span><input type="search" id="doc-search" placeholder="Search documentation…" autocomplete="off"><kbd>Ctrl K</kbd></label>
+      <div id="search-results" class="search-results" hidden></div>
+      <a class="top-link language-switch" href="../Russian-Docs/03-quickstart.html">Русский</a>
+      <button class="icon-button" id="theme-toggle" type="button" aria-label="Toggle theme" title="Toggle theme">◐</button>
+      <button class="icon-button mobile-menu-button" id="mobile-menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+    </div>
+  </header>
+  <div class="mobile-scrim" id="mobile-scrim"></div>
+  <div class="docs-layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-heading"><span>NAVIGATION</span><span class="sidebar-version">01 / 1.0.0</span></div>
+      <nav class="side-nav" aria-label="Documentation navigation"><div class="nav-group"><div class="nav-group-title">Guides</div><div class="nav-items"><a class="nav-link" href="../English-Docs/01-overview.html" data-page-link="english-docs/01-overview"><span class="nav-link-text">OzvyxScript Overview</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/02-installation.html" data-page-link="english-docs/02-installation"><span class="nav-link-text">Installation and Setup</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link is-active" href="../English-Docs/03-quickstart.html" data-page-link="english-docs/03-quickstart"><span class="nav-link-text">Quickstart</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/04-practices.html" data-page-link="english-docs/04-practices"><span class="nav-link-text">Practical Practices</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/05-language.html" data-page-link="english-docs/05-language"><span class="nav-link-text">Language and Syntax</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/06-cli.html" data-page-link="english-docs/06-cli"><span class="nav-link-text">CLI and Command Line</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/07-syntax-reference.html" data-page-link="english-docs/07-syntax-reference"><span class="nav-link-text">Syntax Reference</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/08-standard-library.html" data-page-link="english-docs/08-standard-library"><span class="nav-link-text">Standard Library</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/09-errors.html" data-page-link="english-docs/09-errors"><span class="nav-link-text">Error Handling and Diagnostics</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/10-architecture.html" data-page-link="english-docs/10-architecture"><span class="nav-link-text">Interpreter Architecture</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/11-extending.html" data-page-link="english-docs/11-extending"><span class="nav-link-text">Extending and Embedding OzvyxScript</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/12-faq.html" data-page-link="english-docs/12-faq"><span class="nav-link-text">Frequently Asked Questions</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/13-changelog.html" data-page-link="english-docs/13-changelog"><span class="nav-link-text">Changelog</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/14-migration.html" data-page-link="english-docs/14-migration"><span class="nav-link-text">Migration Guide</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a></div></div><div class="nav-group"><div class="nav-group-title">Language specification</div><div class="nav-items"><a class="nav-link" href="../spec/OzvyxScript-Language-Specification-1.0.0-EN.html" data-page-link="spec/ozvyxscript-language-specification-1.0.0-en"><span class="nav-link-text">OzvyxScript Language Specification 1.0.0</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a></div></div><div class="nav-group"><div class="nav-group-title">Architecture &amp; engineering</div><div class="nav-items"><a class="nav-link" href="../architecture/RELEASE-DECISIONS-1.0.0-EN.html" data-page-link="architecture/release-decisions-1.0.0-en"><span class="nav-link-text">OzvyxScript 1.0.0 Release — Accepted Architecture Decisions</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../architecture/audit/SOURCE-EVIDENCE-INDEX.html" data-page-link="architecture/audit/source-evidence-index"><span class="nav-link-text">Source Evidence Index — OzvyxScript archive</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a></div></div><div class="nav-group"><div class="nav-group-title">Project</div><div class="nav-items"><a class="nav-link" href="../BREAKING-CHANGES.html" data-page-link="breaking-changes"><span class="nav-link-text">OzvyxScript 1.0.0 Beta → Release compatibility notes</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../CHANGELOG.html" data-page-link="changelog"><span class="nav-link-text">Changelog</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../CONTRIBUTING.html" data-page-link="contributing"><span class="nav-link-text">Contributing to OzvyxScript</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../README.html" data-page-link="readme"><span class="nav-link-text">OzvyxScript</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../RELEASE-MANIFEST.html" data-page-link="release-manifest"><span class="nav-link-text">OzvyxScript 1.0.0 Release — Build Manifest</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../SECURITY.html" data-page-link="security"><span class="nav-link-text">Security Policy</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a></div></div></nav>
+      <div class="sidebar-bottom"><a href="../README.html">Project overview</a><a href="https://github.com/mixailneAI/OzvyxScript" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+    </aside>
+    <main class="article-main" id="main-content">
+      <div class="article-toolbar">
+        <a class="back-home" href="../index.html">← Home</a>
+        <div class="article-tools"><span class="reading-time">◷ 8 min read</span><button class="text-button" type="button" id="print-page">Print</button></div>
+      </div>
+      <div class="article-heading-meta"><span class="article-category">Guides</span><span class="meta-dot">·</span><span>English</span><span class="meta-dot">·</span><span>OzvyxScript 1.0.0</span></div>
+      <div class="article-actions"><a class="download-button" href="../English-Docs/03-quickstart.md" download>↓ <span>Download Markdown</span></a><span class="source-note">Original Markdown is preserved</span></div>
+      <details class="mobile-toc" id="mobile-toc"><summary>On this page</summary><nav id="mobile-toc-list"></nav></details>
+      <article class="prose" id="article"><h1 id="quickstart">Quickstart</h1>
+<p><a href="../Russian-Docs/03-quickstart.html">Русская версия</a> · <a href="../README.html">Project README</a></p>
+<h2 id="contents">Contents</h2>
+<ul>
+<li><a href="#requirements">Requirements</a></li>
+<li><a href="#get-the-project">Get the project</a></li>
+<li><a href="#run-the-first-script">Run the first script</a></li>
+<li><a href="#understanding-the-first-script">Understanding the first script</a></li>
+<li><a href="#variables-and-expressions">Variables and expressions</a></li>
+<li><a href="#reusing-values">Reusing values</a></li>
+<li><a href="#functions-and-default-parameters">Functions and default parameters</a></li>
+<li><a href="#returning-a-result">Returning a result</a></li>
+<li><a href="#conditions-and-loops">Conditions and loops</a></li>
+<li><a href="#checking-multiple-conditions">Checking multiple conditions</a></li>
+<li><a href="#a-small-practical-script">A small practical script</a></li>
+<li><a href="#changing-input-data">Changing input data</a></li>
+<li><a href="#lists-and-standard-library-functions">Lists and standard-library functions</a></li>
+<li><a href="#modules">Modules</a></li>
+<li><a href="#check-syntax-and-diagnose-errors">Check syntax and diagnose errors</a></li>
+<li><a href="#file-not-found">File not found</a></li>
+<li><a href="#missing-cli-entry-point">Missing CLI entry point</a></li>
+<li><a href="#organizing-files">Organizing files</a></li>
+<li><a href="#reproducibility">Reproducibility</a></li>
+<li><a href="#small-changes">Small changes</a></li>
+<li><a href="#working-with-the-repository">Working with the repository</a></li>
+<li><a href="#verifying-after-a-commit">Verifying after a commit</a></li>
+<li><a href="#keeping-the-working-tree-clean">Keeping the working tree clean</a></li>
+<li><a href="#debugging-simple-scripts">Debugging simple scripts</a></li>
+<li><a href="#separating-logic">Separating logic</a></li>
+<li><a href="#naming">Naming</a></li>
+<li><a href="#minimal-command-set">Minimal command set</a></li>
+<li><a href="#completing-the-quickstart-cycle">Completing the quickstart cycle</a></li>
+<li><a href="#next-steps">Next steps</a></li>
+</ul>
+<h2 id="requirements">Requirements</h2>
+<p>Use Node.js 20 or newer and npm. The runtime has no third-party dependencies. Verify the environment:</p>
+<pre><code class="language-bash">node --version
+npm --version
+</code></pre>
+<h2 id="get-the-project">Get the project</h2>
+<pre><code class="language-bash">git clone https://github.com/mixailneAI/OzvyxScript.git
+cd OzvyxScript
+npm install
+npm run build
+</code></pre>
+<p><code>npm run build</code> runs the repository's verification script. It checks required files, documentation completeness, package metadata, and JavaScript syntax; it does not transpile source files.</p>
+<h2 id="run-the-first-script">Run the first script</h2>
+<p>Create <code>hello.ozvx</code>:</p>
+<pre><code class="language-ozvx">let message = &quot;Hello, OzvyxScript!&quot;
+print(message)
+</code></pre>
+<p>Execute it:</p>
+<pre><code class="language-bash">node dist/cli.js run hello.ozvx
+</code></pre>
+<p>The output is:</p>
+<pre><code class="language-text">Hello, OzvyxScript!
+</code></pre>
+<h2 id="understanding-the-first-script">Understanding the first script</h2>
+<p>The file contains one statement: <code>print</code> writes the text value to standard output. The quotation marks delimit the text literal; without them, the parser would interpret the word as an identifier or another language construct.</p>
+<p>The first run confirms three things: the <code>.ozvx</code> file is readable, the CLI accepts the supplied path, and the result reaches the terminal. Change the text and run the file again to practice the basic edit–run–inspect cycle.</p>
+<h2 id="variables-and-expressions">Variables and expressions</h2>
+<p>Declare a variable with <code>let</code> and a constant with <code>const</code>:</p>
+<pre><code class="language-ozvx">let width = 8
+const height = 5
+let area = width * height
+print(area)
+</code></pre>
+<p>An existing variable can be reassigned, but a constant cannot. Expressions support arithmetic, comparison, logical operators, and string concatenation. See the <a href="05-language.html">language guide</a> and the complete <a href="07-syntax-reference.html">syntax reference</a>.</p>
+<h2 id="reusing-values">Reusing values</h2>
+<p>Store a value in a variable when it is needed more than once. This avoids duplicated literals and gives important values a name:</p>
+<pre><code class="language-ozvx">let application = &quot;Ozvyx&quot;
+let state = &quot;ready&quot;
+let message = application + &quot; &quot; + state
+
+print(message)
+</code></pre>
+<p>An intermediate variable is also useful while debugging because it lets you inspect the value produced by one stage before passing it to the next.</p>
+<h2 id="functions-and-default-parameters">Functions and default parameters</h2>
+<p>Functions are declared with <code>fn</code> and return a value with <code>return</code>:</p>
+<pre><code class="language-ozvx">fn rectangle_area(width, height = 1) {
+  return width * height
+}
+
+print(rectangle_area(8))
+print(rectangle_area(8, 5))
+</code></pre>
+<p>Default values are positional. A parameter without a default remains required, even when it follows a parameter with a default. Calls with too few or too many arguments fail with a source-aware language error.</p>
+<h2 id="returning-a-result">Returning a result</h2>
+<p>A function can return a value instead of printing directly. The caller can then decide whether to print it, combine it with another value, or pass it to another function:</p>
+<pre><code class="language-ozvx">fn make_greeting(name) {
+  return &quot;Hello, &quot; + name
+}
+
+let greeting = make_greeting(&quot;Ozvyx&quot;)
+print(greeting)
+</code></pre>
+<h2 id="conditions-and-loops">Conditions and loops</h2>
+<pre><code class="language-ozvx">fn describe_score(score) {
+  if score &gt;= 90 {
+    return &quot;excellent&quot;
+  } else if score &gt;= 60 {
+    return &quot;passed&quot;
+  } else {
+    return &quot;try again&quot;
+  }
+}
+
+let count = 0
+until count &gt;= 3 {
+  print(count)
+  count += 1
+}
+</code></pre>
+<p>The <code>until</code> loop repeats while its condition is false. The language also provides <code>for</code> and <code>repeat</code>; <code>break</code> and <code>continue</code> control loop execution. Consult the <a href="07-syntax-reference.html">syntax reference</a> for exact forms.</p>
+<h2 id="checking-multiple-conditions">Checking multiple conditions</h2>
+<p>Use <code>else if</code> when a value must be classified by several mutually exclusive conditions. Put the most specific conditions first:</p>
+<pre><code class="language-ozvx">fn classify_score(score) {
+  if score &gt;= 90 {
+    return &quot;excellent&quot;
+  } else if score &gt;= 60 {
+    return &quot;passed&quot;
+  } else {
+    return &quot;try again&quot;
+  }
+}
+
+print(classify_score(75))
+</code></pre>
+<h2 id="a-small-practical-script">A small practical script</h2>
+<p>The following script combines configuration, a named helper function, and a conditional:</p>
+<pre><code class="language-ozvx">let project = &quot;OzvyxScript&quot;
+let version = 1
+let is_ready = true
+
+fn describe(name, current_version) {
+  return name + &quot; v&quot; + current_version
+}
+
+if is_ready {
+  print(describe(project, version) + &quot; is ready&quot;)
+} else {
+  print(project + &quot; is not ready&quot;)
+}
+</code></pre>
+<h2 id="changing-input-data">Changing input data</h2>
+<p>Keep input values near the beginning of a small script. You can then change the data without editing the logic below it. Re-run the same file after changing one input and compare the output; this makes the effect of the change easy to understand.</p>
+<h2 id="lists-and-standard-library-functions">Lists and standard-library functions</h2>
+<p>A named function can be passed as a value to a standard-library function:</p>
+<pre><code class="language-ozvx">import list
+
+fn is_even(value) {
+  return value % 2 == 0
+}
+
+let numbers = list.range(1, 7)
+let even_numbers = list.filter(numbers, is_even)
+print(even_numbers)
+</code></pre>
+<p>OzvyxScript v1.0 supports named function values. Anonymous function expressions are not part of the language syntax.</p>
+<h2 id="modules">Modules</h2>
+<p>Create <code>greetings.ozvx</code>:</p>
+<pre><code class="language-ozvx">export fn greet(name) {
+  return &quot;Hello, &quot; + name
+}
+</code></pre>
+<p>Import the exported function from a script in the same directory:</p>
+<pre><code class="language-ozvx">import { greet } from &quot;./greetings.ozvx&quot;
+print(greet(&quot;Ada&quot;))
+</code></pre>
+<p>File-module paths are resolved relative to the importing module. Only explicitly exported names can be imported. Standard-library modules, such as <code>math</code>, <code>text</code>, <code>list</code>, <code>map</code>, <code>io</code>, <code>json</code>, <code>time</code>, and <code>env</code>, are imported by module name.</p>
+<h2 id="check-syntax-and-diagnose-errors">Check syntax and diagnose errors</h2>
+<p>Use <code>check</code> to tokenize and parse a file without executing it:</p>
+<pre><code class="language-bash">node dist/cli.js check hello.ozvx
+</code></pre>
+<p>The interpreter reports the source file, line, description, and (for nested function calls) a language-level call stack when available. The CLI accepts exactly one file path for <code>run</code> and <code>check</code>; forwarding command-line arguments into a script is not supported in v1.0.</p>
+<h2 id="file-not-found">File not found</h2>
+<p>When the CLI cannot read a supplied path, first check the current directory and the exact file name:</p>
+<pre><code class="language-bash">pwd
+ls -la
+</code></pre>
+<p>A relative path is resolved from the directory where the CLI process was started. You can either change to the directory containing the script or pass the correct path to it.</p>
+<h2 id="missing-cli-entry-point">Missing CLI entry point</h2>
+<p>A repository checkout for v1.0.0 already contains <code>dist/cli.js</code>. The <code>npm run build</code> command verifies the repository; it does not generate or compile the CLI. If the entry point is missing, restore it from the repository or obtain a clean checkout, then run <code>npm run check</code> and retry.</p>
+<h2 id="organizing-files">Organizing files</h2>
+<p>Give each source file a name that describes its task, such as <code>hello.ozvx</code>, <code>variables.ozvx</code>, <code>functions.ozvx</code>, or <code>report.ozvx</code>. Avoid names such as <code>test1.ozvx</code> and <code>final2.ozvx</code> once a file becomes part of a project; those names stop communicating intent as the project grows.</p>
+<h2 id="reproducibility">Reproducibility</h2>
+<p>A script should not depend on hidden conditions. Declare configuration values in the source or make the required input explicit. Keep file paths and external capabilities visible so another developer can understand how to run the same operation.</p>
+<h2 id="small-changes">Small changes</h2>
+<p>Make one logical change at a time. Run the script after that change, inspect the output, and keep or revert the change before starting unrelated work. This makes regressions easier to locate.</p>
+<h2 id="working-with-the-repository">Working with the repository</h2>
+<p>Use Git to keep a reviewable history. Before committing, inspect the changed files and run the relevant examples or tests. For the complete project, use:</p>
+<pre><code class="language-bash">npm test
+</code></pre>
+<h2 id="verifying-after-a-commit">Verifying after a commit</h2>
+<p>A commit records the current state; it does not replace verification. Run the test suite after the commit when preparing a release or checking a clean checkout:</p>
+<pre><code class="language-bash">npm test
+</code></pre>
+<p>The command should finish with zero failures and zero skipped language fixtures.</p>
+<h2 id="keeping-the-working-tree-clean">Keeping the working tree clean</h2>
+<p>Use <code>git status --short</code> to see uncommitted changes. Remove temporary output files from the repository and make sure generated test data is not mistaken for source code. A clean working tree makes it easier to identify exactly what will be published.</p>
+<h2 id="debugging-simple-scripts">Debugging simple scripts</h2>
+<p>Start with the smallest input that reproduces the problem. Print intermediate values with <code>print</code>, check their types with <code>type</code>, and verify the branch conditions. Remove temporary diagnostic output when it is no longer useful.</p>
+<h2 id="separating-logic">Separating logic</h2>
+<p>Keep input and configuration separate from calculations. Put repeated operations in named functions and keep the final execution flow short. This lets a reader find the data, the rules, and the final action without searching through one long block.</p>
+<h2 id="naming">Naming</h2>
+<p>Choose names that describe the role of a value or the action of a function. For example, <code>user_name</code> communicates more than <code>x</code>, and <code>calculate_total</code> communicates more than <code>do_it</code>. Use one naming convention consistently within a project.</p>
+<h2 id="minimal-command-set">Minimal command set</h2>
+<p>From the repository root, these commands cover the ordinary development loop:</p>
+<pre><code class="language-bash">node dist/cli.js --version
+node dist/cli.js check examples/hello.ozvx
+node dist/cli.js run examples/hello.ozvx
+npm test
+</code></pre>
+<h2 id="completing-the-quickstart-cycle">Completing the quickstart cycle</h2>
+<p>The quickstart is complete when Node.js and the repository checks work, the CLI reports its version, a script can be created and executed, and a runtime or syntax error can be located from its diagnostic. From here, continue with the <a href="05-language.html">language guide</a>, the <a href="07-syntax-reference.html">syntax reference</a>, and the <a href="08-standard-library.html">standard library reference</a>.</p>
+<h2 id="next-steps">Next steps</h2>
+<ul>
+<li><a href="02-installation.html">Installation and setup</a></li>
+<li><a href="04-practices.html">Practical practices</a></li>
+<li><a href="06-cli.html">CLI reference</a></li>
+<li><a href="08-standard-library.html">Standard library</a></li>
+<li><a href="09-errors.html">Error handling</a></li>
+<li><a href="11-extending.html">Embedding and extension</a></li>
+</ul>
+<h2 id="related-documentation">Related documentation</h2>
+<p><a href="01-overview.html">Language overview</a> · <a href="05-language.html">Language and syntax</a> · <a href="07-syntax-reference.html">Syntax reference</a></p>
+</article>
+      <nav class="article-pager" aria-label="Document navigation"><a class="pager-card" href="../English-Docs/02-installation.html"><span>Previous section</span><strong>← Installation and Setup</strong></a><a class="pager-card next" href="../English-Docs/04-practices.html"><span>Next section</span><strong>Practical Practices →</strong></a></nav>
+      <footer class="article-footer"><span>© 2026 OzvyxScript · MIT License</span><a href="https://github.com/mixailneAI/OzvyxScript" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a></footer>
+    </main>
+    <aside class="toc-panel" aria-label="Table of contents"><div class="toc-sticky"><div class="toc-title">On this page</div><nav id="toc-list"><span class="toc-empty">Page headings will appear here</span></nav><div class="toc-bottom"><span class="toc-line"></span><span>OZVYXSCRIPT / 1.0.0</span></div></div></aside>
+  </div>
+  <script defer src="../site/assets/app.js"></script>
+</body>
+</html>

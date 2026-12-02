@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d17">
+  <meta name="robots" content="noindex">
+  <title>Страница не найдена — OzvyxScript</title>
+  <link rel="icon" href="site/assets/brand.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="site/assets/styles.css">
+  <style>
+    .not-found { min-height: calc(100vh - var(--topbar-height)); display:grid; place-items:center; padding:40px 22px; text-align:center; }
+    .not-found-card { max-width:620px; padding:52px 38px; border:1px solid var(--line); border-radius:22px; background:var(--panel); box-shadow:var(--shadow); }
+    .not-found-code { color:var(--blue); font-size:clamp(70px,15vw,120px); font-weight:850; letter-spacing:-.09em; line-height:1; }
+    .not-found h1 { margin:18px 0 10px; font-size:clamp(25px,5vw,38px); letter-spacing:-.05em; }
+    .not-found p { color:var(--muted); line-height:1.7; }
+  </style>
+</head>
+<body data-site-root="./" data-lang="ru">
+  <header class="topbar home-topbar"><a class="brand" href="index.html"><span class="brand-mark">O<span>.</span></span><span class="brand-word">Ozvyx<span>Script</span></span></a><div class="topbar-actions"><a class="top-link" href="index.html">На главную</a><a class="top-link" href="English-Docs/01-overview.html">EN</a><button class="icon-button" id="theme-toggle" type="button" aria-label="Переключить тему">◐</button></div></header>
+  <main class="not-found"><div class="not-found-card"><div class="not-found-code">404</div><h1>Эта страница не найдена</h1><p>Возможно, ссылка устарела или адрес был введён с ошибкой. Документация OzvyxScript доступна из главного каталога.</p><a class="button-primary" href="index.html">Открыть документацию →</a></div></main>
+  <script defer src="site/assets/app.js"></script>
+</body>
+</html>

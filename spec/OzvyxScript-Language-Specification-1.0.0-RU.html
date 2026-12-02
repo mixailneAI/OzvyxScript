@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090f1d">
+  <meta name="description" content="OzvyxScript Language Specification 1.0.0 Русская нормативная редакция · OzvyxScript 1.0.0 Release База исследования: архив исходников GitHub Beta, SHA-256 d9a03fe6b7cc11ce178ec490c543c2c0e6c1475f6b125c5ab5b90e6031d7e13a ">
+  <meta property="og:title" content="OzvyxScript Language Specification 1.0.0 — OzvyxScript">
+  <meta property="og:description" content="OzvyxScript Language Specification 1.0.0 Русская нормативная редакция · OzvyxScript 1.0.0 Release База исследования: архив исходников GitHub Beta, SHA-256 d9a03fe6b7cc11ce178ec490c543c2c0e6c1475f6b125c5ab5b90e6031d7e13a ">
+  <meta property="og:type" content="article">
+  <title>OzvyxScript Language Specification 1.0.0 — OzvyxScript Docs</title>
+  <link rel="icon" href="../site/assets/brand.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../site/assets/styles.css">
+</head>
+<body data-site-root="../" data-page-id="spec/ozvyxscript-language-specification-1.0.0-ru" data-lang="ru">
+  <div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
+  <header class="topbar">
+    <a class="brand" href="../index.html" aria-label="OzvyxScript home">
+      <span class="brand-mark">O<span>.</span></span><span class="brand-word">Ozvyx<span>Script</span></span>
+    </a>
+    <div class="topbar-center"><span class="topbar-context">Спецификация языка</span><span class="release-pill">v1.0.0 <i></i> Release</span></div>
+    <div class="topbar-actions">
+      <label class="global-search"><span class="search-icon">⌕</span><input type="search" id="doc-search" placeholder="Поиск по документации…" autocomplete="off"><kbd>Ctrl K</kbd></label>
+      <div id="search-results" class="search-results" hidden></div>
+      <a class="top-link language-switch" href="../spec/OzvyxScript-Language-Specification-1.0.0-EN.html">English</a>
+      <button class="icon-button" id="theme-toggle" type="button" aria-label="Переключить тему" title="Переключить тему">◐</button>
+      <button class="icon-button mobile-menu-button" id="mobile-menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false">☰</button>
+    </div>
+  </header>
+  <div class="mobile-scrim" id="mobile-scrim"></div>
+  <div class="docs-layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-heading"><span>НАВИГАЦИЯ</span><span class="sidebar-version">01 / 1.0.0</span></div>
+      <nav class="side-nav" aria-label="Documentation navigation"><div class="nav-group"><div class="nav-group-title">Руководство</div><div class="nav-items"><a class="nav-link" href="../Russian-Docs/01-overview.html" data-page-link="russian-docs/01-overview"><span class="nav-link-text">Обзор OzvyxScript</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/02-installation.html" data-page-link="russian-docs/02-installation"><span class="nav-link-text">Установка и настройка</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/03-quickstart.html" data-page-link="russian-docs/03-quickstart"><span class="nav-link-text">Быстрый старт</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/04-practices.html" data-page-link="russian-docs/04-practices"><span class="nav-link-text">Практические приёмы</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/05-language.html" data-page-link="russian-docs/05-language"><span class="nav-link-text">Язык и синтаксис</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/06-cli.html" data-page-link="russian-docs/06-cli"><span class="nav-link-text">CLI и командная строка</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/07-syntax-reference.html" data-page-link="russian-docs/07-syntax-reference"><span class="nav-link-text">Справочник по синтаксису</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/08-standard-library.html" data-page-link="russian-docs/08-standard-library"><span class="nav-link-text">Стандартная библиотека</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/09-errors.html" data-page-link="russian-docs/09-errors"><span class="nav-link-text">Руководство по ошибкам и диагностике</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/10-architecture.html" data-page-link="russian-docs/10-architecture"><span class="nav-link-text">Архитектура интерпретатора</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/11-extending.html" data-page-link="russian-docs/11-extending"><span class="nav-link-text">Руководство по расширению и встраиванию</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/12-faq.html" data-page-link="russian-docs/12-faq"><span class="nav-link-text">Часто задаваемые вопросы</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/13-changelog.html" data-page-link="russian-docs/13-changelog"><span class="nav-link-text">История изменений</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/14-migration.html" data-page-link="russian-docs/14-migration"><span class="nav-link-text">Руководство по миграции</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a></div></div><div class="nav-group"><div class="nav-group-title">Спецификация языка</div><div class="nav-items"><a class="nav-link is-active" href="../spec/OzvyxScript-Language-Specification-1.0.0-RU.html" data-page-link="spec/ozvyxscript-language-specification-1.0.0-ru"><span class="nav-link-text">OzvyxScript Language Specification 1.0.0</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../spec/README.html" data-page-link="spec/readme"><span class="nav-link-text">OzvyxScript 1.0.0 Language Specification</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a></div></div><div class="nav-group"><div class="nav-group-title">Архитектура и разработка</div><div class="nav-items"><a class="nav-link" href="../architecture/ADR-0001-0012-RU.html" data-page-link="architecture/adr-0001-0012-ru"><span class="nav-link-text">Architecture Decision Records — OzvyxScript 1.0.0 → Release</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../architecture/COMPATIBILITY-STRATEGY-1.0.0-RU.html" data-page-link="architecture/compatibility-strategy-1.0.0-ru"><span class="nav-link-text">OzvyxScript — Compatibility Strategy 1.0.0</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../architecture/REGRESSION-BASELINE-1.0.0-RU.html" data-page-link="architecture/regression-baseline-1.0.0-ru"><span class="nav-link-text">OzvyxScript 1.0.0 — Regression Baseline и Release QA Plan</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../architecture/RELEASE-DECISIONS-1.0.0.html" data-page-link="architecture/release-decisions-1.0.0"><span class="nav-link-text">OzvyxScript 1.0.0 Release — принятые архитектурные решения</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a></div></div><div class="nav-group"><div class="nav-group-title">О проекте</div><div class="nav-items"><a class="nav-link" href="../BREAKING-CHANGES.html" data-page-link="breaking-changes"><span class="nav-link-text">OzvyxScript 1.0.0 Beta → Release compatibility notes</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../CHANGELOG.html" data-page-link="changelog"><span class="nav-link-text">Changelog</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../CONTRIBUTING.html" data-page-link="contributing"><span class="nav-link-text">Contributing to OzvyxScript</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../README.html" data-page-link="readme"><span class="nav-link-text">OzvyxScript</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../RELEASE-MANIFEST.html" data-page-link="release-manifest"><span class="nav-link-text">OzvyxScript 1.0.0 Release — Build Manifest</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../SECURITY.html" data-page-link="security"><span class="nav-link-text">Security Policy</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a></div></div></nav>
+      <div class="sidebar-bottom"><a href="../README.html">О проекте</a><a href="https://github.com/mixailneAI/OzvyxScript" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+    </aside>
+    <main class="article-main" id="main-content">
+      <div class="article-toolbar">
+        <a class="back-home" href="../index.html">← На главную</a>
+        <div class="article-tools"><span class="reading-time">◷ 23 мин. чтения</span><button class="text-button" type="button" id="print-page">Печать</button></div>
+      </div>
+      <div class="article-heading-meta"><span class="article-category">Спецификация языка</span><span class="meta-dot">·</span><span>Русский</span><span class="meta-dot">·</span><span>OzvyxScript 1.0.0</span></div>
+      <div class="article-actions"><a class="download-button" href="../spec/OzvyxScript-Language-Specification-1.0.0-RU.md" download>↓ <span>Скачать Markdown</span></a><span class="source-note">Исходный файл сохранён отдельно</span></div>
+      <details class="mobile-toc" id="mobile-toc"><summary>На этой странице</summary><nav id="mobile-toc-list"></nav></details>
+      <article class="prose" id="article"><h1 id="ozvyxscript-language-specification-100">OzvyxScript Language Specification 1.0.0</h1>
+<p><strong>Русская нормативная редакция · OzvyxScript 1.0.0 Release</strong><br />
+<strong>База исследования:</strong> архив исходников GitHub Beta, SHA-256 <code>d9a03fe6b7cc11ce178ec490c543c2c0e6c1475f6b125c5ab5b90e6031d7e13a</code>.
+<strong>Область действия:</strong> фактическое поведение отдельного дерева <code>1.0.0 Release</code>, подготовленного на этой базе; будущие возможности не включены.</p>
+<blockquote>
+<p>Это нормативная спецификация выпущенного исходного дерева <code>1.0.0 Release</code>. Она описывает только реализованные конструкции. Вопросы, прямо отмеченные как Open Question или limitation, не являются обещанием будущей функции.</p>
+</blockquote>
+<h2 id="1-обозначения-статуса">1. Обозначения статуса</h2>
+<ul>
+<li><strong>Observed</strong> — подтверждено реализацией.</li>
+<li><strong>Documented</strong> — описано в текущей документации.</li>
+<li><strong>Open Question</strong> — контракт не определён достаточно точно.</li>
+<li><strong>Not in 1.0.0</strong> — функция отсутствует и не должна подразумеваться.</li>
+</ul>
+<h2 id="2-модель-языка-и-исполнения">2. Модель языка и исполнения</h2>
+<p>OzvyxScript 1.0.0 — динамически исполняемый скриптовый язык с Lexer, recursive-descent Parser, AST в виде plain JavaScript objects и AST Interpreter. Исходные файлы имеют расширение <code>.ozvx</code> и читаются как UTF-8.</p>
+<p>Выполнение начинается с первого statement и продолжается по порядку. <code>run()</code> возвращает результат последнего верхнеуровневого statement. Внутреннее представление значений использует JavaScript primitives и tagged objects.</p>
+<p><strong>Не входит в 1.0.0:</strong> bytecode compiler/VM, JIT, native code generation, static type checker, semantic analyzer, async/await, собственный garbage collector, sandbox, user plugin API, macros, reflection и anonymous function expressions.</p>
+<h2 id="3-лексическая-грамматика">3. Лексическая грамматика</h2>
+<h3 id="31-пробелы-и-разделители">3.1. Пробелы и разделители</h3>
+<ul>
+<li>Пробел <code>U+0020</code>, tab <code>U+0009</code> и carriage return <code>U+000D</code> пропускаются.</li>
+<li>Line feed <code>U+000A</code> создаёт токен <code>NEWLINE</code> вне строкового литерала.</li>
+<li>Точка с запятой <code>;</code> также создаёт <code>NEWLINE</code>; это разделитель statements, а не отдельный оператор.</li>
+<li>На верхнем уровне и внутри блоков Parser пропускает последовательности <code>NEWLINE</code> между statements. Parser не требует отдельного разделителя между всеми statements во всех случаях; полагаться на такое соседство не рекомендуется.</li>
+<li>Переносы строк явно пропускаются внутри параметров функций, аргументов вызовов, списков, словарей, <code>record</code>/<code>choice</code> declarations, <code>switch</code> branches, pattern bindings и отдельных форм import/export. Перенос строки не является общим оператором продолжения произвольного выражения.</li>
+<li>После закрывающей фигурной скобки <code>if</code> Parser временно пропускает переносы строк для поиска <code>else</code>.</li>
+</ul>
+<p>Для переносимого кода завершайте каждый обычный statement переводом строки или <code>;</code>, а многострочные выражения форматируйте только в поддержанных Parser-ом позициях.</p>
+<h3 id="32-комментарии">3.2. Комментарии</h3>
+<p>Символ <code>#</code> начинает однострочный комментарий до <code>LF</code> или конца файла. Он может находиться на отдельной строке или после кода. Строки <code>## ...</code> — обычные комментарии, используемые документацией как doc comments; отдельной семантики у них нет. Блочных комментариев нет.</p>
+<h3 id="33-идентификаторы">3.3. Идентификаторы</h3>
+<p>Реальная лексическая форма:</p>
+<pre><code class="language-ebnf">Identifier = (&quot;A&quot;..&quot;Z&quot; | &quot;a&quot;..&quot;z&quot; | &quot;_&quot;) ,
+             { &quot;A&quot;..&quot;Z&quot; | &quot;a&quot;..&quot;z&quot; | &quot;0&quot;..&quot;9&quot; | &quot;_&quot; } ;
+</code></pre>
+<p>Идентификаторы ASCII-only, регистр значим, дефис не разрешён. Unicode letters в идентификаторах не распознаются текущим Lexer-ом. Ключевые слова нельзя использовать как обычные идентификаторы.</p>
+<p>Unicode identifiers не поддерживаются в <code>1.0.0</code>: идентификаторы ASCII-only. Unicode допускается в строковых литералах и комментариях. Расширение идентификаторов требует отдельного решения о Unicode version, normalization и защите от visually-confusable names.</p>
+<h3 id="34-ключевые-слова">3.4. Ключевые слова</h3>
+<p>Фактический набор <code>KEYWORDS</code> в <code>compiler/lexer.mjs</code>:</p>
+<pre><code class="language-text">let const fn if else switch on until for in repeat
+break continue return import export from record choice
+true false null some none ok fail
+</code></pre>
+<p><code>from</code> присутствует в Lexer и Parser, хотя пропущено в таблице keywords текущего English syntax reference. В этой спецификации включено как зарезервированное слово. Все токены содержат line/column/start/end; start/end — UTF-16 offsets, end exclusive.</p>
+<h3 id="35-числовые-литералы">3.5. Числовые литералы</h3>
+<pre><code class="language-ebnf">Integer = Digit , { Digit } ;
+Float   = Digit , { Digit } , &quot;.&quot; , Digit , { Digit } ;
+Digit   = &quot;0&quot;..&quot;9&quot; ;
+</code></pre>
+<p>Примеры: <code>0</code>, <code>42</code>, <code>19.95</code>, <code>0.5</code>. Знак не является частью литерала: <code>-5</code> — unary minus плюс integer. Экспоненциальная запись, разделители разрядов, hex/binary/octal literals и leading-dot float не реализованы.</p>
+<p>Числа представлены JavaScript <code>number</code>. Runtime type name — <code>Int</code>, если <code>Number.isInteger(value)</code> true, иначе <code>Float</code>. Поэтому <code>3.0</code> имеет runtime type <code>Int</code>. Тип Record/Choice <code>Float</code> принимает любое JS number, включая целочисленное.</p>
+<h3 id="36-строковые-литералы">3.6. Строковые литералы</h3>
+<p>Строка начинается и заканчивается двойной кавычкой <code>&quot;</code>. Реализованные escape sequences:</p>
+<table>
+<thead>
+<tr>
+  <th>Escape</th>
+  <th>Результат</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>\n</code></td>
+  <td>LF</td>
+</tr>
+<tr>
+  <td><code>\t</code></td>
+  <td>TAB</td>
+</tr>
+<tr>
+  <td><code>\&quot;</code></td>
+  <td><code>&quot;</code></td>
+</tr>
+<tr>
+  <td><code>\\</code></td>
+  <td><code>\\</code></td>
+</tr>
+</tbody>
+</table>
+<p>Поддерживаются только <code>\n</code>, <code>\t</code>, <code>\&quot;</code> и <code>\\</code>. Неизвестная или незавершённая escape-последовательность вызывает <code>OzvyxError</code>; обратная косая черта больше не теряется молча. Для буквальной последовательности <code>\q</code> записывайте <code>\\q</code>.</p>
+<p>Физический LF внутри строкового литерала принимается, добавляется в значение строки и увеличивает счётчик line. Это фактическое поведение Lexer 1.0.0; для переносимости и читаемости рекомендуется использовать явный escape <code>\n</code>. Незакрытая строка вызывает <code>OzvyxError</code>.</p>
+<p>Строки хранятся как JavaScript UTF-16 strings. <code>len(text)</code> и <code>text.reverse()</code> работают по Unicode code points (не по grapheme clusters). <code>text.find()</code> возвращает позицию в UTF-16 code units, поскольку использует JavaScript <code>indexOf</code>. Комбинируемые знаки и emoji ZWJ sequences не объединяются в единый grapheme cluster.</p>
+<h3 id="37-пунктуация-и-операторы">3.7. Пунктуация и операторы</h3>
+<p>Фактически распознаются:</p>
+<pre><code class="language-text">+ - * / % = == != &lt; &gt; &lt;= &gt;= ! &amp;&amp; ||
++= -= *= /= %=
+( ) { } [ ] , : . ;
+</code></pre>
+<p>Неизвестный символ вызывает лексическую ошибку. <code>;</code> преобразуется в <code>NEWLINE</code>.</p>
+<h2 id="4-синтаксис">4. Синтаксис</h2>
+<p>Ниже приведён компактный EBNF, соответствующий конструкциям Parser-а. Это не обещание более широкого языка, чем реально реализован.</p>
+<pre><code class="language-ebnf">Program          = { NEWLINE } , { Statement , { NEWLINE } } , EOF ;
+Statement        = VariableDecl | FunctionDecl | IfStmt | UntilStmt
+                 | ForStmt | RepeatStmt | BreakStmt | ContinueStmt
+                 | ReturnStmt | ImportStmt | ExportStmt | RecordDecl
+                 | ChoiceDecl | SwitchStmt | Block | ExpressionStmt ;
+VariableDecl     = (&quot;let&quot; | &quot;const&quot;) , Identifier , &quot;=&quot; , Expression ;
+FunctionDecl     = &quot;fn&quot; , Identifier , &quot;(&quot; , [ Parameters ] , &quot;)&quot; , Block ;
+Parameters       = Parameter , { &quot;,&quot; , Parameter } ;
+Parameter        = Identifier , [ &quot;=&quot; , Expression ] ;
+IfStmt           = &quot;if&quot; , Expression , Block , [ &quot;else&quot; , (IfStmt | Block) ] ;
+UntilStmt        = &quot;until&quot; , Expression , Block ;
+ForStmt          = &quot;for&quot; , Identifier , &quot;in&quot; , Expression , Block ;
+RepeatStmt       = &quot;repeat&quot; , [ Expression ] , Block ;
+BreakStmt        = &quot;break&quot; ;
+ContinueStmt     = &quot;continue&quot; ;
+ReturnStmt       = &quot;return&quot; , [ Expression ] ;
+Block            = &quot;{&quot; , { NEWLINE } , { Statement , { NEWLINE } } , &quot;}&quot; ;
+ExpressionStmt   = Expression ;
+</code></pre>
+<p>Дополнительные productions, в том числе импорты, типы, patterns и expression hierarchy:</p>
+<pre><code class="language-ebnf">ImportStmt       = &quot;import&quot; , ( Identifier
+                 | &quot;{&quot; , Identifier , { &quot;,&quot; , Identifier } , &quot;}&quot; , &quot;from&quot; , String ) ;
+ExportStmt       = &quot;export&quot; , ( FunctionDecl | VariableDecl | RecordDecl | ChoiceDecl
+                 | &quot;{&quot; , Identifier , { &quot;,&quot; , Identifier } , &quot;}&quot; , &quot;from&quot; , String ) ;
+RecordDecl       = &quot;record&quot; , Identifier , &quot;{&quot; , { NEWLINE } ,
+                   [ RecordField , { [ &quot;,&quot; ] , { NEWLINE } , RecordField } , [ &quot;,&quot; ] ] , &quot;}&quot; ;
+RecordField      = Identifier , &quot;:&quot; , Identifier ;
+ChoiceDecl       = &quot;choice&quot; , Identifier , &quot;{&quot; , { NEWLINE } ,
+                   [ ChoiceVariant , { [ &quot;,&quot; ] , { NEWLINE } , ChoiceVariant } , [ &quot;,&quot; ] ] , &quot;}&quot; ;
+ChoiceVariant    = Identifier , [ &quot;(&quot; , [ Identifier , { &quot;,&quot; , Identifier } ] , &quot;)&quot; ] ;
+SwitchStmt       = &quot;switch&quot; , Expression , &quot;{&quot; , { NEWLINE } ,
+                   { ( &quot;on&quot; , Pattern , Block | &quot;else&quot; , Block ) , { NEWLINE } } , &quot;}&quot; ;
+Pattern          = Literal | &quot;none&quot; | Identifier | QualifiedPattern
+                 | ( Identifier | &quot;some&quot; | &quot;ok&quot; | &quot;fail&quot; ) ,
+                   &quot;(&quot; , [ Identifier , { &quot;,&quot; , Identifier } ] , &quot;)&quot; ;
+QualifiedPattern = Identifier , &quot;.&quot; , Identifier , [ &quot;(&quot; , [ Identifier , { &quot;,&quot; , Identifier } ] , &quot;)&quot; ] ;
+Expression       = Assignment ;
+Assignment       = LogicalOr , [ AssignOperator , Assignment ] ;
+LogicalOr        = LogicalAnd , { &quot;||&quot; , LogicalAnd } ;
+LogicalAnd       = Equality , { &quot;&amp;&amp;&quot; , Equality } ;
+Equality         = Comparison , { ( &quot;==&quot; | &quot;!=&quot; ) , Comparison } ;
+Comparison       = Addition , { ( &quot;&lt;&quot; | &quot;&lt;=&quot; | &quot;&gt;&quot; | &quot;&gt;=&quot; ) , Addition } ;
+Addition         = Multiplication , { ( &quot;+&quot; | &quot;-&quot; ) , Multiplication } ;
+Multiplication   = Unary , { ( &quot;*&quot; | &quot;/&quot; | &quot;%&quot; ) , Unary } ;
+Unary            = [ &quot;!&quot; | &quot;-&quot; ] , Unary | Postfix ;
+Postfix          = Primary , { CallSuffix | IndexSuffix | MemberSuffix | RecordSuffix } ;
+CallSuffix       = &quot;(&quot; , [ Expression , { &quot;,&quot; , Expression } ] , &quot;)&quot; ;
+IndexSuffix      = &quot;[&quot; , Expression , &quot;]&quot; ;
+MemberSuffix     = &quot;.&quot; , Identifier ;
+RecordSuffix     = &quot;{&quot; , Identifier , &quot;:&quot; , Expression ,
+                   { &quot;,&quot; , Identifier , &quot;:&quot; , Expression } , [ &quot;,&quot; ] , &quot;}&quot; ;
+Primary          = Integer | Float | String | &quot;true&quot; | &quot;false&quot; | &quot;null&quot;
+                 | &quot;none&quot; | Identifier | &quot;some&quot; | &quot;ok&quot; | &quot;fail&quot;
+                 | &quot;(&quot; , Expression , &quot;)&quot; | ListLiteral | MapLiteral ;
+ListLiteral      = &quot;[&quot; , [ Expression , { &quot;,&quot; , Expression } , [ &quot;,&quot; ] ] , &quot;]&quot; ;
+MapLiteral       = &quot;{&quot; , [ MapEntry , { &quot;,&quot; , MapEntry } , [ &quot;,&quot; ] ] , &quot;}&quot; ;
+MapEntry         = Expression , &quot;:&quot; , Expression ;
+AssignOperator   = &quot;=&quot; | &quot;+=&quot; | &quot;-=&quot; | &quot;*=&quot; | &quot;/=&quot; | &quot;%=&quot; ;
+String           = double-quoted string literal ;
+Literal          = Integer | Float | String | &quot;true&quot; | &quot;false&quot; | &quot;null&quot; ;
+</code></pre>
+<p>Эта EBNF нормализует структуру Parser-а для чтения. Точное поведение необязательных запятых/переносов внутри <code>record</code> и <code>choice</code> деклараций и отсутствие обязательного разделителя между некоторыми соседними statements остаются implementation quirks; их следует зафиксировать отдельными тестами перед нормативной публикацией. В <code>RecordSuffix</code> распознаётся только после выражения, чей AST-узел имеет тип <code>Identifier</code>; поля literal разделяются запятыми. В декларациях типов Parser допускает более свободное разделение. Пустая Record declaration синтаксически допускается, но пустой <code>Name {}</code> literal текущий postfix parser не распознаёт. Assignment target грамматически шире допустимых целей: Interpreter проверяет assignability во время выполнения.</p>
+<p>Важные Parser details:</p>
+<ul>
+<li>Function declaration обязана иметь имя; anonymous function expression отсутствует.</li>
+<li>Parameter names внутри одной функции обязаны быть уникальными.</li>
+<li>Defaults задаются <code>= expression</code>, arguments только positional.</li>
+<li><code>return</code> без expression допустим перед <code>NEWLINE</code>, <code>}</code>, <code>EOF</code> и возвращает <code>null</code>.</li>
+<li><code>repeat</code> без count является бесконечным циклом до control-flow exit.</li>
+<li><code>break</code>, <code>continue</code>, <code>return</code> syntactically существуют, но допустимость контекста проверяется во время исполнения.</li>
+<li><code>record</code> и <code>choice</code> declarations принимают comma/newline separated bodies; в текущем Parser запятые между декларативными полями/вариантами не всегда обязательны.</li>
+</ul>
+<h2 id="5-выражения-и-приоритет-операторов">5. Выражения и приоритет операторов</h2>
+<p>От высшего приоритета к низшему:</p>
+<ol>
+<li>Call <code>f(x)</code>, index <code>a[i]</code>, member access <code>a.b</code>.</li>
+<li>Unary <code>!</code>, unary <code>-</code>.</li>
+<li><code>*</code>, <code>/</code>, <code>%</code>.</li>
+<li><code>+</code>, <code>-</code>.</li>
+<li><code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code>.</li>
+<li><code>==</code>, <code>!=</code>.</li>
+<li><code>&amp;&amp;</code>.</li>
+<li><code>||</code>.</li>
+<li><code>=</code>, <code>+=</code>, <code>-=</code>, <code>*=</code>, <code>/=</code>, <code>%=</code>.</li>
+</ol>
+<p>Call/index/member цепочки разбираются как postfix expressions. Assignment — right-associative; остальные бинарные уровни parser-а — left-associative.</p>
+<h3 id="51-арифметика-и-сравнения">5.1. Арифметика и сравнения</h3>
+<ul>
+<li><code>+</code>: два числа складываются; два текста конкатенируются; текст с числом конкатенируется через <code>toString</code>. Другие сочетания вызывают runtime error.</li>
+<li><code>-</code>, <code>*</code>, <code>/</code>, <code>%</code> требуют два числа.</li>
+<li>Деление и остаток по нулю вызывают runtime error.</li>
+<li>Сравнения <code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>&gt;=</code> принимают две строки или два числа.</li>
+<li><code>==</code> и <code>!=</code> используют runtime equality; для Lists, Maps, Records, Choices, Maybe и Outcome реализовано структурное сравнение в соответствующих ветвях <code>isEqual</code>.</li>
+<li>Числовая арифметика использует семантику JavaScript <code>number</code>.</li>
+</ul>
+<h3 id="52-логика-и-truthiness">5.2. Логика и truthiness</h3>
+<p><code>&amp;&amp;</code> и <code>||</code> short-circuit и возвращают один из operand values, а не обязательно Boolean. <code>!</code> возвращает Boolean.</p>
+<p>False-like values: <code>null</code>, <code>undefined</code> во внутренних/host случаях, <code>none</code>, <code>false</code>, числовой <code>0</code>, пустая строка, пустой List, пустой Map. Остальные значения truthy.</p>
+<h3 id="53-присваивание">5.3. Присваивание</h3>
+<p>Допустимые targets: Identifier, IndexExpression, MemberExpression Map. Поддерживаемые compound assignment operators перечислены выше. List index должен существовать; Map index assignment может создать ключ. Record fields присваиванию не подлежат. Присваивание неизвестному идентификатору вызывает ошибку.</p>
+<h2 id="6-statements-и-управление-потоком">6. Statements и управление потоком</h2>
+<h3 id="61-переменные-и-константы">6.1. Переменные и константы</h3>
+<p><code>let name = expr</code> объявляет binding, <code>const name = expr</code> объявляет binding с запретом переassign через <code>Environment.set</code>. Объявление возвращает значение initializer.</p>
+<p><code>const</code> защищает binding, а не deep-freeze объекта: содержимое List/Map может изменяться через операции над коллекцией. Прямое присваивание полю Record запрещено.</p>
+<p>Повторное объявление имени в одной и той же Environment запрещено для <code>let</code>, <code>const</code>, функций, Record и Choice types; попытка вызывает <code>OzvyxError</code> с сообщением о повторном объявлении. Проверка выполняется до вычисления initializer у <code>let</code>/<code>const</code>. Shadowing имени в дочерней области видимости разрешено. Встроенные и внешние bindings из родительских окружений могут быть затенены обычным локальным объявлением.</p>
+<h3 id="62-области-видимости">6.2. Области видимости</h3>
+<p>Environment содержит <code>Map</code> bindings, <code>Set</code> const names и ссылку на parent Environment. Lookup/assignment идут по цепочке родителей. Blocks создают child Environment. Function calls создают environment, parent которого является closure environment. В <code>for</code> создаётся отдельный loop Environment для каждого элемента.</p>
+<p>Function declaration захватывает текущий Environment (lexical closure). Функции — first-class values: именованную функцию можно передавать как аргумент и хранить в variable.</p>
+<h3 id="63-условия">6.3. Условия</h3>
+<p><code>if expression { ... } [else if ... | else { ... }]</code>. Условие проверяется по truthiness. Выполняется одна ветвь; результат statement — результат выполненного block или <code>null</code>, если ветви нет.</p>
+<h3 id="64-циклы">6.4. Циклы</h3>
+<ul>
+<li><code>until condition { ... }</code>: проверка перед итерацией; тело повторяется, пока condition false-like; завершение при truthy condition.</li>
+<li><code>for name in expression { ... }</code>: поддерживает только List и Map. List отдаёт элементы; Map отдаёт Map с полями <code>key</code> и <code>value</code> на каждую запись. Иные значения вызывают ошибку.</li>
+<li><code>repeat count { ... }</code>: count должен быть неотрицательным integer-valued number.</li>
+<li><code>repeat { ... }</code>: бесконечный цикл, выход обычно через <code>break</code>.</li>
+<li><code>break</code> завершает ближайший loop или switch.</li>
+<li><code>continue</code> переходит к следующей итерации ближайшего loop; switch сам его не перехватывает.</li>
+</ul>
+<p>Loop statements возвращают <code>null</code>.</p>
+<h3 id="65-return-и-control-flow-signals">6.5. Return и control-flow signals</h3>
+<p><code>return [expression]</code> завершает текущую функцию. Без expression возвращает <code>null</code>. Вне функции <code>return</code> преобразуется в <code>OzvyxError</code>. Аналогично, escaping <code>break</code> и <code>continue</code> дают ошибку; <code>break</code> может быть поглощён loop или switch, <code>continue</code> — loop.</p>
+<h2 id="7-коллекции">7. Коллекции</h2>
+<h3 id="71-list">7.1. List</h3>
+<p>Литерал <code>[]</code> или <code>[expr, ...]</code>; допускается trailing comma. List упорядочен, смешанные runtime types разрешены. Индексы zero-based. Только существующий индекс может читаться/изменяться. <code>.length</code> — read-only member.</p>
+<p>Методы экземпляра:</p>
+<ul>
+<li><code>push(value)</code> — mutates list, возвращает <code>null</code>.</li>
+<li><code>pop()</code> — удаляет/возвращает последний элемент; empty list даёт <code>null</code>.</li>
+<li><code>remove_at(index)</code> — удаляет/возвращает элемент; недопустимый индекс — ошибка.</li>
+</ul>
+<h3 id="72-map">7.2. Map</h3>
+<p>Литерал <code>{}</code> или <code>{ key: value, ... }</code>; trailing comma разрешена. Runtime storage — null-prototype object. Ключи фактически преобразуются в property strings JavaScript. Чтение отсутствующего ключа через <code>[]</code> или <code>.member</code> вызывает ошибку.</p>
+<p>Методы экземпляра:</p>
+<ul>
+<li><code>has(key)</code> → Boolean.</li>
+<li><code>get(key)</code> → значение или <code>null</code>.</li>
+<li><code>get(key, fallback)</code> → значение или fallback.</li>
+<li><code>set(key, value)</code> → мутирует Map и возвращает <code>null</code>.</li>
+<li><code>remove(key)</code> → удаляет ключ, возвращает <code>null</code>.</li>
+</ul>
+<p>Dot access на Map эквивалентен доступу к key, кроме специальных вызовов методов.</p>
+<h3 id="73-record">7.3. Record</h3>
+<p>Объявление: <code>record Name { field: Type, ... }</code>. Поля уникальны внутри декларации. Literal: <code>Name { field: expression, ... }</code>. Все declared fields должны быть заданы ровно один раз; неизвестные и повторные поля вызывают runtime error.</p>
+<p>Поддерживаемые объявленные типы:</p>
+<pre><code class="language-text">Int Float Text Bool Null List Map Function Record Choice Maybe Outcome
+</code></pre>
+<p>Также поддерживаются имена объявленных Record/Choice types. Проверка выполняется во время создания значения, не статически. <code>Int</code> требует integer JS number; <code>Float</code> принимает любой JS number; <code>Record</code>/<code>Choice</code> принимают любой экземпляр соответствующей общей категории.</p>
+<p>Прямое изменение Record field через assignment запрещено. Реализация не deep-freeze вложенные List/Map.</p>
+<h3 id="74-choice">7.4. Choice</h3>
+<p>Объявление: <code>choice Name { Variant, Payload(Type, ...) }</code>. Вариант без payload создаёт готовое Choice value; с payload объявляет callable constructor. Проверяется точное число аргументов и типы payload при конструировании.</p>
+<p>Каноническая форма конструктора — <code>ChoiceName.Variant(...)</code>; nullary variant — <code>ChoiceName.Variant</code>. Unqualified <code>Variant(...)</code>/<code>Variant</code> сохраняется как совместимый alias, только когда имя не занято в текущей/родительской цепочке Environment. При конфликте используйте квалифицированную форму. Если Choice содержит payload-вариант с именем, совпадающим с именем типа, сам <code>ChoiceName(...)</code> также вызываем и делегирует этому варианту. <code>switch</code> поддерживает <code>on ChoiceName.Variant(binding, ...)</code> и <code>on ChoiceName.Variant</code>. Сопоставление квалифицированной формы проверяет и имя Choice, и имя варианта.</p>
+<h2 id="8-switch-и-pattern-matching">8. Switch и pattern matching</h2>
+<p>Форма:</p>
+<pre><code class="language-ozvx">switch expression {
+  on pattern { ... }
+  else { ... }
+}
+</code></pre>
+<p>Switch expression вычисляется один раз. Cases проверяются по порядку; выполняется первый совпавший branch. Допускается максимум одна ветвь <code>else</code>, не обязательно последняя по parser grammar, но рекомендуется размещать её последней.</p>
+<p>Поддерживаемые pattern forms:</p>
+<ul>
+<li>String, integer, fractional, <code>true</code>, <code>false</code>, <code>null</code> literal.</li>
+<li><code>none</code>.</li>
+<li>Bare identifier: для не-Choice значения это binding pattern. Для Choice value он совпадает только с zero-payload variant того же имени, когда identifier разрешается в соответствующий unambiguous Choice alias; иначе branch не совпадает и binding не создаётся.</li>
+<li><code>some(name)</code>, <code>ok(name)</code>, <code>fail(name)</code> — соответствующее значение с одним binding.</li>
+<li><code>Variant(name, ...)</code> — совместимый unqualified Choice pattern; если alias однозначен, проверяется его Choice type. <code>ChoiceName.Variant(name, ...)</code> — квалифицированный pattern, проверяющий тип и вариант.</li>
+</ul>
+<p>Pattern variables создаются в branch-local Environment. Нет destructuring для List/Map/Record, guards, wildcard syntax, alternation, exhaustiveness checking или compile-time type narrowing.</p>
+<p>Неуточнённый <code>Variant(...)</code> pattern разрешается только тогда, когда соответствующий краткий alias реально связан с Choice constructor и однозначен. Если имя занято другим binding, такой pattern не совпадает с Choice value; используйте <code>ChoiceName.Variant(...)</code>. Квалифицированные patterns всегда проверяют и Choice type, и variant. Для zero-payload Choice действует аналогичное правило.</p>
+<h2 id="9-maybe-и-outcome">9. Maybe и Outcome</h2>
+<p>Глобальные constructors:</p>
+<ul>
+<li><code>some(value)</code> — <code>Maybe</code> present value.</li>
+<li><code>none</code> — отдельный literal, не равен <code>null</code>.</li>
+<li><code>ok(value)</code> — успешный <code>Outcome</code>.</li>
+<li><code>fail(value)</code> — неуспешный <code>Outcome</code>.</li>
+</ul>
+<p><code>some</code>, <code>ok</code>, <code>fail</code> принимают ровно один аргумент. Эти значения сами по себе не являются exceptions. Их можно разбирать через switch patterns <code>some(x)</code>, <code>none</code>, <code>ok(x)</code>, <code>fail(x)</code>.</p>
+<h2 id="10-modules-imports-и-exports">10. Modules: imports и exports</h2>
+<p>Поддерживаемые формы:</p>
+<pre><code class="language-ozvx">import math
+import helpers
+import { name, other } from &quot;./helpers.ozvx&quot;
+export fn public_fn() { ... }
+export let value = 1
+export const LIMIT = 10
+export record User { name: Text }
+export choice Status { Ready }
+export { name, other } from &quot;./source.ozvx&quot;
+</code></pre>
+<ul>
+<li><code>import &lt;identifier&gt;</code> сначала ищет stdlib module по известному имени; если нет — файл <code>&lt;identifier&gt;.ozvx</code> относительно <code>basePath</code>.</li>
+<li><code>import { names } from &quot;path&quot;</code> загружает файл и связывает только выбранные exports.</li>
+<li><code>export</code> разрешён для function/let/const/record/choice declarations.</li>
+<li>Re-export принимает список имён из файла.</li>
+<li>Нет default exports, wildcard imports, aliases, package resolver или package registry.</li>
+<li>File modules выполняются в отдельном Environment, parent — global Environment.</li>
+<li>Только явно экспортированные bindings доступны импортёрам.</li>
+<li>Успешно инициализированные модули кешируются по resolved absolute path на экземпляр Interpreter.</li>
+<li>Circular import в процессе загрузки отклоняется.</li>
+<li>Неуспешная загрузка не сохраняется в successful cache; loading marker очищается в <code>finally</code>.</li>
+<li>Namespace import представляет exports как Map-like value.</li>
+</ul>
+<p>Пути CLI entry file относительно shell current working directory; imports относительно importing file directory.</p>
+<h2 id="11-встроенные-функции-и-standard-library">11. Встроенные функции и Standard Library</h2>
+<h3 id="111-global-built-ins">11.1. Global built-ins</h3>
+<table>
+<thead>
+<tr>
+  <th>Имя</th>
+  <th style="text-align:right">Арность</th>
+  <th>Поведение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>print(...values)</code></td>
+  <td style="text-align:right">0..∞</td>
+  <td>Выводит аргументы через пробел и LF; возвращает null.</td>
+</tr>
+<tr>
+  <td><code>len(value)</code></td>
+  <td style="text-align:right">1</td>
+  <td>Число Unicode code points в Text, элементов List или записей Map.</td>
+</tr>
+<tr>
+  <td><code>type(value)</code></td>
+  <td style="text-align:right">1</td>
+  <td>Runtime type name.</td>
+</tr>
+<tr>
+  <td><code>str(value)</code></td>
+  <td style="text-align:right">1</td>
+  <td>Строковое представление Runtime.</td>
+</tr>
+<tr>
+  <td><code>int(value)</code></td>
+  <td style="text-align:right">1</td>
+  <td>Truncate number; parseInt строки; Bool → 1/0.</td>
+</tr>
+<tr>
+  <td><code>float(value)</code></td>
+  <td style="text-align:right">1</td>
+  <td>Number unchanged; parseFloat строки; Bool → 1/0.</td>
+</tr>
+<tr>
+  <td><code>bool(value)</code></td>
+  <td style="text-align:right">1</td>
+  <td>Применяет truthiness.</td>
+</tr>
+<tr>
+  <td><code>is_int(value)</code></td>
+  <td style="text-align:right">1</td>
+  <td>Number и <code>Number.isInteger</code>.</td>
+</tr>
+<tr>
+  <td><code>is_float(value)</code></td>
+  <td style="text-align:right">1</td>
+  <td>Number и не <code>Number.isInteger</code>.</td>
+</tr>
+<tr>
+  <td><code>is_text(value)</code></td>
+  <td style="text-align:right">1</td>
+  <td>String.</td>
+</tr>
+<tr>
+  <td><code>is_bool(value)</code></td>
+  <td style="text-align:right">1</td>
+  <td>Boolean.</td>
+</tr>
+<tr>
+  <td><code>is_null(value)</code></td>
+  <td style="text-align:right">1</td>
+  <td>null.</td>
+</tr>
+<tr>
+  <td><code>is_list(value)</code></td>
+  <td style="text-align:right">1</td>
+  <td>List tag.</td>
+</tr>
+<tr>
+  <td><code>is_map(value)</code></td>
+  <td style="text-align:right">1</td>
+  <td>Map tag.</td>
+</tr>
+<tr>
+  <td><code>input([prompt])</code></td>
+  <td style="text-align:right">0..1</td>
+  <td>Синхронно читает stdin; выводит optional prompt.</td>
+</tr>
+<tr>
+  <td><code>error(message)</code></td>
+  <td style="text-align:right">1</td>
+  <td>Бросает OzvyxError.</td>
+</tr>
+<tr>
+  <td><code>assert(condition[, message])</code></td>
+  <td style="text-align:right">1..2</td>
+  <td>Ошибка при false-like condition.</td>
+</tr>
+<tr>
+  <td><code>some(value)</code></td>
+  <td style="text-align:right">1</td>
+  <td>Maybe constructor.</td>
+</tr>
+<tr>
+  <td><code>ok(value)</code></td>
+  <td style="text-align:right">1</td>
+  <td>Outcome success constructor.</td>
+</tr>
+<tr>
+  <td><code>fail(value)</code></td>
+  <td style="text-align:right">1</td>
+  <td>Outcome failure constructor.</td>
+</tr>
+</tbody>
+</table>
+<p>Точные особенности: <code>int(&quot;12x&quot;)</code> в реализации может вернуть <code>12</code>, <code>float(&quot;1.5x&quot;)</code> — <code>1.5</code>, поскольку используются <code>parseInt</code>/<code>parseFloat</code>, а не строгий numeric parser. <code>is_float(3.0)</code> false, потому что runtime хранит один JS Number.</p>
+<h3 id="112-standard-library-modules">11.2. Standard-library modules</h3>
+<p>Модули импортируются через <code>import &lt;name&gt;</code>.</p>
+<p><strong><code>math</code></strong></p>
+<ul>
+<li>Constants: <code>pi</code>, <code>e</code>.</li>
+<li><code>abs(1)</code>, <code>sqrt(1)</code>, <code>pow(2)</code>, <code>floor(1)</code>, <code>ceil(1)</code>, <code>round(1)</code>, <code>sin(1)</code>, <code>cos(1)</code>, <code>tan(1)</code>, <code>random(0)</code>, <code>random_int(2)</code>.</li>
+<li><code>random_int(min,max)</code> требует целые bounds и min ≤ max; верхняя граница включена.</li>
+</ul>
+<p><strong><code>text</code></strong></p>
+<ul>
+<li><code>upper(1)</code>, <code>lower(1)</code>, <code>contains(2)</code>, <code>find(2)</code>, <code>starts_with(2)</code>, <code>ends_with(2)</code>, <code>trim(1)</code>, <code>replace(3)</code>, <code>repeat(2)</code>, <code>reverse(1)</code>, <code>split(2)</code>, <code>join(2)</code>.</li>
+<li>Реализация использует JS string APIs; <code>reverse</code> переворачивает Unicode code points и сохраняет surrogate pairs. Grapheme-aware reversal не реализован.</li>
+</ul>
+<p><strong><code>list</code></strong></p>
+<ul>
+<li><code>range(2..3)</code>, <code>contains(2)</code>, <code>index(2)</code>, <code>map(2)</code>, <code>filter(2)</code>, <code>reduce(3)</code>, <code>sum(1)</code>, <code>min(1)</code>, <code>max(1)</code>, <code>reverse(1)</code>, <code>sort(1)</code>.</li>
+<li><code>range(start,end[,step])</code> исключает <code>end</code>, default step = 1, step ≠ 0; аргументы должны быть finite numbers.</li>
+<li><code>map</code>/<code>filter</code>/<code>reduce</code> вызывают callable через Interpreter.</li>
+<li><code>min</code>/<code>max</code> отклоняют пустой List; <code>sort</code> сортирует числовым comparator <code>a-b</code>.</li>
+</ul>
+<p><strong><code>map</code></strong></p>
+<ul>
+<li><code>keys(1)</code>, <code>values(1)</code>, <code>has(2)</code>, <code>get(2..3)</code>, <code>set(3)</code>, <code>remove(2)</code>, <code>merge(2)</code>.</li>
+<li>Функции <code>map.set</code>, <code>map.remove</code>, <code>map.merge</code> возвращают новые Map values (pure helpers), в отличие от mutating instance methods.</li>
+</ul>
+<p><strong><code>io</code></strong></p>
+<ul>
+<li><code>read_file(1)</code>, <code>read_lines(1)</code>, <code>write_file(2)</code>, <code>append_file(2)</code>, <code>exists(1)</code>, <code>remove(1)</code>.</li>
+<li>Использует синхронный Node.js <code>fs</code>; реальные файловые операции. <code>append_file</code> добавляет LF. <code>remove</code> использует <code>unlinkSync</code>.</li>
+</ul>
+<p><strong><code>json</code></strong></p>
+<ul>
+<li><code>parse(1)</code>, <code>stringify(1..2)</code>.</li>
+<li>Конвертирует JSON objects в Map, arrays в List; сериализует runtime primitive/List/Map; прочие tagged values сериализуются через <code>toString</code>.</li>
+</ul>
+<p><strong><code>time</code></strong></p>
+<ul>
+<li><code>now(0)</code> — <code>Date.now()</code> milliseconds since Unix epoch.</li>
+<li><code>sleep(1)</code> — синхронная блокировка через <code>Atomics.wait</code>, принимает конечное число ms ≥ 0.</li>
+<li><code>format(2)</code> — локальная дата/время JS Date; замены <code>YYYY</code>, <code>MM</code>, <code>DD</code>, <code>HH</code>, <code>mm</code>, <code>ss</code>.</li>
+</ul>
+<p><strong><code>env</code></strong></p>
+<ul>
+<li><code>get(1)</code>, <code>set(2)</code>, <code>has(1)</code> — доступ к <code>process.env</code> текущего Node.js процесса.</li>
+</ul>
+<h2 id="12-runtime-errors-и-диагностика">12. Runtime errors и диагностика</h2>
+<p>Основной тип ошибки — <code>OzvyxError</code>, поля: <code>name</code>, <code>message</code>, <code>line</code>, <code>file</code>, <code>column</code>, <code>start</code>, <code>end</code>, <code>callStack</code>; метод <code>format()</code>. <code>start</code>/<code>end</code> — UTF-16 offsets, <code>end</code> exclusive. Lexer tokens содержат <code>line</code>, <code>column</code>, <code>start</code>, <code>end</code>. Parser syntax errors включают позицию токена. Runtime errors в этой версии могут содержать только <code>line</code> и <code>file</code>, если точная позиция AST-узла не сохранена. Реализация также может назначать <code>.cause</code> при оборачивании native errors. Стабильных numeric diagnostic codes нет.</p>
+<p>Источники ошибок включают lexer/parser errors, undefined bindings, reassignment const, неверные operand types, division/remainder by zero, invalid call/arity, invalid list index, missing map key, record field/type validation, invalid Choice payload, invalid loop iterable/count, module-not-found, unexported symbol, circular import и ошибки stdlib.</p>
+<p>Лексические токены несут <code>line</code>, <code>column</code>, <code>start</code> и <code>end</code>; columns и offsets измеряются в UTF-16 code units, columns начинаются с 1, offsets — с 0, <code>end</code> не включается. Синтаксические ошибки Parser-а используют позицию текущего токена. Runtime diagnostics пока не гарантируют полный source range для каждого AST expression. Call stack хранит имена вызванных language functions; это не полный JS stack и не отдельный source frame per line.</p>
+<h2 id="13-cli">13. CLI</h2>
+<p>Фактические команды <code>dist/cli.js</code>:</p>
+<pre><code class="language-text">ozvyx run &lt;file&gt;
+ozvyx check &lt;file&gt;
+ozvyx --version | -v
+ozvyx --help | -h
+</code></pre>
+<p><code>run</code> исполняет один <code>.ozvx</code> file. <code>check</code> лексирует и парсит без исполнения и печатает <code>Синтаксис корректен</code>. <code>--help</code> и отсутствие команды показывают help. <code>run</code>/<code>check</code> требуют ровно один path; аргументы для скрипта не поддерживаются. Unknown command / invalid argument count завершаются с exit code 1; help/version — 0; ошибки запуска устанавливают <code>process.exitCode = 1</code>.</p>
+<p>CLI разрешает file path относительно <code>process.cwd()</code>, а <code>basePath</code> для module imports задаёт как directory script file. <code>input</code> читает stdin, <code>print</code> пишет stdout, ошибки — stderr.</p>
+<p><code>npm run build</code> является alias для <code>npm run check</code>; отдельного transpile/bundle build step нет.</p>
+<h2 id="14-public-javascript-api">14. Public JavaScript API</h2>
+<p>Пакет <code>ozvyxscript</code> — ESM, <code>package.json</code> указывает <code>main</code> и export <code>.</code> на <code>compiler/index.mjs</code>; bin <code>ozvyx</code> указывает <code>dist/cli.js</code>; Node engine <code>&gt;=20</code>.</p>
+<p>Фактически экспортируются:</p>
+<ul>
+<li><code>run(source, options = {})</code>: Lexer → Parser → новый Interpreter(options) → execute; <code>options.file</code> по умолчанию <code>&lt;unknown&gt;</code>.</li>
+<li><code>check(source, options = {})</code>: Lexer → Parser → <code>true</code>; не выполняет код и не делает semantic/type analysis.</li>
+<li><code>Lexer</code>.</li>
+<li><code>Parser</code>.</li>
+<li><code>Interpreter</code>.</li>
+</ul>
+<p>Публичные методы Interpreter, подтверждённые кодом:</p>
+<ul>
+<li><code>new Interpreter(options = {})</code>, где используются <code>basePath</code> и <code>file</code>.</li>
+<li><code>setVariable(name, value, isConst = false)</code> — проверяет имя по ASCII identifier regex, отклоняет <code>undefined</code> и возвращает <code>this</code>. Документация рекомендует передавать JS primitives <code>string</code>, <code>number</code>, <code>boolean</code>, <code>null</code>; сама реализация не выполняет строгую валидацию остальных типов host value.</li>
+<li><code>getVariable(name)</code> — читает global binding, выбрасывает ошибку, если имя отсутствует.</li>
+<li><code>run(sourceOrProgram)</code> — принимает source string или Program AST; возвращает результат последнего statement.</li>
+</ul>
+<p><code>OzvyxError</code>, <code>Environment</code>, внутренние signals и AST node classes не экспортируются из package root. Хотя <code>Lexer</code>, <code>Parser</code>, <code>Interpreter.run(Program AST)</code> доступны, стабильность низкоуровневой формы token/AST не определена отдельным versioned API contract — Open Question.</p>
+<h2 id="15-известные-ограничения-и-open-questions">15. Известные ограничения и Open Questions</h2>
+<p>Следующие пункты не блокируют выпуск, но ограничивают контракт или требуют отдельного решения для будущих MINOR/MAJOR:</p>
+<ol>
+<li><strong>Низкоуровневый API:</strong> <code>Lexer</code> и <code>Parser</code> экспортируются, а <code>Interpreter.run()</code> принимает Program AST, однако формат Token/AST пока не объявлен самостоятельным стабильным API. До отдельной версии AST contract рекомендуется использовать высокоуровневые <code>run()</code> и <code>check()</code>.</li>
+<li><strong>Runtime source locations:</strong> Lexer token и Parser syntax errors имеют line/column/offset/range. Не каждый AST node сохраняет полный source span; поэтому runtime error может содержать только file/line.</li>
+<li><strong>Строковые позиции:</strong> <code>len()</code> и <code>text.reverse()</code> работают по Unicode code points, <code>text.find()</code> возвращает UTF-16 code-unit offset. Grapheme-aware indexing/reversal не реализованы.</li>
+<li><strong>Многострочные исходники:</strong> физический LF в строковом литерале принимается фактически; общий механизм продолжения произвольного выражения через LF отсутствует. Portable code должен следовать явно поддержанным местам <code>skipNewlines()</code>.</li>
+<li><strong>Разделители statements:</strong> Parser в отдельных случаях принимает соседние statements без явного <code>NEWLINE</code>/<code>;</code>. Это не рекомендуется как стиль и не должно использоваться как способ сжатия кода.</li>
+<li><strong>Numeric model:</strong> числа представлены JavaScript <code>number</code>; отдельные Int64/BigInt/Decimal типы и строгая точная десятичная арифметика не входят в 1.0.0.</li>
+<li><strong>Security:</strong> Runtime не является sandbox и не предназначен для исполнения недоверенного кода без внешней изоляции процесса.</li>
+</ol>
+<p>Решения, принятые для 1.0.0 Release, перечислены в Приложении A. Эти пункты не должны трактоваться как нерешённые прежние ADR.</p>
+<h2 id="приложение-a-принятые-архитектурные-решения-release">Приложение A. Принятые архитектурные решения Release</h2>
+<ul>
+<li>Same-scope redeclarations are rejected; child-scope shadowing remains allowed.</li>
+<li><code>ChoiceName.Variant</code> is canonical; unqualified constructors are compatibility aliases only when unambiguous. Qualified patterns verify the Choice type.</li>
+<li>Identifiers remain ASCII-only in 1.0.0.</li>
+<li>Unknown escapes are errors.</li>
+<li><code>len</code> and <code>text.reverse</code> operate on Unicode code points; <code>text.find</code> returns UTF-16 code-unit offsets.</li>
+<li>Record fields are shallowly immutable; nested Lists/Maps remain mutable.</li>
+<li>Lexer tokens and parser syntax diagnostics carry UTF-16 source positions. Full runtime source maps are deferred.</li>
+<li><code>check()</code> remains a syntax check, not a semantic or type checker.</li>
+<li>The AST Interpreter remains the reference execution engine. Bytecode VM/JIT are research items, not 1.0.0 features.</li>
+<li>Runtime is not a sandbox. Execute only trusted scripts or isolate the host process externally.</li>
+<li>Memory management is provided by the Node.js/V8 host. No native FFI contract is shipped.</li>
+</ul>
+</article>
+      <nav class="article-pager" aria-label="Document navigation"><span></span><a class="pager-card next" href="../spec/README.html"><span>Следующий раздел</span><strong>OzvyxScript 1.0.0 Language Specification →</strong></a></nav>
+      <footer class="article-footer"><span>© 2026 OzvyxScript · MIT License</span><a href="https://github.com/mixailneAI/OzvyxScript" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a></footer>
+    </main>
+    <aside class="toc-panel" aria-label="Table of contents"><div class="toc-sticky"><div class="toc-title">На этой странице</div><nav id="toc-list"><span class="toc-empty">Заголовки появятся здесь</span></nav><div class="toc-bottom"><span class="toc-line"></span><span>OZVYXSCRIPT / 1.0.0</span></div></div></aside>
+  </div>
+  <script defer src="../site/assets/app.js"></script>
+</body>
+</html>

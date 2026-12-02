@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090f1d">
+  <meta name="description" content="Руководство по расширению и встраиванию English version · README проекта Содержание Выбор способа расширения Пользовательский модуль Публичный интерфейс Встраивание в JavaScript Передача значений из приложения Получение ">
+  <meta property="og:title" content="Руководство по расширению и встраиванию — OzvyxScript">
+  <meta property="og:description" content="Руководство по расширению и встраиванию English version · README проекта Содержание Выбор способа расширения Пользовательский модуль Публичный интерфейс Встраивание в JavaScript Передача значений из приложения Получение ">
+  <meta property="og:type" content="article">
+  <title>Руководство по расширению и встраиванию — OzvyxScript Docs</title>
+  <link rel="icon" href="../site/assets/brand.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../site/assets/styles.css">
+</head>
+<body data-site-root="../" data-page-id="russian-docs/11-extending" data-lang="ru">
+  <div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
+  <header class="topbar">
+    <a class="brand" href="../index.html" aria-label="OzvyxScript home">
+      <span class="brand-mark">O<span>.</span></span><span class="brand-word">Ozvyx<span>Script</span></span>
+    </a>
+    <div class="topbar-center"><span class="topbar-context">Руководство</span><span class="release-pill">v1.0.0 <i></i> Release</span></div>
+    <div class="topbar-actions">
+      <label class="global-search"><span class="search-icon">⌕</span><input type="search" id="doc-search" placeholder="Поиск по документации…" autocomplete="off"><kbd>Ctrl K</kbd></label>
+      <div id="search-results" class="search-results" hidden></div>
+      <a class="top-link language-switch" href="../English-Docs/11-extending.html">English</a>
+      <button class="icon-button" id="theme-toggle" type="button" aria-label="Переключить тему" title="Переключить тему">◐</button>
+      <button class="icon-button mobile-menu-button" id="mobile-menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false">☰</button>
+    </div>
+  </header>
+  <div class="mobile-scrim" id="mobile-scrim"></div>
+  <div class="docs-layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-heading"><span>НАВИГАЦИЯ</span><span class="sidebar-version">01 / 1.0.0</span></div>
+      <nav class="side-nav" aria-label="Documentation navigation"><div class="nav-group"><div class="nav-group-title">Руководство</div><div class="nav-items"><a class="nav-link" href="../Russian-Docs/01-overview.html" data-page-link="russian-docs/01-overview"><span class="nav-link-text">Обзор OzvyxScript</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/02-installation.html" data-page-link="russian-docs/02-installation"><span class="nav-link-text">Установка и настройка</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/03-quickstart.html" data-page-link="russian-docs/03-quickstart"><span class="nav-link-text">Быстрый старт</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/04-practices.html" data-page-link="russian-docs/04-practices"><span class="nav-link-text">Практические приёмы</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/05-language.html" data-page-link="russian-docs/05-language"><span class="nav-link-text">Язык и синтаксис</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/06-cli.html" data-page-link="russian-docs/06-cli"><span class="nav-link-text">CLI и командная строка</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/07-syntax-reference.html" data-page-link="russian-docs/07-syntax-reference"><span class="nav-link-text">Справочник по синтаксису</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/08-standard-library.html" data-page-link="russian-docs/08-standard-library"><span class="nav-link-text">Стандартная библиотека</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/09-errors.html" data-page-link="russian-docs/09-errors"><span class="nav-link-text">Руководство по ошибкам и диагностике</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/10-architecture.html" data-page-link="russian-docs/10-architecture"><span class="nav-link-text">Архитектура интерпретатора</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link is-active" href="../Russian-Docs/11-extending.html" data-page-link="russian-docs/11-extending"><span class="nav-link-text">Руководство по расширению и встраиванию</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/12-faq.html" data-page-link="russian-docs/12-faq"><span class="nav-link-text">Часто задаваемые вопросы</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/13-changelog.html" data-page-link="russian-docs/13-changelog"><span class="nav-link-text">История изменений</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/14-migration.html" data-page-link="russian-docs/14-migration"><span class="nav-link-text">Руководство по миграции</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a></div></div><div class="nav-group"><div class="nav-group-title">Спецификация языка</div><div class="nav-items"><a class="nav-link" href="../spec/OzvyxScript-Language-Specification-1.0.0-RU.html" data-page-link="spec/ozvyxscript-language-specification-1.0.0-ru"><span class="nav-link-text">OzvyxScript Language Specification 1.0.0</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../spec/README.html" data-page-link="spec/readme"><span class="nav-link-text">OzvyxScript 1.0.0 Language Specification</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a></div></div><div class="nav-group"><div class="nav-group-title">Архитектура и разработка</div><div class="nav-items"><a class="nav-link" href="../architecture/ADR-0001-0012-RU.html" data-page-link="architecture/adr-0001-0012-ru"><span class="nav-link-text">Architecture Decision Records — OzvyxScript 1.0.0 → Release</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../architecture/COMPATIBILITY-STRATEGY-1.0.0-RU.html" data-page-link="architecture/compatibility-strategy-1.0.0-ru"><span class="nav-link-text">OzvyxScript — Compatibility Strategy 1.0.0</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../architecture/REGRESSION-BASELINE-1.0.0-RU.html" data-page-link="architecture/regression-baseline-1.0.0-ru"><span class="nav-link-text">OzvyxScript 1.0.0 — Regression Baseline и Release QA Plan</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../architecture/RELEASE-DECISIONS-1.0.0.html" data-page-link="architecture/release-decisions-1.0.0"><span class="nav-link-text">OzvyxScript 1.0.0 Release — принятые архитектурные решения</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a></div></div><div class="nav-group"><div class="nav-group-title">О проекте</div><div class="nav-items"><a class="nav-link" href="../BREAKING-CHANGES.html" data-page-link="breaking-changes"><span class="nav-link-text">OzvyxScript 1.0.0 Beta → Release compatibility notes</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../CHANGELOG.html" data-page-link="changelog"><span class="nav-link-text">Changelog</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../CONTRIBUTING.html" data-page-link="contributing"><span class="nav-link-text">Contributing to OzvyxScript</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../README.html" data-page-link="readme"><span class="nav-link-text">OzvyxScript</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../RELEASE-MANIFEST.html" data-page-link="release-manifest"><span class="nav-link-text">OzvyxScript 1.0.0 Release — Build Manifest</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../SECURITY.html" data-page-link="security"><span class="nav-link-text">Security Policy</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a></div></div></nav>
+      <div class="sidebar-bottom"><a href="../README.html">О проекте</a><a href="https://github.com/mixailneAI/OzvyxScript" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+    </aside>
+    <main class="article-main" id="main-content">
+      <div class="article-toolbar">
+        <a class="back-home" href="../index.html">← На главную</a>
+        <div class="article-tools"><span class="reading-time">◷ 3 мин. чтения</span><button class="text-button" type="button" id="print-page">Печать</button></div>
+      </div>
+      <div class="article-heading-meta"><span class="article-category">Руководство</span><span class="meta-dot">·</span><span>Русский</span><span class="meta-dot">·</span><span>OzvyxScript 1.0.0</span></div>
+      <div class="article-actions"><a class="download-button" href="../Russian-Docs/11-extending.md" download>↓ <span>Скачать Markdown</span></a><span class="source-note">Исходный файл сохранён отдельно</span></div>
+      <details class="mobile-toc" id="mobile-toc"><summary>На этой странице</summary><nav id="mobile-toc-list"></nav></details>
+      <article class="prose" id="article"><h1 id="руководство-по-расширению-и-встраиванию">Руководство по расширению и встраиванию</h1>
+<p><a href="../English-Docs/11-extending.html">English version</a> · <a href="../README.html">README проекта</a></p>
+<h2 id="содержание">Содержание</h2>
+<ul>
+<li><a href="#%D0%B2%D1%8B%D0%B1%D0%BE%D1%80-%D1%81%D0%BF%D0%BE%D1%81%D0%BE%D0%B1%D0%B0-%D1%80%D0%B0%D1%81%D1%88%D0%B8%D1%80%D0%B5%D0%BD%D0%B8%D1%8F">Выбор способа расширения</a></li>
+<li><a href="#%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D1%81%D0%BA%D0%B8%D0%B9-%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8C">Пользовательский модуль</a></li>
+<li><a href="#%D0%BF%D1%83%D0%B1%D0%BB%D0%B8%D1%87%D0%BD%D1%8B%D0%B9-%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D1%84%D0%B5%D0%B9%D1%81">Публичный интерфейс</a></li>
+<li><a href="#%D0%B2%D1%81%D1%82%D1%80%D0%B0%D0%B8%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5-%D0%B2-javascript">Встраивание в JavaScript</a></li>
+<li><a href="#%D0%BF%D0%B5%D1%80%D0%B5%D0%B4%D0%B0%D1%87%D0%B0-%D0%B7%D0%BD%D0%B0%D1%87%D0%B5%D0%BD%D0%B8%D0%B9-%D0%B8%D0%B7-%D0%BF%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D1%8F">Передача значений из приложения</a></li>
+<li><a href="#%D0%BF%D0%BE%D0%BB%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D0%B5-%D1%80%D0%B5%D0%B7%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%82%D0%B0-%D0%B8-%D0%BE%D0%B1%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D0%B0-%D0%BE%D1%88%D0%B8%D0%B1%D0%BE%D0%BA">Получение результата и обработка ошибок</a></li>
+<li><a href="#%D0%B4%D0%BE%D0%B1%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5-%D0%B2%D1%81%D1%82%D1%80%D0%BE%D0%B5%D0%BD%D0%BD%D0%BE%D0%B9-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8">Добавление встроенной функции</a></li>
+<li><a href="#%D0%B3%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D1%8B-%D0%B1%D0%B5%D0%B7%D0%BE%D0%BF%D0%B0%D1%81%D0%BD%D0%BE%D1%81%D1%82%D0%B8">Границы безопасности</a></li>
+</ul>
+<h2 id="выбор-способа-расширения">Выбор способа расширения</h2>
+<p>У OzvyxScript есть три уровня расширения:</p>
+<ol>
+<li><strong>Пользовательские модули</strong> — повторно используемая логика, которую можно выразить на самом языке.</li>
+<li><strong>Встраивание в JavaScript/TypeScript</strong> — запуск интерпретатора внутри приложения, передача начальных значений и получение результата.</li>
+<li><strong>Изменение runtime</strong> — добавление встроенной функции или настоящей возможности языка.</li>
+</ol>
+<p>Начинайте с пользовательского модуля. Он не требует изменения интерпретатора и проще в сопровождении.</p>
+<h2 id="пользовательский-модуль">Пользовательский модуль</h2>
+<p>Создадим файл <code>string_tools.ozvx</code>:</p>
+<pre><code class="language-ozvx">export fn normalize_name(value) {
+  return text.trim(value)
+}
+
+fn is_valid_name(value) {
+  return len(value) &gt; 0
+}
+
+export fn validate_name(value) {
+  if is_valid_name(value) {
+    return ok(normalize_name(value))
+  }
+  return fail(&quot;имя не должно быть пустым&quot;)
+}
+</code></pre>
+<p>Подключим только те имена, которые входят в публичный интерфейс:</p>
+<pre><code class="language-ozvx">import { normalize_name, validate_name } from &quot;./string_tools.ozvx&quot;
+print(normalize_name(&quot;  Ada  &quot;))
+</code></pre>
+<p>Путь к файловому модулю разрешается относительно импортирующего файла. Неэкспортированные объявления остаются внутри окружения модуля.</p>
+<h2 id="публичный-интерфейс">Публичный интерфейс</h2>
+<p>Экспортируйте только те операции, которые должны быть доступны внешнему коду. Внутренние функции оставляйте приватными: тогда реализацию можно изменить без обновления всех импортирующих файлов.</p>
+<p>Состояние модуля сохраняется в течение жизни экземпляра интерпретатора, поскольку успешно инициализированные модули кешируются. Если экспортируемые функции изменяют общее состояние, явно документируйте эти побочные эффекты.</p>
+<h2 id="встраивание-в-javascript">Встраивание в JavaScript</h2>
+<p>Пакет экспортирует вспомогательные функции <code>run</code> и <code>check</code>, а также класс <code>Interpreter</code>:</p>
+<pre><code class="language-js">import { Interpreter, run, check } from &quot;ozvyxscript&quot;;
+
+check('print(&quot;syntax only&quot;)');
+const answer = run(&quot;let value = 6 * 7\nvalue&quot;, {
+  file: &quot;calculation.ozvx&quot;
+});
+console.log(answer); // 42
+
+const interpreter = new Interpreter({
+  file: &quot;embedded.ozvx&quot;,
+  basePath: process.cwd()
+});
+interpreter.run('print(&quot;ready&quot;)');
+</code></pre>
+<p><code>run(source, options)</code> создаёт отдельный интерпретатор для одного запуска. Используйте экземпляр <code>Interpreter</code>, если приложению нужно задавать и читать глобальные значения или переиспользовать кеш модулей.</p>
+<h2 id="передача-значений-из-приложения">Передача значений из приложения</h2>
+<p>Метод <code>setVariable(name, value, isConst)</code> создаёт глобальную привязку, а <code>getVariable(name)</code> читает её:</p>
+<pre><code class="language-js">const interpreter = new Interpreter({ file: &quot;host.ozvx&quot; });
+interpreter.setVariable(&quot;accountName&quot;, &quot;Ada&quot;);
+interpreter.setVariable(&quot;retryLimit&quot;, 3, true);
+
+interpreter.run(`
+  let message = &quot;Hello, &quot; + accountName
+  let retries = retryLimit
+`);
+
+console.log(interpreter.getVariable(&quot;message&quot;));
+</code></pre>
+<p>Для передаваемых из JavaScript значений используйте поддерживаемые примитивы: <code>string</code>, <code>number</code>, <code>boolean</code> и <code>null</code>. Значение <code>undefined</code> запрещено; вместо него передавайте <code>null</code>. Сложные помеченные runtime-объекты лучше создавать внутри скрипта, если только приложение намеренно не использует внутренний формат интерпретатора.</p>
+<h2 id="получение-результата-и-обработка-ошибок">Получение результата и обработка ошибок</h2>
+<p><code>Interpreter.run(sourceOrProgram)</code> возвращает значение последнего оператора верхнего уровня. Объявления и операторы без значения обычно возвращают <code>null</code>. Если <code>getVariable</code> не находит имя, он выбрасывает ошибку.</p>
+<p>На границе приложения перехватывайте ошибки языка:</p>
+<pre><code class="language-js">import { Interpreter } from &quot;ozvyxscript&quot;;
+
+const interpreter = new Interpreter({ file: &quot;automation.ozvx&quot; });
+try {
+  const result = interpreter.run('let value = missing_name\nvalue');
+  console.log(result);
+} catch (error) {
+  if (typeof error.format === &quot;function&quot;) {
+    console.error(error.format());
+  } else {
+    console.error(error);
+  }
+}
+</code></pre>
+<h2 id="добавление-встроенной-функции">Добавление встроенной функции</h2>
+<p>В версии 1.0 нет публичного API для регистрации плагинов или встроенных функций из пользовательского кода. Глобальные функции реализованы в <code>compiler/builtins.mjs</code>, функции стандартной библиотеки — в <code>compiler/stdlib.mjs</code>.</p>
+<p>При изменении runtime необходимо реализовать функцию, добавить для неё правильные значения минимальной и максимальной арности в <code>compiler/callables.mjs</code>, проверить типы аргументов и результата, добавить позитивные и негативные тесты и обновить <a href="08-standard-library.html">справочник стандартной библиотеки</a>. Не меняйте парсер, если новую возможность можно реализовать обычной функцией.</p>
+<h2 id="границы-безопасности">Границы безопасности</h2>
+<p>Интерпретатор не является песочницей. Модуль <code>io</code> обращается к файловой системе, а <code>env</code> читает и изменяет окружение процесса Node.js. Приложение, которое запускает пользовательские сценарии, должно самостоятельно определять доверенную границу и доступные возможности. Не запускайте недоверенный код в том же процессе, рассчитывая на изоляцию средствами языка.</p>
+<h2 id="связанные-документы">Связанные документы</h2>
+<p><a href="08-standard-library.html">Стандартная библиотека</a> · <a href="09-errors.html">Ошибки и диагностика</a> · <a href="10-architecture.html">Архитектура</a></p>
+</article>
+      <nav class="article-pager" aria-label="Document navigation"><a class="pager-card" href="../Russian-Docs/10-architecture.html"><span>Предыдущий раздел</span><strong>← Архитектура интерпретатора</strong></a><a class="pager-card next" href="../Russian-Docs/12-faq.html"><span>Следующий раздел</span><strong>Часто задаваемые вопросы →</strong></a></nav>
+      <footer class="article-footer"><span>© 2026 OzvyxScript · MIT License</span><a href="https://github.com/mixailneAI/OzvyxScript" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a></footer>
+    </main>
+    <aside class="toc-panel" aria-label="Table of contents"><div class="toc-sticky"><div class="toc-title">На этой странице</div><nav id="toc-list"><span class="toc-empty">Заголовки появятся здесь</span></nav><div class="toc-bottom"><span class="toc-line"></span><span>OZVYXSCRIPT / 1.0.0</span></div></div></aside>
+  </div>
+  <script defer src="../site/assets/app.js"></script>
+</body>
+</html>

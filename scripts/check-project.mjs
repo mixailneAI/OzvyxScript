@@ -5,8 +5,12 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const requiredFiles = [
-  'README.md', 'LICENSE', '.nojekyll', 'index.html', 'package.json',
-  'package-lock.json', 'dist/cli.js', 'compiler/index.mjs'
+  'README.md', 'CHANGELOG.md', 'RELEASE-MANIFEST.md', 'BREAKING-CHANGES.md', 'LICENSE', '.nojekyll', 'index.html', '404.html', 'package.json',
+  'package-lock.json', 'dist/cli.js', 'compiler/index.mjs', 'SECURITY.md',
+  'CONTRIBUTING.md', 'SECURITY.md', 'site/assets/styles.css', 'site/assets/app.js', 'site/assets/brand.svg', 'site/assets/search-index.json',
+  'requirements-site.txt', 'scripts/build-site.py', 'spec/OzvyxScript-Language-Specification-1.0.0-RU.md',
+  'spec/OzvyxScript-Language-Specification-1.0.0-EN.md',
+  'architecture/RELEASE-DECISIONS-1.0.0.md', 'architecture/RELEASE-DECISIONS-1.0.0-EN.md'
 ];
 const documentSlugs = [
   'overview', 'installation', 'quickstart', 'practices', 'language', 'cli',
@@ -26,6 +30,30 @@ if (missing.length > 0) {
   process.exit(1);
 }
 
+// Every published Markdown guide has a pre-rendered sibling HTML page. The
+// Markdown source remains available for direct download from the website.
+const renderedMarkdownRoots = ['Russian-Docs', 'English-Docs', 'spec', 'architecture'];
+for (const source of ['README.md', 'CHANGELOG.md', 'BREAKING-CHANGES.md', 'RELEASE-MANIFEST.md', 'SECURITY.md', 'CONTRIBUTING.md']) {
+  if (!fs.existsSync(path.join(root, source.replace(/\.md$/, '.html')))) missing.push(`${source.replace(/\.md$/, '.html')} (rendered project document)`);
+}
+for (const directory of renderedMarkdownRoots) {
+  const walk = (current) => {
+    for (const entry of fs.readdirSync(current, { withFileTypes: true })) {
+      const fullPath = path.join(current, entry.name);
+      if (entry.isDirectory()) walk(fullPath);
+      else if (entry.isFile() && entry.name.endsWith('.md') && !fs.existsSync(fullPath.slice(0, -3) + '.html')) {
+        missing.push(`${path.relative(root, fullPath.slice(0, -3) + '.html')} (rendered documentation page)`);
+      }
+    }
+  };
+  walk(path.join(root, directory));
+}
+if (missing.length > 0) {
+  console.error('Project check failed. Missing generated documentation pages:');
+  for (const file of missing) console.error(`  - ${file}`);
+  process.exit(1);
+}
+
 const sourceFiles = [];
 function collect(directory) {
   for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
@@ -34,7 +62,7 @@ function collect(directory) {
     else if (/\.(?:mjs|js)$/.test(entry.name)) sourceFiles.push(fullPath);
   }
 }
-for (const directory of ['compiler', 'dist', 'scripts', 'tests']) collect(path.join(root, directory));
+for (const directory of ['compiler', 'dist', 'scripts', 'tests', 'site/assets']) collect(path.join(root, directory));
 for (const file of sourceFiles) {
   const result = spawnSync(process.execPath, ['--check', file], { cwd: root, encoding: 'utf8' });
   if (result.status !== 0) {
@@ -61,14 +89,16 @@ if (pkg.name !== 'ozvyxscript' || pkg.type !== 'module' || !pkg.description || p
 
 // Validate relative Markdown and GitHub Pages links so documentation cannot
 // silently ship with links to missing local files.
-const markdownFiles = [
-  path.join(root, 'README.md'),
-  ...['Russian-Docs', 'English-Docs'].flatMap(directory =>
-    fs.readdirSync(path.join(root, directory))
-      .filter(file => file.endsWith('.md'))
-      .map(file => path.join(root, directory, file))
-  )
-];
+const markdownFiles = [];
+function collectMarkdown(directory) {
+  for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+    if (entry.name === 'node_modules' || entry.name === '.git') continue;
+    const fullPath = path.join(directory, entry.name);
+    if (entry.isDirectory()) collectMarkdown(fullPath);
+    else if (entry.isFile() && entry.name.endsWith('.md')) markdownFiles.push(fullPath);
+  }
+}
+collectMarkdown(root);
 const brokenLinks = [];
 const anchorsByFile = new Map();
 function githubHeadingSlug(heading) {
@@ -129,11 +159,60 @@ for (const file of markdownFiles) {
 }
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 for (const match of html.matchAll(/href=["']([^"']+)["']/gi)) {
-  checkLocalTarget(path.join(root, 'index.html'), match[1], 'HTML link');
+  checkLocalTarget(path.join(root, 'index.html'), match[1].split('#', 1)[0], 'HTML link');
 }
 if (brokenLinks.length > 0) {
   console.error('Project check failed. Broken local documentation links or anchors:');
   for (const link of brokenLinks) console.error(`  - ${link}`);
   process.exit(1);
 }
+// Verify the generated static reader too: rendered document links, raw Markdown
+// download links, stylesheets, scripts, and in-page anchors must all exist.
+const htmlFiles = [path.join(root, 'index.html')];
+for (const directory of renderedMarkdownRoots) {
+  const walk = (current) => {
+    for (const entry of fs.readdirSync(current, { withFileTypes: true })) {
+      const fullPath = path.join(current, entry.name);
+      if (entry.isDirectory()) walk(fullPath);
+      else if (entry.isFile() && entry.name.endsWith('.html')) htmlFiles.push(fullPath);
+    }
+  };
+  walk(path.join(root, directory));
+}
+for (const file of htmlFiles) {
+  const content = fs.readFileSync(file, 'utf8');
+  const ids = new Set([...content.matchAll(/\sid=["']([^"']+)["']/gi)].map(match => match[1]));
+  for (const match of content.matchAll(/href=["']([^"']+)["']/gi)) {
+    const href = match[1].replace(/&amp;/g, '&');
+    if (/^(?:https?:|mailto:|tel:|data:|javascript:)/i.test(href)) continue;
+    const [rawPath, rawFragment] = href.split('#', 2);
+    const cleanTarget = rawPath.split('?', 1)[0];
+    let resolved = file;
+    if (cleanTarget) {
+      let decoded = cleanTarget;
+      try { decoded = decodeURIComponent(cleanTarget); } catch {}
+      resolved = path.resolve(path.dirname(file), decoded);
+      if (!fs.existsSync(resolved)) {
+        brokenLinks.push(`${path.relative(root, file)}: HTML link -> ${href}`);
+        continue;
+      }
+    }
+    if (rawFragment) {
+      let fragment = rawFragment;
+      try { fragment = decodeURIComponent(fragment); } catch {}
+      let targetIds = ids;
+      if (resolved !== file && /\.html?$/i.test(resolved) && fs.existsSync(resolved)) {
+        const targetContent = fs.readFileSync(resolved, 'utf8');
+        targetIds = new Set([...targetContent.matchAll(/\sid=["']([^"']+)["']/gi)].map(item => item[1]));
+      }
+      if (!targetIds.has(fragment)) brokenLinks.push(`${path.relative(root, file)}: HTML fragment -> ${href}`);
+    }
+  }
+}
+if (brokenLinks.length > 0) {
+  console.error('Project check failed. Broken local documentation links or anchors:');
+  for (const link of brokenLinks) console.error(`  - ${link}`);
+  process.exit(1);
+}
+
 console.log(`Project check passed: ${sourceFiles.length} JavaScript files, ${markdownFiles.length} Markdown files, local links, and release metadata.`);

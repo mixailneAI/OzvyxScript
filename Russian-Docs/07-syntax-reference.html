@@ -1,0 +1,694 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090f1d">
+  <meta name="description" content="Справочник по синтаксису Содержание Исходный файл Комментарии Идентификаторы Литералы Переменные Операторы Условия Функции Циклы Списки Словари Записи Варианты Switch Maybe и Outcome Модули и импорты Ключевые слова Приор">
+  <meta property="og:title" content="Справочник по синтаксису — OzvyxScript">
+  <meta property="og:description" content="Справочник по синтаксису Содержание Исходный файл Комментарии Идентификаторы Литералы Переменные Операторы Условия Функции Циклы Списки Словари Записи Варианты Switch Maybe и Outcome Модули и импорты Ключевые слова Приор">
+  <meta property="og:type" content="article">
+  <title>Справочник по синтаксису — OzvyxScript Docs</title>
+  <link rel="icon" href="../site/assets/brand.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../site/assets/styles.css">
+</head>
+<body data-site-root="../" data-page-id="russian-docs/07-syntax-reference" data-lang="ru">
+  <div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
+  <header class="topbar">
+    <a class="brand" href="../index.html" aria-label="OzvyxScript home">
+      <span class="brand-mark">O<span>.</span></span><span class="brand-word">Ozvyx<span>Script</span></span>
+    </a>
+    <div class="topbar-center"><span class="topbar-context">Руководство</span><span class="release-pill">v1.0.0 <i></i> Release</span></div>
+    <div class="topbar-actions">
+      <label class="global-search"><span class="search-icon">⌕</span><input type="search" id="doc-search" placeholder="Поиск по документации…" autocomplete="off"><kbd>Ctrl K</kbd></label>
+      <div id="search-results" class="search-results" hidden></div>
+      <a class="top-link language-switch" href="../English-Docs/07-syntax-reference.html">English</a>
+      <button class="icon-button" id="theme-toggle" type="button" aria-label="Переключить тему" title="Переключить тему">◐</button>
+      <button class="icon-button mobile-menu-button" id="mobile-menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false">☰</button>
+    </div>
+  </header>
+  <div class="mobile-scrim" id="mobile-scrim"></div>
+  <div class="docs-layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-heading"><span>НАВИГАЦИЯ</span><span class="sidebar-version">01 / 1.0.0</span></div>
+      <nav class="side-nav" aria-label="Documentation navigation"><div class="nav-group"><div class="nav-group-title">Руководство</div><div class="nav-items"><a class="nav-link" href="../Russian-Docs/01-overview.html" data-page-link="russian-docs/01-overview"><span class="nav-link-text">Обзор OzvyxScript</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/02-installation.html" data-page-link="russian-docs/02-installation"><span class="nav-link-text">Установка и настройка</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/03-quickstart.html" data-page-link="russian-docs/03-quickstart"><span class="nav-link-text">Быстрый старт</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/04-practices.html" data-page-link="russian-docs/04-practices"><span class="nav-link-text">Практические приёмы</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/05-language.html" data-page-link="russian-docs/05-language"><span class="nav-link-text">Язык и синтаксис</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/06-cli.html" data-page-link="russian-docs/06-cli"><span class="nav-link-text">CLI и командная строка</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link is-active" href="../Russian-Docs/07-syntax-reference.html" data-page-link="russian-docs/07-syntax-reference"><span class="nav-link-text">Справочник по синтаксису</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/08-standard-library.html" data-page-link="russian-docs/08-standard-library"><span class="nav-link-text">Стандартная библиотека</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/09-errors.html" data-page-link="russian-docs/09-errors"><span class="nav-link-text">Руководство по ошибкам и диагностике</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/10-architecture.html" data-page-link="russian-docs/10-architecture"><span class="nav-link-text">Архитектура интерпретатора</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/11-extending.html" data-page-link="russian-docs/11-extending"><span class="nav-link-text">Руководство по расширению и встраиванию</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/12-faq.html" data-page-link="russian-docs/12-faq"><span class="nav-link-text">Часто задаваемые вопросы</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/13-changelog.html" data-page-link="russian-docs/13-changelog"><span class="nav-link-text">История изменений</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/14-migration.html" data-page-link="russian-docs/14-migration"><span class="nav-link-text">Руководство по миграции</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a></div></div><div class="nav-group"><div class="nav-group-title">Спецификация языка</div><div class="nav-items"><a class="nav-link" href="../spec/OzvyxScript-Language-Specification-1.0.0-RU.html" data-page-link="spec/ozvyxscript-language-specification-1.0.0-ru"><span class="nav-link-text">OzvyxScript Language Specification 1.0.0</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../spec/README.html" data-page-link="spec/readme"><span class="nav-link-text">OzvyxScript 1.0.0 Language Specification</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a></div></div><div class="nav-group"><div class="nav-group-title">Архитектура и разработка</div><div class="nav-items"><a class="nav-link" href="../architecture/ADR-0001-0012-RU.html" data-page-link="architecture/adr-0001-0012-ru"><span class="nav-link-text">Architecture Decision Records — OzvyxScript 1.0.0 → Release</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../architecture/COMPATIBILITY-STRATEGY-1.0.0-RU.html" data-page-link="architecture/compatibility-strategy-1.0.0-ru"><span class="nav-link-text">OzvyxScript — Compatibility Strategy 1.0.0</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../architecture/REGRESSION-BASELINE-1.0.0-RU.html" data-page-link="architecture/regression-baseline-1.0.0-ru"><span class="nav-link-text">OzvyxScript 1.0.0 — Regression Baseline и Release QA Plan</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../architecture/RELEASE-DECISIONS-1.0.0.html" data-page-link="architecture/release-decisions-1.0.0"><span class="nav-link-text">OzvyxScript 1.0.0 Release — принятые архитектурные решения</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a></div></div><div class="nav-group"><div class="nav-group-title">О проекте</div><div class="nav-items"><a class="nav-link" href="../BREAKING-CHANGES.html" data-page-link="breaking-changes"><span class="nav-link-text">OzvyxScript 1.0.0 Beta → Release compatibility notes</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../CHANGELOG.html" data-page-link="changelog"><span class="nav-link-text">Changelog</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../CONTRIBUTING.html" data-page-link="contributing"><span class="nav-link-text">Contributing to OzvyxScript</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../README.html" data-page-link="readme"><span class="nav-link-text">OzvyxScript</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../RELEASE-MANIFEST.html" data-page-link="release-manifest"><span class="nav-link-text">OzvyxScript 1.0.0 Release — Build Manifest</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../SECURITY.html" data-page-link="security"><span class="nav-link-text">Security Policy</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a></div></div></nav>
+      <div class="sidebar-bottom"><a href="../README.html">О проекте</a><a href="https://github.com/mixailneAI/OzvyxScript" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+    </aside>
+    <main class="article-main" id="main-content">
+      <div class="article-toolbar">
+        <a class="back-home" href="../index.html">← На главную</a>
+        <div class="article-tools"><span class="reading-time">◷ 12 мин. чтения</span><button class="text-button" type="button" id="print-page">Печать</button></div>
+      </div>
+      <div class="article-heading-meta"><span class="article-category">Руководство</span><span class="meta-dot">·</span><span>Русский</span><span class="meta-dot">·</span><span>OzvyxScript 1.0.0</span></div>
+      <div class="article-actions"><a class="download-button" href="../Russian-Docs/07-syntax-reference.md" download>↓ <span>Скачать Markdown</span></a><span class="source-note">Исходный файл сохранён отдельно</span></div>
+      <details class="mobile-toc" id="mobile-toc"><summary>На этой странице</summary><nav id="mobile-toc-list"></nav></details>
+      <article class="prose" id="article"><h1 id="справочник-по-синтаксису">Справочник по синтаксису</h1>
+<h2 id="содержание">Содержание</h2>
+<ul>
+<li><a href="#%D0%B8%D1%81%D1%85%D0%BE%D0%B4%D0%BD%D1%8B%D0%B9-%D1%84%D0%B0%D0%B9%D0%BB">Исходный файл</a></li>
+<li><a href="#%D0%BA%D0%BE%D0%BC%D0%BC%D0%B5%D0%BD%D1%82%D0%B0%D1%80%D0%B8%D0%B8">Комментарии</a></li>
+<li><a href="#%D0%B8%D0%B4%D0%B5%D0%BD%D1%82%D0%B8%D1%84%D0%B8%D0%BA%D0%B0%D1%82%D0%BE%D1%80%D1%8B">Идентификаторы</a></li>
+<li><a href="#%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D0%BB%D1%8B">Литералы</a></li>
+<li><a href="#%D0%BF%D0%B5%D1%80%D0%B5%D0%BC%D0%B5%D0%BD%D0%BD%D1%8B%D0%B5">Переменные</a></li>
+<li><a href="#%D0%BE%D0%BF%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80%D1%8B">Операторы</a></li>
+<li><a href="#%D1%83%D1%81%D0%BB%D0%BE%D0%B2%D0%B8%D1%8F">Условия</a></li>
+<li><a href="#%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8">Функции</a></li>
+<li><a href="#%D1%86%D0%B8%D0%BA%D0%BB%D1%8B">Циклы</a></li>
+<li><a href="#%D1%81%D0%BF%D0%B8%D1%81%D0%BA%D0%B8">Списки</a></li>
+<li><a href="#%D1%81%D0%BB%D0%BE%D0%B2%D0%B0%D1%80%D0%B8">Словари</a></li>
+<li><a href="#%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B8">Записи</a></li>
+<li><a href="#%D0%B2%D0%B0%D1%80%D0%B8%D0%B0%D0%BD%D1%82%D1%8B">Варианты</a></li>
+<li><a href="#switch">Switch</a></li>
+<li><a href="#maybe-%D0%B8-outcome">Maybe и Outcome</a></li>
+<li><a href="#%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D0%B8-%D0%B8-%D0%B8%D0%BC%D0%BF%D0%BE%D1%80%D1%82%D1%8B">Модули и импорты</a></li>
+<li><a href="#%D0%BA%D0%BB%D1%8E%D1%87%D0%B5%D0%B2%D1%8B%D0%B5-%D1%81%D0%BB%D0%BE%D0%B2%D0%B0">Ключевые слова</a></li>
+<li><a href="#%D0%BF%D1%80%D0%B8%D0%BE%D1%80%D0%B8%D1%82%D0%B5%D1%82-%D0%BE%D0%BF%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80%D0%BE%D0%B2">Приоритет операторов</a></li>
+<li><a href="#%D1%82%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D0%B0-%D1%81%D0%B8%D0%BD%D1%82%D0%B0%D0%BA%D1%81%D0%B8%D1%81%D0%B0">Таблица синтаксиса</a></li>
+<li><a href="#%D1%80%D0%B5%D0%B7%D1%8E%D0%BC%D0%B5">Резюме</a></li>
+</ul>
+<p><a href="../English-Docs/07-syntax-reference.html">English version</a> · <a href="../README.html">README проекта</a></p>
+<p>Этот документ является полным справочником по синтаксису языка OzvyxScript. В отличие от обзора и руководства по быстрому старту, здесь собраны все конструкции языка в одном месте с формальными правилами и примерами использования.</p>
+<h2 id="исходный-файл">Исходный файл</h2>
+<p>Программа на OzvyxScript хранится в текстовом файле с расширением <code>.ozvx</code> в кодировке UTF-8. Исполнение начинается с первой строки файла и продолжается вниз до конца файла или до явного прерывания.</p>
+<p>Пустые строки и лишние пробелы игнорируются интерпретатором и служат только для визуального оформления.</p>
+<h2 id="комментарии">Комментарии</h2>
+<p>Комментарии позволяют оставлять пояснения в коде, которые не влияют на выполнение.</p>
+<h3 id="однострочный-комментарий">Однострочный комментарий</h3>
+<p>Начинается с символа <code>#</code> и продолжается до конца строки.</p>
+<pre><code class="language-ozvx"># Это комментарий
+let value = 1  # Комментарий после кода
+</code></pre>
+<h3 id="многострочный-комментарий">Многострочный комментарий</h3>
+<p>Начинается с <code>##</code> и используется для документирования функций и модулей.</p>
+<pre><code class="language-ozvx">## Вычисляет сумму двух чисел.
+## Возвращает результат сложения.
+fn add(a, b) {
+  return a + b
+}
+</code></pre>
+<p>Комментарии должны объяснять причину решения, а не дублировать код. Хороший комментарий отвечает на вопрос «почему сделано так».</p>
+<h2 id="идентификаторы">Идентификаторы</h2>
+<p>Идентификатор — это имя переменной, функции или другой сущности.</p>
+<h3 id="правила-именования">Правила именования</h3>
+<ul>
+<li>Имя должно начинаться с буквы или символа подчеркивания.</li>
+<li>Дальше могут идти буквы, цифры и символы подчеркивания.</li>
+<li>Регистр имеет значение: <code>name</code> и <code>Name</code> — разные имена.</li>
+<li>Ключевые слова языка не могут использоваться как идентификаторы.</li>
+</ul>
+<h3 id="правильные-имена">Правильные имена</h3>
+<pre><code class="language-ozvx">let value = 1
+let user_name = &quot;Ozvyx&quot;
+let counter2 = 10
+let _private = true
+</code></pre>
+<h3 id="неправильные-имена">Неправильные имена</h3>
+<pre><code class="language-ozvx">let 2value = 1        # начинается с цифры
+let user-name = &quot;x&quot;   # содержит дефис
+let let = 1           # ключевое слово
+</code></pre>
+<h3 id="соглашения-об-именах">Соглашения об именах</h3>
+<ul>
+<li><code>snake_case</code> — для переменных и функций: <code>user_name</code>, <code>calculate_total</code></li>
+<li><code>PascalCase</code> — для типов и записей: <code>User</code>, <code>HttpRequest</code></li>
+<li><code>UPPER_CASE</code> — для констант: <code>MAX_SIZE</code>, <code>DEFAULT_PORT</code></li>
+<li><code>_prefix</code> — для приватных сущностей: <code>_internal_helper</code></li>
+</ul>
+<p>Идентификаторы версии 1.0.0 состоят только из ASCII-букв <code>A-Z</code>/<code>a-z</code>, цифр <code>0-9</code> и <code>_</code>; первый символ — буква или <code>_</code>. Кириллица и другие Unicode-буквы разрешены в строках, но не в именах. Регистр значим.</p>
+<h2 id="литералы">Литералы</h2>
+<p>Литерал — это запись значения непосредственно в коде.</p>
+<h3 id="целые-числа">Целые числа</h3>
+<pre><code class="language-ozvx">let count = 10
+let negative = -5
+let zero = 0
+let big = 1000000
+</code></pre>
+<h3 id="дробные-числа">Дробные числа</h3>
+<pre><code class="language-ozvx">let price = 19.99
+let ratio = 0.5
+let tiny = 0.001
+</code></pre>
+<p>Все числовые значения хранятся как JavaScript <code>number</code>. Поэтому <code>Int</code> проверяет целочисленность значения, а <code>Float</code> принимает любое число, в том числе целое. Например, <code>float(42)</code> возвращает числовое значение <code>42</code>; отдельного формата печати с обязательной десятичной частью нет.</p>
+<h3 id="строки">Строки</h3>
+<p>Строки заключаются в двойные кавычки. Поддерживаются только <code>\n</code>, <code>\t</code>, <code>\&quot;</code> и <code>\\</code>. Неизвестная или незавершённая escape-последовательность вызывает ошибку. Чтобы сохранить буквальные символы <code>\q</code>, используйте <code>\\q</code>. Физический перевод строки внутри строки текущий Lexer допускает, но для переносимого кода используйте <code>\n</code>.</p>
+<pre><code class="language-ozvx">let name = &quot;Ozvyx&quot;
+let message = &quot;Hello, world!&quot;
+let newline = &quot;line1\nline2&quot;
+let tab = &quot;col1\tcol2&quot;
+let quote = &quot;He said \&quot;hi\&quot;&quot;
+</code></pre>
+<h3 id="логические-значения">Логические значения</h3>
+<pre><code class="language-ozvx">let enabled = true
+let finished = false
+</code></pre>
+<h3 id="пустое-значение">Пустое значение</h3>
+<p>Для обозначения отсутствия значения используется специальное ключевое слово <code>null</code>.</p>
+<pre><code class="language-ozvx">let nothing = null
+</code></pre>
+<h2 id="переменные">Переменные</h2>
+<p>Переменные хранят значения и позволяют обращаться к ним по имени.</p>
+<h3 id="объявление-через-let">Объявление через let</h3>
+<p>Переменная, объявленная через <code>let</code>, может быть изменена после создания.</p>
+<pre><code class="language-ozvx">let count = 0
+count = 1
+count = count + 1
+</code></pre>
+<h3 id="объявление-через-const">Объявление через const</h3>
+<p>Переменная, объявленная через <code>const</code>, не может быть переназначена после создания.</p>
+<pre><code class="language-ozvx">const VERSION = 1
+const APP_NAME = &quot;OzvyxScript&quot;
+</code></pre>
+<p>Попытка переназначить <code>const</code> приведёт к ошибке выполнения. Повторное объявление уже существующего имени в той же области видимости также запрещено: используйте обычное присваивание <code>name = value</code>. Вложенный блок может объявить собственное имя с таким же названием, не меняя внешнюю переменную.</p>
+<h3 id="область-видимости-переменных">Область видимости переменных</h3>
+<p>Переменная, объявленная в блоке, существует только внутри этого блока.</p>
+<pre><code class="language-ozvx">let outer = 1
+
+if outer &gt; 0 {
+  let inner = 2
+  print(inner)
+}
+
+# print(inner)  # ошибка: inner не существует
+</code></pre>
+<h2 id="операторы">Операторы</h2>
+<h3 id="арифметические-операторы">Арифметические операторы</h3>
+<pre><code class="language-ozvx">let a = 10
+let b = 3
+
+print(a + b)   # 13, сложение
+print(a - b)   # 7, вычитание
+print(a * b)   # 30, умножение
+print(a / b)   # 3.333..., деление
+print(a % b)   # 1, остаток от деления
+</code></pre>
+<h3 id="операторы-сравнения">Операторы сравнения</h3>
+<p>Возвращают логическое значение <code>true</code> или <code>false</code>.</p>
+<pre><code class="language-ozvx">let x = 5
+
+print(x == 5)   # true, равно
+print(x != 5)   # false, не равно
+print(x &gt; 3)    # true, больше
+print(x &lt; 3)    # false, меньше
+print(x &gt;= 5)   # true, больше или равно
+print(x &lt;= 5)   # true, меньше или равно
+</code></pre>
+<h3 id="логические-операторы">Логические операторы</h3>
+<pre><code class="language-ozvx">let a = true
+let b = false
+
+print(a &amp;&amp; b)   # false, логическое И
+print(a || b)   # true, логическое ИЛИ
+print(!a)       # false, логическое НЕ
+</code></pre>
+<h3 id="операторы-присваивания">Операторы присваивания</h3>
+<pre><code class="language-ozvx">let value = 10
+
+value += 5    # value = 15
+value -= 3    # value = 12
+value *= 2    # value = 24
+value /= 4    # value = 6
+value %= 4    # value = 2
+</code></pre>
+<h3 id="строковый-оператор">Строковый оператор</h3>
+<p>Оператор <code>+</code> складывает два числа или соединяет строку с другой строкой/числом. Операторы <code>-</code>, <code>*</code>, <code>/</code> и <code>%</code> требуют два числовых операнда. Операторы порядка (<code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>&gt;=</code>) сравнивают два числа или две строки; неподходящие сочетания типов вызывают ошибку времени выполнения.</p>
+<pre><code class="language-ozvx">let first = &quot;Hello&quot;
+let second = &quot;World&quot;
+let message = first + &quot;, &quot; + second + &quot;!&quot;
+
+print(message)  # Hello, World!
+</code></pre>
+<p>При соединении строки с числом число автоматически приводится к строке.</p>
+<pre><code class="language-ozvx">let name = &quot;Ozvyx&quot;
+let version = 2
+let label = name + &quot; v&quot; + version
+
+print(label)  # Ozvyx v2
+</code></pre>
+<h2 id="условия">Условия</h2>
+<p>Условия позволяют выбирать ветвь выполнения в зависимости от результата проверки.</p>
+<h3 id="простое-условие">Простое условие</h3>
+<pre><code class="language-ozvx">let value = 10
+
+if value &gt; 5 {
+  print(&quot;big&quot;)
+}
+</code></pre>
+<h3 id="условие-с-else">Условие с else</h3>
+<pre><code class="language-ozvx">let value = 3
+
+if value &gt; 5 {
+  print(&quot;big&quot;)
+} else {
+  print(&quot;small&quot;)
+}
+</code></pre>
+<h3 id="условие-с-else-if">Условие с else if</h3>
+<pre><code class="language-ozvx">let score = 75
+
+if score &gt; 90 {
+  print(&quot;expert&quot;)
+} else if score &gt; 60 {
+  print(&quot;normal&quot;)
+} else {
+  print(&quot;basic&quot;)
+}
+</code></pre>
+<h3 id="вложенные-условия">Вложенные условия</h3>
+<p>Условия могут вкладываться друг в друга.</p>
+<pre><code class="language-ozvx">let value = 10
+let active = true
+
+if value &gt; 5 {
+  if active {
+    print(&quot;active and big&quot;)
+  } else {
+    print(&quot;inactive but big&quot;)
+  }
+}
+</code></pre>
+<h2 id="функции">Функции</h2>
+<p>Функции объединяют набор действий под одним именем.</p>
+<h3 id="объявление-функции">Объявление функции</h3>
+<pre><code class="language-ozvx">fn name(argument1, argument2) {
+  # тело функции
+  return value
+}
+</code></pre>
+<h3 id="простая-функция">Простая функция</h3>
+<pre><code class="language-ozvx">fn add(a, b) {
+  return a + b
+}
+
+print(add(2, 3))  # 5
+</code></pre>
+<h3 id="функция-без-возврата">Функция без возврата</h3>
+<p>Функция может не возвращать значение, а выполнять действие.</p>
+<pre><code class="language-ozvx">fn announce(message) {
+  print(message)
+}
+
+announce(&quot;Hello&quot;)
+</code></pre>
+<h3 id="функция-с-несколькими-возвратами">Функция с несколькими возвратами</h3>
+<p><code>return</code> прерывает выполнение функции и возвращает значение.</p>
+<pre><code class="language-ozvx">fn describe(value) {
+  if value &gt; 10 {
+    return &quot;big&quot;
+  }
+
+  if value &gt; 0 {
+    return &quot;small&quot;
+  }
+
+  return &quot;zero or negative&quot;
+}
+</code></pre>
+<h3 id="рекурсия">Рекурсия</h3>
+<p>Функция может вызывать саму себя.</p>
+<pre><code class="language-ozvx">fn factorial(n) {
+  if n &lt;= 1 {
+    return 1
+  }
+
+  return n * factorial(n - 1)
+}
+
+print(factorial(5))  # 120
+</code></pre>
+<h3 id="значения-аргументов-по-умолчанию">Значения аргументов по умолчанию</h3>
+<p>Аргументы могут иметь значения по умолчанию. Функции в версии 1.0 объявляются по имени; анонимные функциональные выражения не поддерживаются. Значения по умолчанию применяются к позиционным параметрам слева направо. Обязательный параметр после параметра со значением по умолчанию всё равно должен быть передан; поэтому рекомендуется размещать обязательные параметры перед необязательными.</p>
+<pre><code class="language-ozvx">fn greet(name = &quot;stranger&quot;) {
+  return &quot;Hello, &quot; + name
+}
+
+print(greet())         # Hello, stranger
+print(greet(&quot;Ozvyx&quot;))  # Hello, Ozvyx
+</code></pre>
+<h2 id="циклы">Циклы</h2>
+<p>Циклы позволяют повторять действия несколько раз.</p>
+<h3 id="цикл-until">Цикл until</h3>
+<p>Выполняет тело, пока условие не станет истинным.</p>
+<pre><code class="language-ozvx">let i = 0
+
+until i &gt;= 5 {
+  print(i)
+  i += 1
+}
+</code></pre>
+<p>Вывод:</p>
+<pre><code>0
+1
+2
+3
+4
+</code></pre>
+<h3 id="цикл-for">Цикл for</h3>
+<p>Перебирает элементы коллекции.</p>
+<pre><code class="language-ozvx">let items = [&quot;a&quot;, &quot;b&quot;, &quot;c&quot;]
+
+for item in items {
+  print(item)
+}
+</code></pre>
+<h3 id="цикл-repeat">Цикл repeat</h3>
+<p>Повторяет тело заданное число раз.</p>
+<pre><code class="language-ozvx">repeat 3 {
+  print(&quot;again&quot;)
+}
+</code></pre>
+<h3 id="бесконечный-цикл">Бесконечный цикл</h3>
+<p><code>repeat</code> без числа создаёт бесконечный цикл. Для выхода используется <code>break</code>.</p>
+<pre><code class="language-ozvx">let counter = 0
+
+repeat {
+  counter += 1
+
+  if counter &gt;= 5 {
+    break
+  }
+}
+</code></pre>
+<h3 id="break-и-continue">break и continue</h3>
+<p><code>break</code> прерывает цикл, <code>continue</code> переходит к следующей итерации.</p>
+<pre><code class="language-ozvx">for i in [1, 2, 3, 4, 5] {
+  if i == 3 {
+    continue
+  }
+
+  if i == 5 {
+    break
+  }
+
+  print(i)
+}
+</code></pre>
+<p>Вывод:</p>
+<pre><code>1
+2
+4
+</code></pre>
+<h2 id="списки">Списки</h2>
+<p>Список — это упорядоченная коллекция элементов.</p>
+<h3 id="создание-списка">Создание списка</h3>
+<pre><code class="language-ozvx">let empty = []
+let numbers = [1, 2, 3]
+let mixed = [1, &quot;two&quot;, true]
+</code></pre>
+<h3 id="доступ-по-индексу">Доступ по индексу</h3>
+<p>Индексы начинаются с нуля.</p>
+<pre><code class="language-ozvx">let items = [&quot;a&quot;, &quot;b&quot;, &quot;c&quot;]
+
+print(items[0])  # a
+print(items[1])  # b
+print(items[2])  # c
+</code></pre>
+<h3 id="изменение-элемента">Изменение элемента</h3>
+<pre><code class="language-ozvx">let items = [1, 2, 3]
+items[1] = 20
+
+print(items)  # [1, 20, 3]
+</code></pre>
+<h3 id="длина-списка">Длина списка</h3>
+<pre><code class="language-ozvx">let items = [1, 2, 3]
+print(items.length)  # 3
+</code></pre>
+<h3 id="добавление-элементов">Добавление элементов</h3>
+<pre><code class="language-ozvx">let items = [1, 2]
+
+items.push(3)
+items.push(4)
+
+print(items)  # [1, 2, 3, 4]
+</code></pre>
+<h3 id="удаление-элементов">Удаление элементов</h3>
+<pre><code class="language-ozvx">let items = [1, 2, 3, 4]
+
+items.pop()         # удаляет последний; для пустого списка возвращает null
+items.remove_at(0)  # удаляет по индексу
+
+print(items)  # [2, 3]
+</code></pre>
+<h2 id="словари">Словари</h2>
+<p>Словарь хранит пары «ключ-значение».</p>
+<h3 id="создание-словаря">Создание словаря</h3>
+<pre><code class="language-ozvx">let empty = {}
+let user = {
+  &quot;name&quot;: &quot;Ozvyx&quot;,
+  &quot;age&quot;: 1
+}
+</code></pre>
+<h3 id="доступ-по-ключу">Доступ по ключу</h3>
+<pre><code class="language-ozvx">let user = {
+  &quot;name&quot;: &quot;Ozvyx&quot;,
+  &quot;role&quot;: &quot;script&quot;
+}
+
+print(user[&quot;name&quot;])  # Ozvyx
+</code></pre>
+<h3 id="изменение-значения">Изменение значения</h3>
+<pre><code class="language-ozvx">let user = { &quot;name&quot;: &quot;Ozvyx&quot; }
+user[&quot;name&quot;] = &quot;OzvyxScript&quot;
+
+print(user[&quot;name&quot;])  # OzvyxScript
+</code></pre>
+<h3 id="добавление-новой-пары">Добавление новой пары</h3>
+<pre><code class="language-ozvx">let user = { &quot;name&quot;: &quot;Ozvyx&quot; }
+user[&quot;version&quot;] = 1
+
+print(user)  # { &quot;name&quot;: &quot;Ozvyx&quot;, &quot;version&quot;: 1 }
+</code></pre>
+<h3 id="проверка-наличия-ключа">Проверка наличия ключа</h3>
+<pre><code class="language-ozvx">let user = { &quot;name&quot;: &quot;Ozvyx&quot; }
+
+print(user.has(&quot;name&quot;))   # true
+print(user.has(&quot;email&quot;))  # false
+</code></pre>
+<h2 id="записи">Записи</h2>
+<p>Запись — это структура с именованными полями фиксированного набора.</p>
+<h3 id="объявление-записи">Объявление записи</h3>
+<pre><code class="language-ozvx">record User {
+  name: Text,
+  age: Int
+}
+</code></pre>
+<h3 id="создание-экземпляра">Создание экземпляра</h3>
+<pre><code class="language-ozvx">let user = User { name: &quot;Ozvyx&quot;, age: 1 }
+
+print(user.name)  # Ozvyx
+print(user.age)   # 1
+</code></pre>
+<h3 id="неизменяемость-полей">Неизменяемость полей</h3>
+<p>Поля записи нельзя изменить после создания. Для нового состояния создаётся новая запись.</p>
+<pre><code class="language-ozvx">let user = User { name: &quot;Ozvyx&quot;, age: 1 }
+let older = User { name: user.name, age: user.age + 1 }
+</code></pre>
+<h2 id="варианты">Варианты</h2>
+<p>Вариант описывает значение, которое может принимать одну из нескольких форм.</p>
+<h3 id="объявление-варианта">Объявление варианта</h3>
+<pre><code class="language-ozvx">choice Shape {
+  Circle(Float),
+  Square(Float),
+  Rectangle(Float, Float)
+}
+</code></pre>
+<h3 id="создание-значения">Создание значения</h3>
+<p>Каноническая форма квалифицирует вариант именем типа:</p>
+<pre><code class="language-ozvx">let circle = Shape.Circle(5.0)
+let square = Shape.Square(3.0)
+let rect = Shape.Rectangle(4.0, 6.0)
+</code></pre>
+<p>Краткая форма (<code>Circle(5.0)</code>) сохранена для совместимости, когда имя варианта не конфликтует с другим binding. При одинаковых именах вариантов в разных Choice всегда используйте квалифицированную форму.</p>
+<h3 id="разбор-через-switch">Разбор через switch</h3>
+<pre><code class="language-ozvx">fn area(shape) {
+  switch shape {
+    on Shape.Circle(r) {
+      return 3.14159 * r * r
+    }
+    on Shape.Square(s) {
+      return s * s
+    }
+    on Shape.Rectangle(w, h) {
+      return w * h
+    }
+  }
+}
+</code></pre>
+<h2 id="switch">Switch</h2>
+<p>Конструкция <code>switch</code> выбирает ветвь в зависимости от значения.</p>
+<h3 id="базовый-синтаксис">Базовый синтаксис</h3>
+<pre><code class="language-ozvx">switch value {
+  on &quot;a&quot; {
+    print(&quot;got a&quot;)
+  }
+  on &quot;b&quot; {
+    print(&quot;got b&quot;)
+  }
+  else {
+    print(&quot;something else&quot;)
+  }
+}
+</code></pre>
+<h3 id="ветвь-else">Ветвь else</h3>
+<p>Ветвь <code>else</code> выполняется, если ни одно из условий <code>on</code> не подошло.</p>
+<pre><code class="language-ozvx">switch status {
+  on &quot;ok&quot; {
+    print(&quot;success&quot;)
+  }
+  else {
+    print(&quot;failure&quot;)
+  }
+}
+</code></pre>
+<h2 id="maybe-и-outcome">Maybe и Outcome</h2>
+<p>Специальные типы для работы с отсутствующими значениями и результатами операций.</p>
+<h3 id="maybe">Maybe</h3>
+<p>Представляет значение, которое может отсутствовать.</p>
+<pre><code class="language-ozvx">let present = some(42)
+let absent = none
+
+switch present {
+  on some(value) {
+    print(value)
+  }
+  on none {
+    print(&quot;nothing&quot;)
+  }
+}
+</code></pre>
+<h3 id="outcome">Outcome</h3>
+<p>Представляет результат, который может быть успешным или содержать ошибку.</p>
+<pre><code class="language-ozvx">fn divide(a, b) {
+  if b == 0 {
+    return fail(&quot;division by zero&quot;)
+  }
+
+  return ok(a / b)
+}
+
+switch divide(10, 0) {
+  on ok(value) {
+    print(value)
+  }
+  on fail(message) {
+    print(&quot;error: &quot; + message)
+  }
+}
+</code></pre>
+<h2 id="модули-и-импорты">Модули и импорты</h2>
+<h3 id="экспорт">Экспорт</h3>
+<p>Чтобы сущность была доступна из других модулей, используется <code>export</code>.</p>
+<pre><code class="language-ozvx">export fn public_function() {
+  return &quot;public&quot;
+}
+
+fn private_function() {
+  return &quot;private&quot;
+}
+</code></pre>
+<h3 id="импорт">Импорт</h3>
+<pre><code class="language-ozvx">import helpers
+import { public_function } from &quot;./helpers.ozvx&quot;
+</code></pre>
+<h2 id="ключевые-слова">Ключевые слова</h2>
+<p>Полный список зарезервированных слов языка:</p>
+<pre><code>let, const, fn, if, else, switch, on, until, for, repeat,
+break, continue, return, import, export, record, choice,
+true, false, null, some, none, ok, fail
+</code></pre>
+<p>Эти слова не могут использоваться как идентификаторы.</p>
+<h2 id="приоритет-операторов">Приоритет операторов</h2>
+<p>Операторы выполняются в следующем порядке (от высшего к низшему):</p>
+<ol>
+<li>Вызов функции <code>f(x)</code>, индексация <code>a[i]</code>, доступ к полю <code>a.b</code></li>
+<li>Унарные операторы <code>!</code>, <code>-</code></li>
+<li>Умножение, деление, остаток <code>*</code>, <code>/</code>, <code>%</code></li>
+<li>Сложение, вычитание <code>+</code>, <code>-</code></li>
+<li>Сравнение <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code></li>
+<li>Равенство <code>==</code>, <code>!=</code></li>
+<li>Логическое И <code>&amp;&amp;</code></li>
+<li>Логическое ИЛИ <code>||</code></li>
+<li>Присваивание <code>=</code>, <code>+=</code>, <code>-=</code>, <code>*=</code>, <code>/=</code></li>
+</ol>
+<p>Для изменения приоритета используются круглые скобки.</p>
+<pre><code class="language-ozvx">let result = (2 + 3) * 4  # 20
+</code></pre>
+<h2 id="таблица-синтаксиса">Таблица синтаксиса</h2>
+<table>
+<thead>
+<tr>
+  <th>Конструкция</th>
+  <th>Пример</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Переменная</td>
+  <td><code>let x = 1</code></td>
+</tr>
+<tr>
+  <td>Константа</td>
+  <td><code>const PI = 3.14</code></td>
+</tr>
+<tr>
+  <td>Функция</td>
+  <td><code>fn add(a, b) { return a + b }</code></td>
+</tr>
+<tr>
+  <td>Условие</td>
+  <td><code>if x &gt; 0 { ... } else { ... }</code></td>
+</tr>
+<tr>
+  <td>Switch</td>
+  <td><code>switch v { on 1 { ... } else { ... } }</code></td>
+</tr>
+<tr>
+  <td>Until</td>
+  <td><code>until x &gt; 10 { x += 1 }</code></td>
+</tr>
+<tr>
+  <td>For</td>
+  <td><code>for item in list { ... }</code></td>
+</tr>
+<tr>
+  <td>Repeat</td>
+  <td><code>repeat 5 { ... }</code></td>
+</tr>
+<tr>
+  <td>Список</td>
+  <td><code>[1, 2, 3]</code></td>
+</tr>
+<tr>
+  <td>Словарь</td>
+  <td><code>{ &quot;a&quot;: 1 }</code></td>
+</tr>
+<tr>
+  <td>Запись</td>
+  <td><code>record User { name: Text }</code></td>
+</tr>
+<tr>
+  <td>Вариант</td>
+  <td><code>choice Shape { Circle(Float) }</code></td>
+</tr>
+<tr>
+  <td>Maybe</td>
+  <td><code>some(42)</code>, <code>none</code></td>
+</tr>
+<tr>
+  <td>Outcome</td>
+  <td><code>ok(value)</code>, <code>fail(message)</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="резюме">Резюме</h2>
+<p>Этот справочник содержит все конструкции языка OzvyxScript. При написании скриптов используйте его как основной источник информации о допустимом синтаксисе. Если конструкция не описана здесь, она не поддерживается текущей версией языка.</p>
+<h2 id="связанные-документы">Связанные документы</h2>
+<p><a href="05-language.html">Язык и синтаксис</a> · <a href="08-standard-library.html">Стандартная библиотека</a> · <a href="09-errors.html">Ошибки и диагностика</a></p>
+</article>
+      <nav class="article-pager" aria-label="Document navigation"><a class="pager-card" href="../Russian-Docs/06-cli.html"><span>Предыдущий раздел</span><strong>← CLI и командная строка</strong></a><a class="pager-card next" href="../Russian-Docs/08-standard-library.html"><span>Следующий раздел</span><strong>Стандартная библиотека →</strong></a></nav>
+      <footer class="article-footer"><span>© 2026 OzvyxScript · MIT License</span><a href="https://github.com/mixailneAI/OzvyxScript" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a></footer>
+    </main>
+    <aside class="toc-panel" aria-label="Table of contents"><div class="toc-sticky"><div class="toc-title">На этой странице</div><nav id="toc-list"><span class="toc-empty">Заголовки появятся здесь</span></nav><div class="toc-bottom"><span class="toc-line"></span><span>OZVYXSCRIPT / 1.0.0</span></div></div></aside>
+  </div>
+  <script defer src="../site/assets/app.js"></script>
+</body>
+</html>

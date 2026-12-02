@@ -1,0 +1,783 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090f1d">
+  <meta name="description" content="Standard Library Russian version · Project README The standard library ships with OzvyxScript. Its functions are available without installing third-party packages. This chapter describes the runtime API provided by v1.0.">
+  <meta property="og:title" content="Standard Library — OzvyxScript">
+  <meta property="og:description" content="Standard Library Russian version · Project README The standard library ships with OzvyxScript. Its functions are available without installing third-party packages. This chapter describes the runtime API provided by v1.0.">
+  <meta property="og:type" content="article">
+  <title>Standard Library — OzvyxScript Docs</title>
+  <link rel="icon" href="../site/assets/brand.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../site/assets/styles.css">
+</head>
+<body data-site-root="../" data-page-id="english-docs/08-standard-library" data-lang="en">
+  <div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
+  <header class="topbar">
+    <a class="brand" href="../index.html" aria-label="OzvyxScript home">
+      <span class="brand-mark">O<span>.</span></span><span class="brand-word">Ozvyx<span>Script</span></span>
+    </a>
+    <div class="topbar-center"><span class="topbar-context">Guides</span><span class="release-pill">v1.0.0 <i></i> Release</span></div>
+    <div class="topbar-actions">
+      <label class="global-search"><span class="search-icon">⌕</span><input type="search" id="doc-search" placeholder="Search documentation…" autocomplete="off"><kbd>Ctrl K</kbd></label>
+      <div id="search-results" class="search-results" hidden></div>
+      <a class="top-link language-switch" href="../Russian-Docs/08-standard-library.html">Русский</a>
+      <button class="icon-button" id="theme-toggle" type="button" aria-label="Toggle theme" title="Toggle theme">◐</button>
+      <button class="icon-button mobile-menu-button" id="mobile-menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+    </div>
+  </header>
+  <div class="mobile-scrim" id="mobile-scrim"></div>
+  <div class="docs-layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-heading"><span>NAVIGATION</span><span class="sidebar-version">01 / 1.0.0</span></div>
+      <nav class="side-nav" aria-label="Documentation navigation"><div class="nav-group"><div class="nav-group-title">Guides</div><div class="nav-items"><a class="nav-link" href="../English-Docs/01-overview.html" data-page-link="english-docs/01-overview"><span class="nav-link-text">OzvyxScript Overview</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/02-installation.html" data-page-link="english-docs/02-installation"><span class="nav-link-text">Installation and Setup</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/03-quickstart.html" data-page-link="english-docs/03-quickstart"><span class="nav-link-text">Quickstart</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/04-practices.html" data-page-link="english-docs/04-practices"><span class="nav-link-text">Practical Practices</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/05-language.html" data-page-link="english-docs/05-language"><span class="nav-link-text">Language and Syntax</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/06-cli.html" data-page-link="english-docs/06-cli"><span class="nav-link-text">CLI and Command Line</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/07-syntax-reference.html" data-page-link="english-docs/07-syntax-reference"><span class="nav-link-text">Syntax Reference</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link is-active" href="../English-Docs/08-standard-library.html" data-page-link="english-docs/08-standard-library"><span class="nav-link-text">Standard Library</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/09-errors.html" data-page-link="english-docs/09-errors"><span class="nav-link-text">Error Handling and Diagnostics</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/10-architecture.html" data-page-link="english-docs/10-architecture"><span class="nav-link-text">Interpreter Architecture</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/11-extending.html" data-page-link="english-docs/11-extending"><span class="nav-link-text">Extending and Embedding OzvyxScript</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/12-faq.html" data-page-link="english-docs/12-faq"><span class="nav-link-text">Frequently Asked Questions</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/13-changelog.html" data-page-link="english-docs/13-changelog"><span class="nav-link-text">Changelog</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/14-migration.html" data-page-link="english-docs/14-migration"><span class="nav-link-text">Migration Guide</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a></div></div><div class="nav-group"><div class="nav-group-title">Language specification</div><div class="nav-items"><a class="nav-link" href="../spec/OzvyxScript-Language-Specification-1.0.0-EN.html" data-page-link="spec/ozvyxscript-language-specification-1.0.0-en"><span class="nav-link-text">OzvyxScript Language Specification 1.0.0</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a></div></div><div class="nav-group"><div class="nav-group-title">Architecture &amp; engineering</div><div class="nav-items"><a class="nav-link" href="../architecture/RELEASE-DECISIONS-1.0.0-EN.html" data-page-link="architecture/release-decisions-1.0.0-en"><span class="nav-link-text">OzvyxScript 1.0.0 Release — Accepted Architecture Decisions</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../architecture/audit/SOURCE-EVIDENCE-INDEX.html" data-page-link="architecture/audit/source-evidence-index"><span class="nav-link-text">Source Evidence Index — OzvyxScript archive</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a></div></div><div class="nav-group"><div class="nav-group-title">Project</div><div class="nav-items"><a class="nav-link" href="../BREAKING-CHANGES.html" data-page-link="breaking-changes"><span class="nav-link-text">OzvyxScript 1.0.0 Beta → Release compatibility notes</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../CHANGELOG.html" data-page-link="changelog"><span class="nav-link-text">Changelog</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../CONTRIBUTING.html" data-page-link="contributing"><span class="nav-link-text">Contributing to OzvyxScript</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../README.html" data-page-link="readme"><span class="nav-link-text">OzvyxScript</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../RELEASE-MANIFEST.html" data-page-link="release-manifest"><span class="nav-link-text">OzvyxScript 1.0.0 Release — Build Manifest</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../SECURITY.html" data-page-link="security"><span class="nav-link-text">Security Policy</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a></div></div></nav>
+      <div class="sidebar-bottom"><a href="../README.html">Project overview</a><a href="https://github.com/mixailneAI/OzvyxScript" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+    </aside>
+    <main class="article-main" id="main-content">
+      <div class="article-toolbar">
+        <a class="back-home" href="../index.html">← Home</a>
+        <div class="article-tools"><span class="reading-time">◷ 10 min read</span><button class="text-button" type="button" id="print-page">Print</button></div>
+      </div>
+      <div class="article-heading-meta"><span class="article-category">Guides</span><span class="meta-dot">·</span><span>English</span><span class="meta-dot">·</span><span>OzvyxScript 1.0.0</span></div>
+      <div class="article-actions"><a class="download-button" href="../English-Docs/08-standard-library.md" download>↓ <span>Download Markdown</span></a><span class="source-note">Original Markdown is preserved</span></div>
+      <details class="mobile-toc" id="mobile-toc"><summary>On this page</summary><nav id="mobile-toc-list"></nav></details>
+      <article class="prose" id="article"><h1 id="standard-library">Standard Library</h1>
+<p><a href="../Russian-Docs/08-standard-library.html">Russian version</a> · <a href="../README.html">Project README</a></p>
+<p>The standard library ships with OzvyxScript. Its functions are available without installing third-party packages. This chapter describes the runtime API provided by v1.0.</p>
+<h2 id="contents">Contents</h2>
+<ul>
+<li><a href="#using-the-library">Using the library</a></li>
+<li><a href="#global-built-ins">Global built-ins</a></li>
+<li><a href="#the-math-module">The <code>math</code> module</a></li>
+<li><a href="#the-text-module">The <code>text</code> module</a></li>
+<li><a href="#the-list-module">The <code>list</code> module</a></li>
+<li><a href="#the-map-module">The <code>map</code> module</a></li>
+<li><a href="#the-io-module">The <code>io</code> module</a></li>
+<li><a href="#the-json-module">The <code>json</code> module</a></li>
+<li><a href="#the-time-module">The <code>time</code> module</a></li>
+<li><a href="#the-env-module">The <code>env</code> module</a></li>
+<li><a href="#module-summary">Module summary</a></li>
+</ul>
+<h2 id="using-the-library">Using the library</h2>
+<p>Global built-ins are available in every script:</p>
+<pre><code class="language-ozvx">let value = 42
+print(value)
+</code></pre>
+<p>Standard-library modules must be imported by name:</p>
+<pre><code class="language-ozvx">import math
+import text
+
+print(math.sqrt(16))
+print(text.upper(&quot;ozvyx&quot;))
+</code></pre>
+<p>All callable built-ins validate their accepted argument count before evaluating call arguments. The exact ranges are listed below.</p>
+<h2 id="global-built-ins">Global built-ins</h2>
+<h3 id="output-print">Output: <code>print</code></h3>
+<p><code>print</code> writes its arguments to standard output, separated by spaces, followed by a newline. It accepts zero or more arguments:</p>
+<pre><code class="language-ozvx">print(&quot;Hello&quot;)
+print(42)
+print(true)
+print(&quot;x =&quot;, 10, &quot;y =&quot;, 20)
+</code></pre>
+<h3 id="length-len">Length: <code>len</code></h3>
+<p><code>len(value)</code> returns the number of Unicode code points in a string, the number of elements in a list, or the number of entries in a map:</p>
+<pre><code class="language-ozvx">print(len(&quot;ozvyx&quot;))
+print(len([1, 2, 3]))
+print(len({&quot;a&quot;: 1, &quot;b&quot;: 2}))
+</code></pre>
+<p>It accepts exactly one argument. Other value types produce a language error.</p>
+<h3 id="type-name-type">Type name: <code>type</code></h3>
+<p><code>type(value)</code> returns the runtime type name as text:</p>
+<pre><code class="language-ozvx">print(type(42))
+print(type(3.14))
+print(type(&quot;text&quot;))
+print(type(true))
+print(type([1, 2]))
+print(type({&quot;a&quot;: 1}))
+print(type(null))
+</code></pre>
+<p>The common results are <code>Int</code>, <code>Float</code>, <code>Text</code>, <code>Bool</code>, <code>List</code>, <code>Map</code>, and <code>Null</code>. Integer-valued numbers are reported as <code>Int</code> because the JavaScript runtime uses one numeric representation.</p>
+<h3 id="type-conversions">Type conversions</h3>
+<table>
+<thead>
+<tr>
+  <th>Function</th>
+  <th>Behavior</th>
+  <th style="text-align:right">Accepted arguments</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>str(value)</code></td>
+  <td>Converts a value to its string representation.</td>
+  <td style="text-align:right">1</td>
+</tr>
+<tr>
+  <td><code>int(value)</code></td>
+  <td>Converts a number by truncating its fractional part, parses an integer string, or converts a Boolean to <code>1</code>/<code>0</code>.</td>
+  <td style="text-align:right">1</td>
+</tr>
+<tr>
+  <td><code>float(value)</code></td>
+  <td>Converts a number or parses a numeric string; Boolean values become <code>1</code> or <code>0</code>.</td>
+  <td style="text-align:right">1</td>
+</tr>
+<tr>
+  <td><code>bool(value)</code></td>
+  <td>Converts using OzvyxScript truthiness rules.</td>
+  <td style="text-align:right">1</td>
+</tr>
+</tbody>
+</table>
+<p>Examples:</p>
+<pre><code class="language-ozvx">print(str(42))
+print(int(&quot;123&quot;))
+print(int(3.9))
+print(int(true))
+print(float(&quot;3.14&quot;))
+print(bool(&quot;text&quot;))
+</code></pre>
+<p>An invalid numeric string causes a runtime error. <code>bool</code> returns <code>false</code> for <code>false</code>, <code>null</code>, numeric zero, an empty string, an empty list, and an empty map; other values are truthy.</p>
+<h3 id="type-predicates">Type predicates</h3>
+<p>All predicates accept exactly one value:</p>
+<table>
+<thead>
+<tr>
+  <th>Function</th>
+  <th>Returns <code>true</code> when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>is_int(value)</code></td>
+  <td>The value is a number with no fractional part.</td>
+</tr>
+<tr>
+  <td><code>is_float(value)</code></td>
+  <td>The value is a number with a fractional part.</td>
+</tr>
+<tr>
+  <td><code>is_text(value)</code></td>
+  <td>The value is a string.</td>
+</tr>
+<tr>
+  <td><code>is_bool(value)</code></td>
+  <td>The value is a Boolean.</td>
+</tr>
+<tr>
+  <td><code>is_null(value)</code></td>
+  <td>The value is <code>null</code>.</td>
+</tr>
+<tr>
+  <td><code>is_list(value)</code></td>
+  <td>The value is a list.</td>
+</tr>
+<tr>
+  <td><code>is_map(value)</code></td>
+  <td>The value is a map.</td>
+</tr>
+</tbody>
+</table>
+<p>Examples:</p>
+<pre><code class="language-ozvx">print(is_int(42))
+print(is_float(3.14))
+print(is_text(&quot;hello&quot;))
+print(is_list([1, 2]))
+print(is_map({&quot;a&quot;: 1}))
+</code></pre>
+<p><code>none</code> is not <code>null</code>; it is a <code>Maybe</code> value.</p>
+<h3 id="input-input">Input: <code>input</code></h3>
+<p><code>input()</code> reads one line from standard input. An optional prompt is written before waiting for input:</p>
+<pre><code class="language-ozvx">let name = input(&quot;What is your name? &quot;)
+print(&quot;Hello, &quot; + name)
+</code></pre>
+<p>It accepts zero or one argument. Input is read synchronously from the process standard input.</p>
+<h3 id="errors-and-assertions">Errors and assertions</h3>
+<p><code>error(message)</code> raises a runtime error with the supplied message:</p>
+<pre><code class="language-ozvx">fn divide(a, b) {
+  if b == 0 {
+    error(&quot;division by zero&quot;)
+  }
+  return a / b
+}
+</code></pre>
+<p><code>assert(condition)</code> raises an error when the condition is false-like. An optional second argument supplies the message:</p>
+<pre><code class="language-ozvx">assert(2 + 2 == 4, &quot;math is broken&quot;)
+assert(1 &gt; 2, &quot;this assertion fails&quot;)
+</code></pre>
+<p><code>error</code> accepts exactly one argument; <code>assert</code> accepts one or two.</p>
+<h3 id="result-constructors">Result constructors</h3>
+<p>The built-ins <code>some(value)</code>, <code>ok(value)</code>, and <code>fail(value)</code> create <code>Maybe</code> and <code>Outcome</code> values. Each accepts exactly one argument. The <code>none</code> value is a literal and does not require a function call.</p>
+<p>See <a href="07-syntax-reference.html#maybe-and-outcome">Maybe and Outcome</a> for pattern-matching examples.</p>
+<h2 id="the-math-module">The <code>math</code> module</h2>
+<p>Import the module with:</p>
+<pre><code class="language-ozvx">import math
+</code></pre>
+<h3 id="constants">Constants</h3>
+<ul>
+<li><code>math.pi</code> — the value of π.</li>
+<li><code>math.e</code> — the base of natural logarithms.</li>
+</ul>
+<h3 id="functions">Functions</h3>
+<table>
+<thead>
+<tr>
+  <th>Function</th>
+  <th style="text-align:right">Arguments</th>
+  <th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>math.abs(value)</code></td>
+  <td style="text-align:right">1</td>
+  <td>Absolute value.</td>
+</tr>
+<tr>
+  <td><code>math.sqrt(value)</code></td>
+  <td style="text-align:right">1</td>
+  <td>Square root.</td>
+</tr>
+<tr>
+  <td><code>math.pow(base, exponent)</code></td>
+  <td style="text-align:right">2</td>
+  <td>Exponentiation.</td>
+</tr>
+<tr>
+  <td><code>math.floor(value)</code></td>
+  <td style="text-align:right">1</td>
+  <td>Round down to an integer.</td>
+</tr>
+<tr>
+  <td><code>math.ceil(value)</code></td>
+  <td style="text-align:right">1</td>
+  <td>Round up to an integer.</td>
+</tr>
+<tr>
+  <td><code>math.round(value)</code></td>
+  <td style="text-align:right">1</td>
+  <td>Round to the nearest integer using JavaScript <code>Math.round</code>.</td>
+</tr>
+<tr>
+  <td><code>math.sin(value)</code></td>
+  <td style="text-align:right">1</td>
+  <td>Sine; input is in radians.</td>
+</tr>
+<tr>
+  <td><code>math.cos(value)</code></td>
+  <td style="text-align:right">1</td>
+  <td>Cosine; input is in radians.</td>
+</tr>
+<tr>
+  <td><code>math.tan(value)</code></td>
+  <td style="text-align:right">1</td>
+  <td>Tangent; input is in radians.</td>
+</tr>
+<tr>
+  <td><code>math.random()</code></td>
+  <td style="text-align:right">0</td>
+  <td>Random number in the range <code>[0, 1)</code>.</td>
+</tr>
+<tr>
+  <td><code>math.random_int(min, max)</code></td>
+  <td style="text-align:right">2</td>
+  <td>Random integer from <code>min</code> through <code>max</code>, inclusive.</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-ozvx">import math
+
+print(math.abs(-5))
+print(math.sqrt(16))
+print(math.pow(2, 10))
+print(math.sin(math.pi / 2))
+print(math.random_int(1, 100))
+</code></pre>
+<p>The mathematical functions delegate to JavaScript's <code>Math</code> implementation. Domain and numeric edge cases therefore follow JavaScript behavior. <code>math.random_int(min, max)</code> specifically requires integer bounds and rejects a minimum greater than the maximum.</p>
+<h2 id="the-text-module">The <code>text</code> module</h2>
+<p>Import it with <code>import text</code>.</p>
+<table>
+<thead>
+<tr>
+  <th>Function</th>
+  <th style="text-align:right">Arguments</th>
+  <th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>text.upper(value)</code></td>
+  <td style="text-align:right">1</td>
+  <td>Converts text to uppercase.</td>
+</tr>
+<tr>
+  <td><code>text.lower(value)</code></td>
+  <td style="text-align:right">1</td>
+  <td>Converts text to lowercase.</td>
+</tr>
+<tr>
+  <td><code>text.contains(value, search)</code></td>
+  <td style="text-align:right">2</td>
+  <td>Checks whether a substring exists.</td>
+</tr>
+<tr>
+  <td><code>text.find(value, search)</code></td>
+  <td style="text-align:right">2</td>
+  <td>Returns the first substring index, or <code>-1</code>.</td>
+</tr>
+<tr>
+  <td><code>text.starts_with(value, prefix)</code></td>
+  <td style="text-align:right">2</td>
+  <td>Checks the prefix.</td>
+</tr>
+<tr>
+  <td><code>text.ends_with(value, suffix)</code></td>
+  <td style="text-align:right">2</td>
+  <td>Checks the suffix.</td>
+</tr>
+<tr>
+  <td><code>text.trim(value)</code></td>
+  <td style="text-align:right">1</td>
+  <td>Removes whitespace at both ends.</td>
+</tr>
+<tr>
+  <td><code>text.replace(value, search, replacement)</code></td>
+  <td style="text-align:right">3</td>
+  <td>Replaces all occurrences of the search string.</td>
+</tr>
+<tr>
+  <td><code>text.repeat(value, count)</code></td>
+  <td style="text-align:right">2</td>
+  <td>Repeats the string the given number of times.</td>
+</tr>
+<tr>
+  <td><code>text.reverse(value)</code></td>
+  <td style="text-align:right">1</td>
+  <td>Reverses Unicode code points without splitting surrogate pairs; grapheme clusters are not preserved as units.</td>
+</tr>
+<tr>
+  <td><code>text.split(value, separator)</code></td>
+  <td style="text-align:right">2</td>
+  <td>Splits text and returns a list.</td>
+</tr>
+<tr>
+  <td><code>text.join(list, separator)</code></td>
+  <td style="text-align:right">2</td>
+  <td>Joins a list's elements into a string.</td>
+</tr>
+</tbody>
+</table>
+<p>Examples:</p>
+<pre><code class="language-ozvx">import text
+
+print(text.upper(&quot;ozvyx&quot;))
+print(text.contains(&quot;ozvyx script&quot;, &quot;vyx&quot;))
+print(text.replace(&quot;hello world&quot;, &quot;world&quot;, &quot;ozvyx&quot;))
+print(text.split(&quot;a,b,c&quot;, &quot;,&quot;))
+print(text.join([&quot;a&quot;, &quot;b&quot;, &quot;c&quot;], &quot;-&quot;))
+</code></pre>
+<p>The operations use JavaScript string methods. In particular, <code>reverse</code> is not grapheme-cluster aware, and <code>join</code> expects a list value.</p>
+<h2 id="the-list-module">The <code>list</code> module</h2>
+<p>Import it with <code>import list</code>.</p>
+<h3 id="creation">Creation</h3>
+<p><code>list.range(start, end)</code> returns numbers starting at <code>start</code> and stopping before <code>end</code>. <code>list.range(start, end, step)</code> uses the supplied step. All arguments must be finite numbers, and <code>step</code> must not be zero. Negative steps support descending ranges; if the step points away from the end value, the result is an empty list:</p>
+<pre><code class="language-ozvx">print(list.range(0, 5))
+print(list.range(1, 10, 2))
+</code></pre>
+<p>The first argument is included and the end is excluded.</p>
+<h3 id="search">Search</h3>
+<table>
+<thead>
+<tr>
+  <th>Function</th>
+  <th style="text-align:right">Arguments</th>
+  <th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>list.contains(items, value)</code></td>
+  <td style="text-align:right">2</td>
+  <td>Checks whether a value is present using OzvyxScript equality.</td>
+</tr>
+<tr>
+  <td><code>list.index(items, value)</code></td>
+  <td style="text-align:right">2</td>
+  <td>Returns the first matching index, or <code>-1</code>.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="transformations">Transformations</h3>
+<p><code>list.map(items, function)</code> calls the named function with each item and returns a new list. <code>list.filter(items, function)</code> returns items for which the function result is truthy. <code>list.reduce(items, function, initial)</code> calls the function with the accumulator and each item:</p>
+<pre><code class="language-ozvx">fn double(value) {
+  return value * 2
+}
+
+fn is_even(value) {
+  return value % 2 == 0
+}
+
+fn add(accumulator, value) {
+  return accumulator + value
+}
+
+print(list.map([1, 2, 3], double))
+print(list.filter([1, 2, 3, 4], is_even))
+print(list.reduce([1, 2, 3], add, 0))
+</code></pre>
+<p>The callback must be a callable OzvyxScript value. Named function declarations can be passed directly; anonymous function expressions are not supported by the language grammar.</p>
+<h3 id="aggregation-and-ordering">Aggregation and ordering</h3>
+<table>
+<thead>
+<tr>
+  <th>Function</th>
+  <th style="text-align:right">Arguments</th>
+  <th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>list.sum(items)</code></td>
+  <td style="text-align:right">1</td>
+  <td>Sums list elements.</td>
+</tr>
+<tr>
+  <td><code>list.min(items)</code></td>
+  <td style="text-align:right">1</td>
+  <td>Returns the smallest numeric element; an empty list raises a runtime error.</td>
+</tr>
+<tr>
+  <td><code>list.max(items)</code></td>
+  <td style="text-align:right">1</td>
+  <td>Returns the largest numeric element; an empty list raises a runtime error.</td>
+</tr>
+<tr>
+  <td><code>list.reverse(items)</code></td>
+  <td style="text-align:right">1</td>
+  <td>Returns a reversed copy.</td>
+</tr>
+<tr>
+  <td><code>list.sort(items)</code></td>
+  <td style="text-align:right">1</td>
+  <td>Returns a numerically sorted copy.</td>
+</tr>
+</tbody>
+</table>
+<p>The aggregation and sorting functions expect numeric list contents. <code>reverse</code> and <code>sort</code> return new lists; they do not mutate the input list.</p>
+<h3 id="list-instance-methods">List instance methods</h3>
+<p>List values also expose methods that mutate the existing list:</p>
+<table>
+<thead>
+<tr>
+  <th>Method</th>
+  <th style="text-align:right">Arguments</th>
+  <th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>items.push(value)</code></td>
+  <td style="text-align:right">1</td>
+  <td>Appends one value and returns <code>null</code>.</td>
+</tr>
+<tr>
+  <td><code>items.pop()</code></td>
+  <td style="text-align:right">0</td>
+  <td>Removes and returns the last value; returns <code>null</code> for an empty list.</td>
+</tr>
+<tr>
+  <td><code>items.remove_at(index)</code></td>
+  <td style="text-align:right">1</td>
+  <td>Removes and returns the value at a valid zero-based index.</td>
+</tr>
+</tbody>
+</table>
+<p>These methods are different from <code>list.reverse</code> and <code>list.sort</code>, which return new list values. Indexes passed to <code>remove_at</code> must be integers within the list's current bounds.</p>
+<h2 id="the-map-module">The <code>map</code> module</h2>
+<p>Import it with <code>import map</code>.</p>
+<h3 id="reading-data">Reading data</h3>
+<table>
+<thead>
+<tr>
+  <th>Function</th>
+  <th style="text-align:right">Arguments</th>
+  <th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>map.keys(value)</code></td>
+  <td style="text-align:right">1</td>
+  <td>Returns a list of map keys.</td>
+</tr>
+<tr>
+  <td><code>map.values(value)</code></td>
+  <td style="text-align:right">1</td>
+  <td>Returns a list of map values.</td>
+</tr>
+<tr>
+  <td><code>map.has(value, key)</code></td>
+  <td style="text-align:right">2</td>
+  <td>Checks whether a key exists.</td>
+</tr>
+<tr>
+  <td><code>map.get(value, key)</code></td>
+  <td style="text-align:right">2</td>
+  <td>Returns a value or <code>null</code> when missing.</td>
+</tr>
+<tr>
+  <td><code>map.get(value, key, fallback)</code></td>
+  <td style="text-align:right">3</td>
+  <td>Returns the fallback when the key is missing.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="copying-and-combining">Copying and combining</h3>
+<p><code>map.set</code>, <code>map.remove</code>, and <code>map.merge</code> return new maps. They do not mutate the input maps:</p>
+<pre><code class="language-ozvx">import map
+
+let original = {&quot;a&quot;: 1}
+let changed = map.set(original, &quot;b&quot;, 2)
+let withoutA = map.remove(changed, &quot;a&quot;)
+let merged = map.merge(changed, {&quot;c&quot;: 3})
+
+print(original)
+print(changed)
+print(withoutA)
+print(merged)
+</code></pre>
+<p><code>map.merge(first, second)</code> uses values from the second map when a key appears in both maps. Keys are stored safely, including strings such as <code>__proto__</code> and <code>constructor</code>.</p>
+<p>The module-level helpers are non-mutating. Map values also expose instance methods that update the existing map:</p>
+<table>
+<thead>
+<tr>
+  <th>Method</th>
+  <th style="text-align:right">Arguments</th>
+  <th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>value.has(key)</code></td>
+  <td style="text-align:right">1</td>
+  <td>Returns whether the key exists.</td>
+</tr>
+<tr>
+  <td><code>value.get(key)</code></td>
+  <td style="text-align:right">1</td>
+  <td>Returns the value or <code>null</code> when missing.</td>
+</tr>
+<tr>
+  <td><code>value.get(key, fallback)</code></td>
+  <td style="text-align:right">2</td>
+  <td>Returns the fallback when the key is missing.</td>
+</tr>
+<tr>
+  <td><code>value.set(key, item)</code></td>
+  <td style="text-align:right">2</td>
+  <td>Stores a value and returns <code>null</code>.</td>
+</tr>
+<tr>
+  <td><code>value.remove(key)</code></td>
+  <td style="text-align:right">1</td>
+  <td>Deletes a key and returns <code>null</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>Use the module-level <code>map.set</code> / <code>map.remove</code> when you need a new map without changing the original; use instance methods when in-place mutation is intended.</p>
+<h2 id="the-io-module">The <code>io</code> module</h2>
+<p>Importing <code>io</code> exposes synchronous filesystem operations. File paths are resolved by Node.js relative to the process current working directory, not automatically relative to the <code>.ozvx</code> file.</p>
+<table>
+<thead>
+<tr>
+  <th>Function</th>
+  <th style="text-align:right">Arguments</th>
+  <th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>io.read_file(path)</code></td>
+  <td style="text-align:right">1</td>
+  <td>Reads a UTF-8 file and returns its contents as text.</td>
+</tr>
+<tr>
+  <td><code>io.read_lines(path)</code></td>
+  <td style="text-align:right">1</td>
+  <td>Reads a UTF-8 file and returns the result of splitting it on newline characters.</td>
+</tr>
+<tr>
+  <td><code>io.write_file(path, content)</code></td>
+  <td style="text-align:right">2</td>
+  <td>Writes UTF-8 text, replacing an existing file.</td>
+</tr>
+<tr>
+  <td><code>io.append_file(path, content)</code></td>
+  <td style="text-align:right">2</td>
+  <td>Appends the content followed by a newline.</td>
+</tr>
+<tr>
+  <td><code>io.exists(path)</code></td>
+  <td style="text-align:right">1</td>
+  <td>Checks whether a path exists.</td>
+</tr>
+<tr>
+  <td><code>io.remove(path)</code></td>
+  <td style="text-align:right">1</td>
+  <td>Removes a file.</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-ozvx">import io
+
+if io.exists(&quot;data.txt&quot;) {
+  let content = io.read_file(&quot;data.txt&quot;)
+  print(content)
+}
+
+io.write_file(&quot;output.txt&quot;, &quot;Hello, Ozvyx!&quot;)
+io.append_file(&quot;log.txt&quot;, &quot;one more line&quot;)
+</code></pre>
+<p>Filesystem failures are reported as runtime errors. <code>io.remove</code> uses file deletion and is not a recursive directory-removal operation.</p>
+<h2 id="the-json-module">The <code>json</code> module</h2>
+<p>Import it with <code>import json</code>.</p>
+<h3 id="parsing">Parsing</h3>
+<p><code>json.parse(text)</code> converts JSON text to OzvyxScript values. JSON objects become maps and JSON arrays become lists:</p>
+<pre><code class="language-ozvx">let data = json.parse(&quot;{\&quot;name\&quot;: \&quot;Ozvyx\&quot;, \&quot;version\&quot;: 1}&quot;)
+print(data[&quot;name&quot;])
+print(data[&quot;version&quot;])
+</code></pre>
+<p>Malformed JSON produces an error from the host JSON parser, wrapped as a language runtime error.</p>
+<h3 id="serialization">Serialization</h3>
+<p><code>json.stringify(value)</code> converts a supported OzvyxScript value to JSON text. A second optional argument specifies indentation:</p>
+<pre><code class="language-ozvx">let data = {&quot;name&quot;: &quot;Ozvyx&quot;, &quot;items&quot;: [1, 2, 3]}
+print(json.stringify(data))
+print(json.stringify(data, 2))
+</code></pre>
+<p>Lists and maps are serialized recursively. Values that are not represented as JSON primitives, lists, or maps are converted to their OzvyxScript string representation.</p>
+<h2 id="the-time-module">The <code>time</code> module</h2>
+<p>Import it with <code>import time</code>.</p>
+<table>
+<thead>
+<tr>
+  <th>Function</th>
+  <th style="text-align:right">Arguments</th>
+  <th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>time.now()</code></td>
+  <td style="text-align:right">0</td>
+  <td>Returns the current Unix timestamp in milliseconds.</td>
+</tr>
+<tr>
+  <td><code>time.sleep(milliseconds)</code></td>
+  <td style="text-align:right">1</td>
+  <td>Blocks execution for the specified number of milliseconds.</td>
+</tr>
+<tr>
+  <td><code>time.format(timestamp, pattern)</code></td>
+  <td style="text-align:right">2</td>
+  <td>Formats a millisecond timestamp using supported tokens.</td>
+</tr>
+</tbody>
+</table>
+<p>Supported tokens are <code>YYYY</code>, <code>MM</code>, <code>DD</code>, <code>HH</code>, <code>mm</code>, and <code>ss</code>. Formatting uses the Node.js process's local timezone:</p>
+<pre><code class="language-ozvx">let currentTime = time.now()
+print(time.format(currentTime, &quot;YYYY-MM-DD HH:mm:ss&quot;))
+</code></pre>
+<p><code>time.sleep</code> is synchronous and blocks the interpreter's Node.js thread while it waits. Its argument must be a finite, non-negative number of milliseconds.</p>
+<h2 id="the-env-module">The <code>env</code> module</h2>
+<p>Import it with <code>import env</code>.</p>
+<table>
+<thead>
+<tr>
+  <th>Function</th>
+  <th style="text-align:right">Arguments</th>
+  <th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>env.get(name)</code></td>
+  <td style="text-align:right">1</td>
+  <td>Returns the environment-variable value or <code>null</code> if it is unset.</td>
+</tr>
+<tr>
+  <td><code>env.set(name, value)</code></td>
+  <td style="text-align:right">2</td>
+  <td>Sets a variable in the current Node.js process environment.</td>
+</tr>
+<tr>
+  <td><code>env.has(name)</code></td>
+  <td style="text-align:right">1</td>
+  <td>Checks whether the variable is present.</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-ozvx">import env
+
+let home = env.get(&quot;HOME&quot;)
+if env.has(&quot;PATH&quot;) {
+  print(&quot;PATH is set&quot;)
+}
+env.set(&quot;OZVYX_MODE&quot;, &quot;development&quot;)
+</code></pre>
+<p>Environment changes affect the current process and its child processes; they do not modify the parent shell's environment.</p>
+<h2 id="module-summary">Module summary</h2>
+<table>
+<thead>
+<tr>
+  <th>Module</th>
+  <th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>math</code></td>
+  <td>Mathematical functions and constants.</td>
+</tr>
+<tr>
+  <td><code>text</code></td>
+  <td>String transformations and search.</td>
+</tr>
+<tr>
+  <td><code>list</code></td>
+  <td>List creation, search, transformation, and aggregation.</td>
+</tr>
+<tr>
+  <td><code>map</code></td>
+  <td>Map inspection and immutable helper operations.</td>
+</tr>
+<tr>
+  <td><code>io</code></td>
+  <td>Synchronous file access.</td>
+</tr>
+<tr>
+  <td><code>json</code></td>
+  <td>JSON parsing and serialization.</td>
+</tr>
+<tr>
+  <td><code>time</code></td>
+  <td>Timestamps, blocking sleep, and formatting.</td>
+</tr>
+<tr>
+  <td><code>env</code></td>
+  <td>Process environment variables.</td>
+</tr>
+</tbody>
+</table>
+<p>All modules are shipped with OzvyxScript and require no additional installation. The <code>io</code> and <code>env</code> modules expose host capabilities; applications should not make them available to untrusted scripts without an explicit policy. See <a href="11-extending.html">Extending and Embedding</a> and the <a href="01-overview.html#security-considerations">Security Considerations</a> section.</p>
+<h2 id="related-documentation">Related documentation</h2>
+<p><a href="07-syntax-reference.html">Syntax reference</a> · <a href="09-errors.html">Errors and diagnostics</a> · <a href="11-extending.html">Extending and embedding</a></p>
+</article>
+      <nav class="article-pager" aria-label="Document navigation"><a class="pager-card" href="../English-Docs/07-syntax-reference.html"><span>Previous section</span><strong>← Syntax Reference</strong></a><a class="pager-card next" href="../English-Docs/09-errors.html"><span>Next section</span><strong>Error Handling and Diagnostics →</strong></a></nav>
+      <footer class="article-footer"><span>© 2026 OzvyxScript · MIT License</span><a href="https://github.com/mixailneAI/OzvyxScript" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a></footer>
+    </main>
+    <aside class="toc-panel" aria-label="Table of contents"><div class="toc-sticky"><div class="toc-title">On this page</div><nav id="toc-list"><span class="toc-empty">Page headings will appear here</span></nav><div class="toc-bottom"><span class="toc-line"></span><span>OZVYXSCRIPT / 1.0.0</span></div></div></aside>
+  </div>
+  <script defer src="../site/assets/app.js"></script>
+</body>
+</html>

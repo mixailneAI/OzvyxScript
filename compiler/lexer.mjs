@@ -12,11 +12,13 @@ export class Lexer {
     this.file = file;
     this.pos = 0;
     this.line = 1;
+    this.column = 1;
     this.tokens = [];
   }
 
-  error(msg) {
-    throw new OzvyxError(msg, this.line, this.file);
+  error(msg, location = null) {
+    const loc = location || { line: this.line, column: this.column, start: this.pos, end: this.pos };
+    throw new OzvyxError(msg, loc.line, this.file, loc.column, loc.start, loc.end);
   }
 
   peek() {
@@ -30,12 +32,25 @@ export class Lexer {
 
   advance() {
     const ch = this.source[this.pos++];
-    if (ch === '\n') this.line++;
+    if (ch === '\n') {
+      this.line++;
+      this.column = 1;
+    } else {
+      this.column++;
+    }
     return ch;
   }
 
-  addToken(type, value, line = this.line) {
-    this.tokens.push({ type, value, line });
+  addToken(type, value, location = null) {
+    const loc = location || { line: this.line, column: Math.max(1, this.column - 1), start: Math.max(0, this.pos - 1) };
+    this.tokens.push({
+      type,
+      value,
+      line: loc.line,
+      column: loc.column,
+      start: loc.start,
+      end: this.pos
+    });
   }
 
   isDigit(ch) { return ch >= '0' && ch <= '9'; }
@@ -46,6 +61,7 @@ export class Lexer {
 
   tokenize() {
     while (this.pos < this.source.length) {
+      const tokenStart = { line: this.line, column: this.column, start: this.pos };
       const ch = this.peek();
 
       if (ch === ' ' || ch === '\t' || ch === '\r') {
@@ -61,110 +77,113 @@ export class Lexer {
       if (ch === '\n') {
         const line = this.line;
         this.advance();
-        this.addToken('NEWLINE', '\n', line);
+        this.addToken('NEWLINE', '\n', tokenStart);
         continue;
       }
 
       if (ch === ';') {
         this.advance();
-        this.addToken('NEWLINE', ';');
+        this.addToken('NEWLINE', ';', tokenStart);
         continue;
       }
 
-      if (this.isDigit(ch)) { this.readNumber(); continue; }
-      if (ch === '"') { this.readString(); continue; }
-      if (this.isIdentStart(ch)) { this.readIdentifier(); continue; }
+      if (this.isDigit(ch)) { this.readNumber(tokenStart); continue; }
+      if (ch === '"') { this.readString(tokenStart); continue; }
+      if (this.isIdentStart(ch)) { this.readIdentifier(tokenStart); continue; }
 
-      this.readOperator();
+      this.readOperator(tokenStart);
     }
 
-    this.addToken('EOF', null);
+    this.addToken('EOF', null, { line: this.line, column: this.column, start: this.pos });
     return this.tokens;
   }
 
-  readNumber() {
+  readNumber(location) {
     const start = this.pos;
     while (this.isDigit(this.peek())) this.advance();
     if (this.peek() === '.' && this.isDigit(this.peekAt(1))) {
       this.advance();
       while (this.isDigit(this.peek())) this.advance();
-      this.addToken('FLOAT', parseFloat(this.source.slice(start, this.pos)));
+      this.addToken('FLOAT', parseFloat(this.source.slice(start, this.pos)), location);
     } else {
-      this.addToken('INT', parseInt(this.source.slice(start, this.pos), 10));
+      this.addToken('INT', parseInt(this.source.slice(start, this.pos), 10), location);
     }
   }
 
-  readString() {
-    const startLine = this.line;
+  readString(location) {
     this.advance();
     let result = '';
     while (this.peek() !== '"') {
-      if (this.pos >= this.source.length) this.error('Незакрытая строка');
+      if (this.pos >= this.source.length) this.error('Незакрытая строка', location);
       if (this.peek() === '\\') {
+        const escapeLocation = { line: this.line, column: this.column, start: this.pos };
         this.advance();
+        if (this.pos >= this.source.length) {
+          this.error('Незавершённая escape-последовательность', escapeLocation);
+        }
         const esc = this.advance();
         switch (esc) {
           case 'n': result += '\n'; break;
           case 't': result += '\t'; break;
           case '"': result += '"'; break;
           case '\\': result += '\\'; break;
-          default: result += esc;
+          default: this.error(`Неизвестная escape-последовательность: \\${esc}`, escapeLocation);
         }
       } else {
         result += this.advance();
       }
     }
     this.advance();
-    this.addToken('STRING', result, startLine);
+    this.addToken('STRING', result, location);
   }
 
-  readIdentifier() {
+  readIdentifier(location) {
     const start = this.pos;
     while (this.isIdentPart(this.peek())) this.advance();
     const word = this.source.slice(start, this.pos);
     if (KEYWORDS.has(word)) {
-      this.addToken(word.toUpperCase(), word);
+      this.addToken(word.toUpperCase(), word, location);
     } else {
-      this.addToken('IDENT', word);
+      this.addToken('IDENT', word, location);
     }
   }
 
-  readOperator() {
+  readOperator(location) {
     const ch = this.advance();
     const next = this.peek();
 
-    if (ch === '=' && next === '=') { this.advance(); this.addToken('EQ', '=='); return; }
-    if (ch === '!' && next === '=') { this.advance(); this.addToken('NEQ', '!='); return; }
-    if (ch === '<' && next === '=') { this.advance(); this.addToken('LTE', '<='); return; }
-    if (ch === '>' && next === '=') { this.advance(); this.addToken('GTE', '>='); return; }
-    if (ch === '&' && next === '&') { this.advance(); this.addToken('AND', '&&'); return; }
-    if (ch === '|' && next === '|') { this.advance(); this.addToken('OR', '||'); return; }
-    if (ch === '+' && next === '=') { this.advance(); this.addToken('PLUS_EQ', '+='); return; }
-    if (ch === '-' && next === '=') { this.advance(); this.addToken('MINUS_EQ', '-='); return; }
-    if (ch === '*' && next === '=') { this.advance(); this.addToken('STAR_EQ', '*='); return; }
-    if (ch === '/' && next === '=') { this.advance(); this.addToken('SLASH_EQ', '/='); return; }
-    if (ch === '%' && next === '=') { this.advance(); this.addToken('PERCENT_EQ', '%='); return; }
+    if (ch === '=' && next === '=') { this.advance(); this.addToken('EQ', '==', location); return; }
+    if (ch === '!' && next === '=') { this.advance(); this.addToken('NEQ', '!=', location); return; }
+    if (ch === '<' && next === '=') { this.advance(); this.addToken('LTE', '<=', location); return; }
+    if (ch === '>' && next === '=') { this.advance(); this.addToken('GTE', '>=', location); return; }
+    if (ch === '&' && next === '&') { this.advance(); this.addToken('AND', '&&', location); return; }
+    if (ch === '|' && next === '|') { this.advance(); this.addToken('OR', '||', location); return; }
+    if (ch === '+' && next === '=') { this.advance(); this.addToken('PLUS_EQ', '+=', location); return; }
+    if (ch === '-' && next === '=') { this.advance(); this.addToken('MINUS_EQ', '-=', location); return; }
+    if (ch === '*' && next === '=') { this.advance(); this.addToken('STAR_EQ', '*=', location); return; }
+    if (ch === '/' && next === '=') { this.advance(); this.addToken('SLASH_EQ', '/=', location); return; }
+    if (ch === '%' && next === '=') { this.advance(); this.addToken('PERCENT_EQ', '%=', location); return; }
 
     switch (ch) {
-      case '+': this.addToken('PLUS', '+'); break;
-      case '-': this.addToken('MINUS', '-'); break;
-      case '*': this.addToken('STAR', '*'); break;
-      case '/': this.addToken('SLASH', '/'); break;
-      case '%': this.addToken('PERCENT', '%'); break;
-      case '=': this.addToken('ASSIGN', '='); break;
-      case '<': this.addToken('LT', '<'); break;
-      case '>': this.addToken('GT', '>'); break;
-      case '!': this.addToken('NOT', '!'); break;
-      case '(': this.addToken('LPAREN', '('); break;
-      case ')': this.addToken('RPAREN', ')'); break;
-      case '{': this.addToken('LBRACE', '{'); break;
-      case '}': this.addToken('RBRACE', '}'); break;
-      case '[': this.addToken('LBRACKET', '['); break;
-      case ']': this.addToken('RBRACKET', ']'); break;
-      case ',': this.addToken('COMMA', ','); break;
-      case ':': this.addToken('COLON', ':'); break;
-      case '.': this.addToken('DOT', '.'); break;
-      default: this.error(`Неожиданный символ: ${ch}`);
+      case '+': this.addToken('PLUS', '+', location); break;
+      case '-': this.addToken('MINUS', '-', location); break;
+      case '*': this.addToken('STAR', '*', location); break;
+      case '/': this.addToken('SLASH', '/', location); break;
+      case '%': this.addToken('PERCENT', '%', location); break;
+      case '=': this.addToken('ASSIGN', '=', location); break;
+      case '<': this.addToken('LT', '<', location); break;
+      case '>': this.addToken('GT', '>', location); break;
+      case '!': this.addToken('NOT', '!', location); break;
+      case '(': this.addToken('LPAREN', '(', location); break;
+      case ')': this.addToken('RPAREN', ')', location); break;
+      case '{': this.addToken('LBRACE', '{', location); break;
+      case '}': this.addToken('RBRACE', '}', location); break;
+      case '[': this.addToken('LBRACKET', '[', location); break;
+      case ']': this.addToken('RBRACKET', ']', location); break;
+      case ',': this.addToken('COMMA', ',', location); break;
+      case ':': this.addToken('COLON', ':', location); break;
+      case '.': this.addToken('DOT', '.', location); break;
+      default: this.error(`Неожиданный символ: ${ch}`, location);
     }
   }
 }

@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090f1d">
+  <meta name="description" content="Обзор OzvyxScript Содержание Введение Назначение Философия языка Практический характер Базовая модель выполнения Исполняемый сценарий Лексика и структура исходного текста Идентификаторы Типы данных Работа со значениями П">
+  <meta property="og:title" content="Обзор OzvyxScript — OzvyxScript">
+  <meta property="og:description" content="Обзор OzvyxScript Содержание Введение Назначение Философия языка Практический характер Базовая модель выполнения Исполняемый сценарий Лексика и структура исходного текста Идентификаторы Типы данных Работа со значениями П">
+  <meta property="og:type" content="article">
+  <title>Обзор OzvyxScript — OzvyxScript Docs</title>
+  <link rel="icon" href="../site/assets/brand.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../site/assets/styles.css">
+</head>
+<body data-site-root="../" data-page-id="russian-docs/01-overview" data-lang="ru">
+  <div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
+  <header class="topbar">
+    <a class="brand" href="../index.html" aria-label="OzvyxScript home">
+      <span class="brand-mark">O<span>.</span></span><span class="brand-word">Ozvyx<span>Script</span></span>
+    </a>
+    <div class="topbar-center"><span class="topbar-context">Руководство</span><span class="release-pill">v1.0.0 <i></i> Release</span></div>
+    <div class="topbar-actions">
+      <label class="global-search"><span class="search-icon">⌕</span><input type="search" id="doc-search" placeholder="Поиск по документации…" autocomplete="off"><kbd>Ctrl K</kbd></label>
+      <div id="search-results" class="search-results" hidden></div>
+      <a class="top-link language-switch" href="../English-Docs/01-overview.html">English</a>
+      <button class="icon-button" id="theme-toggle" type="button" aria-label="Переключить тему" title="Переключить тему">◐</button>
+      <button class="icon-button mobile-menu-button" id="mobile-menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false">☰</button>
+    </div>
+  </header>
+  <div class="mobile-scrim" id="mobile-scrim"></div>
+  <div class="docs-layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-heading"><span>НАВИГАЦИЯ</span><span class="sidebar-version">01 / 1.0.0</span></div>
+      <nav class="side-nav" aria-label="Documentation navigation"><div class="nav-group"><div class="nav-group-title">Руководство</div><div class="nav-items"><a class="nav-link is-active" href="../Russian-Docs/01-overview.html" data-page-link="russian-docs/01-overview"><span class="nav-link-text">Обзор OzvyxScript</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/02-installation.html" data-page-link="russian-docs/02-installation"><span class="nav-link-text">Установка и настройка</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/03-quickstart.html" data-page-link="russian-docs/03-quickstart"><span class="nav-link-text">Быстрый старт</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/04-practices.html" data-page-link="russian-docs/04-practices"><span class="nav-link-text">Практические приёмы</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/05-language.html" data-page-link="russian-docs/05-language"><span class="nav-link-text">Язык и синтаксис</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/06-cli.html" data-page-link="russian-docs/06-cli"><span class="nav-link-text">CLI и командная строка</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/07-syntax-reference.html" data-page-link="russian-docs/07-syntax-reference"><span class="nav-link-text">Справочник по синтаксису</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/08-standard-library.html" data-page-link="russian-docs/08-standard-library"><span class="nav-link-text">Стандартная библиотека</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/09-errors.html" data-page-link="russian-docs/09-errors"><span class="nav-link-text">Руководство по ошибкам и диагностике</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/10-architecture.html" data-page-link="russian-docs/10-architecture"><span class="nav-link-text">Архитектура интерпретатора</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/11-extending.html" data-page-link="russian-docs/11-extending"><span class="nav-link-text">Руководство по расширению и встраиванию</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/12-faq.html" data-page-link="russian-docs/12-faq"><span class="nav-link-text">Часто задаваемые вопросы</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/13-changelog.html" data-page-link="russian-docs/13-changelog"><span class="nav-link-text">История изменений</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/14-migration.html" data-page-link="russian-docs/14-migration"><span class="nav-link-text">Руководство по миграции</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a></div></div><div class="nav-group"><div class="nav-group-title">Спецификация языка</div><div class="nav-items"><a class="nav-link" href="../spec/OzvyxScript-Language-Specification-1.0.0-RU.html" data-page-link="spec/ozvyxscript-language-specification-1.0.0-ru"><span class="nav-link-text">OzvyxScript Language Specification 1.0.0</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../spec/README.html" data-page-link="spec/readme"><span class="nav-link-text">OzvyxScript 1.0.0 Language Specification</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a></div></div><div class="nav-group"><div class="nav-group-title">Архитектура и разработка</div><div class="nav-items"><a class="nav-link" href="../architecture/ADR-0001-0012-RU.html" data-page-link="architecture/adr-0001-0012-ru"><span class="nav-link-text">Architecture Decision Records — OzvyxScript 1.0.0 → Release</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../architecture/COMPATIBILITY-STRATEGY-1.0.0-RU.html" data-page-link="architecture/compatibility-strategy-1.0.0-ru"><span class="nav-link-text">OzvyxScript — Compatibility Strategy 1.0.0</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../architecture/REGRESSION-BASELINE-1.0.0-RU.html" data-page-link="architecture/regression-baseline-1.0.0-ru"><span class="nav-link-text">OzvyxScript 1.0.0 — Regression Baseline и Release QA Plan</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../architecture/RELEASE-DECISIONS-1.0.0.html" data-page-link="architecture/release-decisions-1.0.0"><span class="nav-link-text">OzvyxScript 1.0.0 Release — принятые архитектурные решения</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a></div></div><div class="nav-group"><div class="nav-group-title">О проекте</div><div class="nav-items"><a class="nav-link" href="../BREAKING-CHANGES.html" data-page-link="breaking-changes"><span class="nav-link-text">OzvyxScript 1.0.0 Beta → Release compatibility notes</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../CHANGELOG.html" data-page-link="changelog"><span class="nav-link-text">Changelog</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../CONTRIBUTING.html" data-page-link="contributing"><span class="nav-link-text">Contributing to OzvyxScript</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../README.html" data-page-link="readme"><span class="nav-link-text">OzvyxScript</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../RELEASE-MANIFEST.html" data-page-link="release-manifest"><span class="nav-link-text">OzvyxScript 1.0.0 Release — Build Manifest</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../SECURITY.html" data-page-link="security"><span class="nav-link-text">Security Policy</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a></div></div></nav>
+      <div class="sidebar-bottom"><a href="../README.html">О проекте</a><a href="https://github.com/mixailneAI/OzvyxScript" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+    </aside>
+    <main class="article-main" id="main-content">
+      <div class="article-toolbar">
+        <a class="back-home" href="../index.html">← На главную</a>
+        <div class="article-tools"><span class="reading-time">◷ 9 мин. чтения</span><button class="text-button" type="button" id="print-page">Печать</button></div>
+      </div>
+      <div class="article-heading-meta"><span class="article-category">Руководство</span><span class="meta-dot">·</span><span>Русский</span><span class="meta-dot">·</span><span>OzvyxScript 1.0.0</span></div>
+      <div class="article-actions"><a class="download-button" href="../Russian-Docs/01-overview.md" download>↓ <span>Скачать Markdown</span></a><span class="source-note">Исходный файл сохранён отдельно</span></div>
+      <details class="mobile-toc" id="mobile-toc"><summary>На этой странице</summary><nav id="mobile-toc-list"></nav></details>
+      <article class="prose" id="article"><h1 id="обзор-ozvyxscript">Обзор OzvyxScript</h1>
+<h2 id="содержание">Содержание</h2>
+<ul>
+<li><a href="#%D0%B2%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5">Введение</a></li>
+<li><a href="#%D0%BD%D0%B0%D0%B7%D0%BD%D0%B0%D1%87%D0%B5%D0%BD%D0%B8%D0%B5">Назначение</a></li>
+<li><a href="#%D1%84%D0%B8%D0%BB%D0%BE%D1%81%D0%BE%D1%84%D0%B8%D1%8F-%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0">Философия языка</a></li>
+<li><a href="#%D0%BF%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9-%D1%85%D0%B0%D1%80%D0%B0%D0%BA%D1%82%D0%B5%D1%80">Практический характер</a></li>
+<li><a href="#%D0%B1%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D1%8F-%D0%BC%D0%BE%D0%B4%D0%B5%D0%BB%D1%8C-%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F">Базовая модель выполнения</a></li>
+<li><a href="#%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D0%BD%D1%8F%D0%B5%D0%BC%D1%8B%D0%B9-%D1%81%D1%86%D0%B5%D0%BD%D0%B0%D1%80%D0%B8%D0%B9">Исполняемый сценарий</a></li>
+<li><a href="#%D0%BB%D0%B5%D0%BA%D1%81%D0%B8%D0%BA%D0%B0-%D0%B8-%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0-%D0%B8%D1%81%D1%85%D0%BE%D0%B4%D0%BD%D0%BE%D0%B3%D0%BE-%D1%82%D0%B5%D0%BA%D1%81%D1%82%D0%B0">Лексика и структура исходного текста</a></li>
+<li><a href="#%D0%B8%D0%B4%D0%B5%D0%BD%D1%82%D0%B8%D1%84%D0%B8%D0%BA%D0%B0%D1%82%D0%BE%D1%80%D1%8B">Идентификаторы</a></li>
+<li><a href="#%D1%82%D0%B8%D0%BF%D1%8B-%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85">Типы данных</a></li>
+<li><a href="#%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%B0-%D1%81%D0%BE-%D0%B7%D0%BD%D0%B0%D1%87%D0%B5%D0%BD%D0%B8%D1%8F%D0%BC%D0%B8">Работа со значениями</a></li>
+<li><a href="#%D0%BF%D0%B5%D1%80%D0%B5%D0%BC%D0%B5%D0%BD%D0%BD%D1%8B%D0%B5-%D0%B8-%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D0%B8-%D0%B2%D0%B8%D0%B4%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D0%B8">Переменные и области видимости</a></li>
+<li><a href="#%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8">Функции</a></li>
+<li><a href="#%D1%83%D0%BF%D1%80%D0%B0%D0%B2%D0%BB%D1%8F%D1%8E%D1%89%D0%B8%D0%B5-%D0%BA%D0%BE%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D0%B8">Управляющие конструкции</a></li>
+<li><a href="#%D0%BA%D0%BE%D0%BB%D0%BB%D0%B5%D0%BA%D1%86%D0%B8%D0%B8">Коллекции</a></li>
+<li><a href="#%D0%B8%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B0%D1%86%D0%B8%D1%8F-%D1%81-javascript-%D0%B8-typescript">Интеграция с JavaScript и TypeScript</a></li>
+<li><a href="#%D0%B1%D0%B5%D0%B7%D0%BE%D0%BF%D0%B0%D1%81%D0%BD%D0%BE%D1%81%D1%82%D1%8C">Безопасность</a></li>
+<li><a href="#%D0%BF%D1%80%D0%BE%D0%B8%D0%B7%D0%B2%D0%BE%D0%B4%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D1%81%D1%82%D1%8C">Производительность</a></li>
+<li><a href="#%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D1%8B-%D0%B8-%D0%BE%D0%BA%D1%80%D1%83%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5">Инструменты и окружение</a></li>
+<li><a href="#%D0%B4%D0%BE%D0%BA%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F">Документация</a></li>
+<li><a href="#%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F">Терминология</a></li>
+</ul>
+<p><a href="../English-Docs/01-overview.html">English version</a> · <a href="../README.html">README проекта</a></p>
+<p>OzvyxScript — скриптовый язык, рассчитанный на практическое применение в автоматизации, прототипировании, обработке данных и построении небольших исполняемых сценариев. Его основная идея состоит в том, чтобы программист мог быстро выразить задачу кодом, не перегружая текст программы служебными конструкциями и сложными правилами. Язык должен читаться как последовательность понятных действий, сохраняя при этом строгую внутреннюю логику и предсказуемое поведение.</p>
+<h2 id="введение">Введение</h2>
+<p>Скриптовые языки нужны тогда, когда требуется получить результат без лишней подготовки. OzvyxScript занимает нишу компактного рабочего инструмента: он подходит для сценариев, которые запускаются часто, меняются быстро и должны оставаться понятными после перерыва. Такой язык полезен в терминале, в серверных задачах, в учебных проектах, в автоматизации разработки и в интеграционных контурах, где важно описать поведение простыми средствами.</p>
+<h2 id="назначение">Назначение</h2>
+<p>OzvyxScript применяется там, где нужна выразительность без тяжеловесности. Основные направления использования:</p>
+<ul>
+<li>автоматизация файловых и текстовых операций;</li>
+<li>подготовка данных для дальнейшей обработки;</li>
+<li>прототипирование алгоритмов и проверка идей;</li>
+<li>написание небольших утилит командной строки;</li>
+<li>описание рабочих сценариев вокруг репозитория;</li>
+<li>интеграция скриптов в приложения через внешний программный интерфейс.</li>
+</ul>
+<h2 id="философия-языка">Философия языка</h2>
+<p>В основе OzvyxScript лежит несколько принципов. Первый принцип — ясность. Код должен показывать намерение автора, а не прятать его за сложным синтаксисом. Второй принцип — умеренность. Язык не должен требовать от автора лишней структуры там, где задача решается несколькими строками. Третий принцип — воспроизводимость. Скрипт должен давать одинаковый смысл при повторном чтении, а ошибки должны быть привязаны к конкретному месту и причине.</p>
+<p>Отдельное внимание уделяется балансу между гибкостью и дисциплиной. Язык предоставляет достаточно свободы для быстрых экспериментов, но сохраняет правила, которые мешают коду превратиться в нечитаемый набор команд. Это делает OzvyxScript пригодным не только для одноразовых скриптов, но и для сценариев, которые живут дольше первоначального замысла.</p>
+<h2 id="практический-характер">Практический характер</h2>
+<p>OzvyxScript создавался как рабочий инструмент, а не как академическая демонстрация. Поэтому в приоритете находятся вещи, которые нужны в ежедневной практике: быстрый запуск, малый объем кода, ясные сообщения об ошибках и возможность постепенно наращивать сложность программы. Там, где можно обойтись простой функцией, не должен требоваться класс. Там, где достаточно короткого блока, не должна навязываться сложная система типов.</p>
+<h2 id="базовая-модель-выполнения">Базовая модель выполнения</h2>
+<p>Программа на OzvyxScript представляет собой последовательность выражений и объявлений. Интерпретатор проходит по исходному тексту, разбирает конструкции, строит внутреннее представление и выполняет команды сверху вниз. Такой способ исполнения привычен для скриптовых языков и хорошо подходит для быстрых сценариев, где важнее короткая дистанция от текста к результату, чем длительная подготовка к запуску.</p>
+<p>Важной частью модели выполнения является окружение. Окружение хранит переменные, функции и доступные области видимости. Когда программа вызывает функцию или входит в блок, создаются новые слои видимости, которые изолируют локальные имена от внешнего контекста. Это позволяет писать функции без страха случайно перезаписать глобальные значения.</p>
+<h2 id="исполняемый-сценарий">Исполняемый сценарий</h2>
+<p>Типичный сценарий на OzvyxScript состоит из трех частей: подготовка данных, основная логика и вывод результата. Такая структура делает код понятным даже без дополнительных пояснений. В начале скрипт получает исходные значения, затем выполняет преобразования, а в конце показывает результат либо сохраняет его во внешнее хранилище.</p>
+<p>Простейший скрипт может выглядеть так:</p>
+<pre><code class="language-ozvx">let message = &quot;Ozvyx&quot;
+print(&quot;Hello, &quot; + message)
+</code></pre>
+<p>Даже в таком коротком фрагменте видна базовая идея языка: объявить значение, связать его с именем и использовать это имя в полезном действии. По мере роста скрипта на месте простых строк появляются переменные, функции, условия и коллекции, но сам стиль остается прежним — код должен сохранять прямой смысл.</p>
+<h2 id="лексика-и-структура-исходного-текста">Лексика и структура исходного текста</h2>
+<p>Исходный текст на OzvyxScript состоит из идентификаторов, литералов, операторов, разделителей и ключевых слов. Лексика языка подобрана так, чтобы конструкции легко читались и не требовали редких символов для базовых операций. Имена переменных и функций должны быть понятными, а синтаксические элементы должны визуально отделять одну конструкцию от другой.</p>
+<h2 id="идентификаторы">Идентификаторы</h2>
+<p>Идентификаторы используются для имен переменных, функций, модулей и других сущностей. Имя должно начинаться с буквы или символа подчеркивания и может содержать буквы, цифры и подчеркивания. Такой формат привычен большинству разработчиков и хорошо сочетается с инструментами автоматической обработки кода.</p>
+<p>Рекомендуется выбирать имена, которые описывают назначение объекта. Имя <code>count</code> лучше безликого <code>c</code>, имя <code>userName</code> лучше сокращения <code>un</code>, имя <code>formatDate</code> лучше абстрактного <code>doIt</code>. Чем яснее имена, тем меньше усилий требуется на понимание скрипта. Это особенно важно в документации и в примерах, где читатель быстро формирует первое впечатление о языке.</p>
+<h2 id="типы-данных">Типы данных</h2>
+<p>Система типов в OzvyxScript опирается на базовые категории значений: числа, строки, логические значения, списки, словари и специальные значения отсутствия данных. Такой набор покрывает большинство скриптовых задач и позволяет удобно работать с текстом, числами, коллекциями и результатами вычислений.</p>
+<p>Числа используются для арифметики, индексов, счетчиков и измерений. Строки применяются для текста, сообщений, имен файлов и данных, полученных из внешних источников. Логические значения нужны для условий и проверок. Списки удобны для упорядоченных последовательностей, а словари — для пар «ключ-значение», когда нужен быстрый доступ по имени.</p>
+<h2 id="работа-со-значениями">Работа со значениями</h2>
+<p>Каждое значение в программе имеет смысл, который определяется контекстом использования. Одно и то же число может быть счетчиком, индексом, идентификатором или результатом вычисления. Поэтому в языке важна не только сама величина, но и место, где она появляется. Это же относится к строкам: строка может быть текстом сообщения, путем, ключом словаря или частью шаблона.</p>
+<p>Такой подход позволяет писать компактный код без излишней формализации. При этом автор скрипта сохраняет ответственность за правильную интерпретацию данных. Язык предоставляет удобные механизмы хранения и передачи значений, но логика использования этих значений описывается в программе явно.</p>
+<h2 id="переменные-и-области-видимости">Переменные и области видимости</h2>
+<p>Переменные позволяют сохранять результаты вычислений и использовать их позже. Объявление переменной связывает имя со значением. После этого имя можно применять в выражениях, передачах в функции и условиях. Такой механизм делает код многоразовым и избавляет от повторного вычисления одних и тех же значений.</p>
+<p>Области видимости определяют, где имя доступно для чтения и изменения. Глобальная область видна во всем скрипте, локальные области создаются функциями и блоками. Это позволяет разделять программу на независимые части. Хорошая практика состоит в том, чтобы держать переменные как можно ближе к месту их использования и не делать глобальными значения, которые нужны только внутри одной функции.</p>
+<h2 id="функции">Функции</h2>
+<p>Функции — основной способ структурировать логику. Функция принимает аргументы, выполняет тело и возвращает результат. Она позволяет дать имя повторяющемуся действию и вызывать его в разных местах программы. Это снижает дублирование, упрощает исправление ошибок и делает поведение скрипта более предсказуемым.</p>
+<p>Пример функции:</p>
+<pre><code class="language-ozvx">fn greet(name) {
+  return &quot;Hello, &quot; + name
+}
+
+print(greet(&quot;Ozvyx&quot;))
+</code></pre>
+<p>Функция полезна тогда, когда у нее есть одна ясная обязанность. Если функция делает слишком много вещей, ее стоит разбить на несколько более мелких. Такой стиль помогает читать код и быстро находить место, где именно принимается нужное решение.</p>
+<h2 id="управляющие-конструкции">Управляющие конструкции</h2>
+<p>Управляющие конструкции позволяют менять порядок выполнения программы. Условия выбирают ветку поведения в зависимости от данных. Циклы повторяют действия над элементами последовательности или до достижения нужного результата. Возврат из функции завершает текущий вызов и передает результат наружу.</p>
+<p>Условия должны быть простыми для чтения. Если проверка становится слишком длинной, ее лучше вынести в переменную или функцию с понятным именем. Тогда основная логика программы сохраняется в виде коротких утверждений, а детали проверки прячутся за осмысленным именем. Это особенно важно в скриптах, где часто приходится проверять наличие данных, формат значений и состояние окружения.</p>
+<h2 id="коллекции">Коллекции</h2>
+<p>Списки и словари дают возможность работать с наборами значений. Список хранит элементы в заданном порядке и позволяет обращаться к ним по индексу. Словарь хранит пары «ключ-значение» и удобен там, где доступ нужен по имени, а не по числовой позиции. Вместе эти структуры покрывают значительную часть задач по обработке данных.</p>
+<p>Коллекции хорошо сочетаются с функциями. Функция может принимать список, преобразовывать его элементы, фильтровать значения и возвращать новый результат. Такой стиль делает код компактным и выразительным. При этом важно сохранять предсказуемость: лучше изменять данные явно, чем прятать изменения глубоко внутри побочных вызовов.</p>
+<h2 id="интеграция-с-javascript-и-typescript">Интеграция с JavaScript и TypeScript</h2>
+<p>OzvyxScript рассчитан на взаимодействие с экосистемой JavaScript и TypeScript. Это означает, что его можно использовать как скриптовый слой внутри приложений, запускать из окружения Node.js и подключать к инструментам сборки. Такой подход позволяет применять язык там, где уже существует инфраструктура на JavaScript.</p>
+<p>Интеграция полезна в нескольких сценариях. Первый сценарий — встраивание исполняемых сценариев в приложение. Второй — автоматизация сборки и служебных задач. Третий — использование языка как промежуточного слоя между пользовательским описанием действия и фактическим выполнением операции в приложении. Во всех случаях важно сохранять чистые границы между скриптом и внешним кодом.</p>
+<h2 id="безопасность">Безопасность</h2>
+<p>Скриптовый язык, который выполняется в приложении, должен учитывать вопросы безопасности. Программа не должна получать доступ к данным и операциям, которые ей не нужны. Разграничение доступа, контроль встроенных функций и аккуратная работа с внешними ресурсами являются обязательной частью проектирования исполняющей среды.</p>
+<p>Безопасность также связана с предсказуемостью. Код должен выполняться одинаково при одинаковых входных данных, а потенциально опасные действия должны быть явно выражены. Это снижает риск случайного изменения важных данных и упрощает разбор инцидентов, если что-то пошло не так во время выполнения.</p>
+<h2 id="производительность">Производительность</h2>
+<p>Для скриптового языка производительность складывается из нескольких факторов: скорость запуска, эффективность выполнения базовых операций, расходы на разбор исходного текста и удобство работы с памятью. В большинстве практических сценариев важнее быстрый запуск и малая задержка до получения результата, чем пиковая скорость длительных вычислений.</p>
+<p>Поэтому оптимизация в OzvyxScript должна быть направлена на короткие сценарии, частые вызовы и простые операции. Если скрипт работает с большими данными, его структура должна быть прозрачной: лишние копирования объектов, скрытые циклы и запутанные вызовы увеличивают время выполнения и усложняют диагностику. Простой код чаще оказывается быстрее сложного кода с неочевидными накладными расходами.</p>
+<h2 id="инструменты-и-окружение">Инструменты и окружение</h2>
+<p>Язык существует не сам по себе, а внутри окружения. Окружение включает интерпретатор, командную строку, файлы, переменные среды и средства запуска. Чем ровнее работают эти части, тем приятнее использовать язык в повседневных задачах. Поэтому большое значение имеют единые правила именования, стабильная структура репозитория и предсказуемое поведение команд.</p>
+<p>В контексте GitHub Pages окружение документации тоже имеет значение. Сайт должен открываться без сборки через Jekyll, должен корректно отдавать русские и английские разделы и должен быть пригоден для быстрого обновления. Для этого в корне репозитория используется файл <code>index.html</code>, а служебный файл <code>.nojekyll</code> отключает лишнюю обработку со стороны Pages.</p>
+<h2 id="документация">Документация</h2>
+<p>Русская документация находится в папке <code>Russian-Docs</code>, английская — в папке <code>English-Docs</code>. Каждый документ имеет понятную тему: обзор, установка, быстрый старт и дальнейшие разделы. Это позволяет читателю выбрать нужный уровень погружения и не читать весь объем подряд, если нужен только конкретный ответ.</p>
+<h2 id="терминология">Терминология</h2>
+<p>Для единообразия используются следующие термины:</p>
+<ul>
+<li>скрипт — программа на OzvyxScript;</li>
+<li>интерпретатор — компонент, который разбирает и выполняет код;</li>
+<li>выражение — конструкция, которая возвращает значение;</li>
+<li>объявление — конструкция, которая вводит имя или сущность;</li>
+<li>функция — именованный блок логики с возможностью вызова;</li>
+<li>модуль — логически связанная часть программы или библиотеки;</li>
+<li>окружение — контекст выполнения, включая переменные и доступные функции;</li>
+<li>область видимости — часть программы, где имя доступно для использования;</li>
+<li>значение — данные, которые хранятся в переменной или возвращаются выражением;</li>
+<li>коллекция — структура, которая хранит несколько значений в одном объекте.</li>
+</ul>
+<h2 id="связанные-документы">Связанные документы</h2>
+<p><a href="03-quickstart.html">Быстрый старт</a> · <a href="07-syntax-reference.html">Справочник по синтаксису</a> · <a href="13-changelog.html">История изменений</a></p>
+</article>
+      <nav class="article-pager" aria-label="Document navigation"><span></span><a class="pager-card next" href="../Russian-Docs/02-installation.html"><span>Следующий раздел</span><strong>Установка и настройка →</strong></a></nav>
+      <footer class="article-footer"><span>© 2026 OzvyxScript · MIT License</span><a href="https://github.com/mixailneAI/OzvyxScript" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a></footer>
+    </main>
+    <aside class="toc-panel" aria-label="Table of contents"><div class="toc-sticky"><div class="toc-title">На этой странице</div><nav id="toc-list"><span class="toc-empty">Заголовки появятся здесь</span></nav><div class="toc-bottom"><span class="toc-line"></span><span>OZVYXSCRIPT / 1.0.0</span></div></div></aside>
+  </div>
+  <script defer src="../site/assets/app.js"></script>
+</body>
+</html>

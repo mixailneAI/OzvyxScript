@@ -1,0 +1,628 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090f1d">
+  <meta name="description" content="Язык и синтаксис Содержание Исходный файл Порядок выполнения Лексика Литералы Операторы Выражения Вызов функции как выражение Переменные Повторное присваивание Имена переменных Переменные и функции Функции Аргументы Возв">
+  <meta property="og:title" content="Язык и синтаксис — OzvyxScript">
+  <meta property="og:description" content="Язык и синтаксис Содержание Исходный файл Порядок выполнения Лексика Литералы Операторы Выражения Вызов функции как выражение Переменные Повторное присваивание Имена переменных Переменные и функции Функции Аргументы Возв">
+  <meta property="og:type" content="article">
+  <title>Язык и синтаксис — OzvyxScript Docs</title>
+  <link rel="icon" href="../site/assets/brand.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../site/assets/styles.css">
+</head>
+<body data-site-root="../" data-page-id="russian-docs/05-language" data-lang="ru">
+  <div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
+  <header class="topbar">
+    <a class="brand" href="../index.html" aria-label="OzvyxScript home">
+      <span class="brand-mark">O<span>.</span></span><span class="brand-word">Ozvyx<span>Script</span></span>
+    </a>
+    <div class="topbar-center"><span class="topbar-context">Руководство</span><span class="release-pill">v1.0.0 <i></i> Release</span></div>
+    <div class="topbar-actions">
+      <label class="global-search"><span class="search-icon">⌕</span><input type="search" id="doc-search" placeholder="Поиск по документации…" autocomplete="off"><kbd>Ctrl K</kbd></label>
+      <div id="search-results" class="search-results" hidden></div>
+      <a class="top-link language-switch" href="../English-Docs/05-language.html">English</a>
+      <button class="icon-button" id="theme-toggle" type="button" aria-label="Переключить тему" title="Переключить тему">◐</button>
+      <button class="icon-button mobile-menu-button" id="mobile-menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false">☰</button>
+    </div>
+  </header>
+  <div class="mobile-scrim" id="mobile-scrim"></div>
+  <div class="docs-layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-heading"><span>НАВИГАЦИЯ</span><span class="sidebar-version">01 / 1.0.0</span></div>
+      <nav class="side-nav" aria-label="Documentation navigation"><div class="nav-group"><div class="nav-group-title">Руководство</div><div class="nav-items"><a class="nav-link" href="../Russian-Docs/01-overview.html" data-page-link="russian-docs/01-overview"><span class="nav-link-text">Обзор OzvyxScript</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/02-installation.html" data-page-link="russian-docs/02-installation"><span class="nav-link-text">Установка и настройка</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/03-quickstart.html" data-page-link="russian-docs/03-quickstart"><span class="nav-link-text">Быстрый старт</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/04-practices.html" data-page-link="russian-docs/04-practices"><span class="nav-link-text">Практические приёмы</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link is-active" href="../Russian-Docs/05-language.html" data-page-link="russian-docs/05-language"><span class="nav-link-text">Язык и синтаксис</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/06-cli.html" data-page-link="russian-docs/06-cli"><span class="nav-link-text">CLI и командная строка</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/07-syntax-reference.html" data-page-link="russian-docs/07-syntax-reference"><span class="nav-link-text">Справочник по синтаксису</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/08-standard-library.html" data-page-link="russian-docs/08-standard-library"><span class="nav-link-text">Стандартная библиотека</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/09-errors.html" data-page-link="russian-docs/09-errors"><span class="nav-link-text">Руководство по ошибкам и диагностике</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/10-architecture.html" data-page-link="russian-docs/10-architecture"><span class="nav-link-text">Архитектура интерпретатора</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/11-extending.html" data-page-link="russian-docs/11-extending"><span class="nav-link-text">Руководство по расширению и встраиванию</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/12-faq.html" data-page-link="russian-docs/12-faq"><span class="nav-link-text">Часто задаваемые вопросы</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/13-changelog.html" data-page-link="russian-docs/13-changelog"><span class="nav-link-text">История изменений</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/14-migration.html" data-page-link="russian-docs/14-migration"><span class="nav-link-text">Руководство по миграции</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a></div></div><div class="nav-group"><div class="nav-group-title">Спецификация языка</div><div class="nav-items"><a class="nav-link" href="../spec/OzvyxScript-Language-Specification-1.0.0-RU.html" data-page-link="spec/ozvyxscript-language-specification-1.0.0-ru"><span class="nav-link-text">OzvyxScript Language Specification 1.0.0</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../spec/README.html" data-page-link="spec/readme"><span class="nav-link-text">OzvyxScript 1.0.0 Language Specification</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a></div></div><div class="nav-group"><div class="nav-group-title">Архитектура и разработка</div><div class="nav-items"><a class="nav-link" href="../architecture/ADR-0001-0012-RU.html" data-page-link="architecture/adr-0001-0012-ru"><span class="nav-link-text">Architecture Decision Records — OzvyxScript 1.0.0 → Release</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../architecture/COMPATIBILITY-STRATEGY-1.0.0-RU.html" data-page-link="architecture/compatibility-strategy-1.0.0-ru"><span class="nav-link-text">OzvyxScript — Compatibility Strategy 1.0.0</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../architecture/REGRESSION-BASELINE-1.0.0-RU.html" data-page-link="architecture/regression-baseline-1.0.0-ru"><span class="nav-link-text">OzvyxScript 1.0.0 — Regression Baseline и Release QA Plan</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../architecture/RELEASE-DECISIONS-1.0.0.html" data-page-link="architecture/release-decisions-1.0.0"><span class="nav-link-text">OzvyxScript 1.0.0 Release — принятые архитектурные решения</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a></div></div><div class="nav-group"><div class="nav-group-title">О проекте</div><div class="nav-items"><a class="nav-link" href="../BREAKING-CHANGES.html" data-page-link="breaking-changes"><span class="nav-link-text">OzvyxScript 1.0.0 Beta → Release compatibility notes</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../CHANGELOG.html" data-page-link="changelog"><span class="nav-link-text">Changelog</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../CONTRIBUTING.html" data-page-link="contributing"><span class="nav-link-text">Contributing to OzvyxScript</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../README.html" data-page-link="readme"><span class="nav-link-text">OzvyxScript</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../RELEASE-MANIFEST.html" data-page-link="release-manifest"><span class="nav-link-text">OzvyxScript 1.0.0 Release — Build Manifest</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../SECURITY.html" data-page-link="security"><span class="nav-link-text">Security Policy</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a></div></div></nav>
+      <div class="sidebar-bottom"><a href="../README.html">О проекте</a><a href="https://github.com/mixailneAI/OzvyxScript" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+    </aside>
+    <main class="article-main" id="main-content">
+      <div class="article-toolbar">
+        <a class="back-home" href="../index.html">← На главную</a>
+        <div class="article-tools"><span class="reading-time">◷ 9 мин. чтения</span><button class="text-button" type="button" id="print-page">Печать</button></div>
+      </div>
+      <div class="article-heading-meta"><span class="article-category">Руководство</span><span class="meta-dot">·</span><span>Русский</span><span class="meta-dot">·</span><span>OzvyxScript 1.0.0</span></div>
+      <div class="article-actions"><a class="download-button" href="../Russian-Docs/05-language.md" download>↓ <span>Скачать Markdown</span></a><span class="source-note">Исходный файл сохранён отдельно</span></div>
+      <details class="mobile-toc" id="mobile-toc"><summary>На этой странице</summary><nav id="mobile-toc-list"></nav></details>
+      <article class="prose" id="article"><h1 id="язык-и-синтаксис">Язык и синтаксис</h1>
+<h2 id="содержание">Содержание</h2>
+<ul>
+<li><a href="#%D0%B8%D1%81%D1%85%D0%BE%D0%B4%D0%BD%D1%8B%D0%B9-%D1%84%D0%B0%D0%B9%D0%BB">Исходный файл</a></li>
+<li><a href="#%D0%BF%D0%BE%D1%80%D1%8F%D0%B4%D0%BE%D0%BA-%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F">Порядок выполнения</a></li>
+<li><a href="#%D0%BB%D0%B5%D0%BA%D1%81%D0%B8%D0%BA%D0%B0">Лексика</a></li>
+<li><a href="#%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D0%BB%D1%8B">Литералы</a></li>
+<li><a href="#%D0%BE%D0%BF%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80%D1%8B">Операторы</a></li>
+<li><a href="#%D0%B2%D1%8B%D1%80%D0%B0%D0%B6%D0%B5%D0%BD%D0%B8%D1%8F">Выражения</a></li>
+<li><a href="#%D0%B2%D1%8B%D0%B7%D0%BE%D0%B2-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8-%D0%BA%D0%B0%D0%BA-%D0%B2%D1%8B%D1%80%D0%B0%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5">Вызов функции как выражение</a></li>
+<li><a href="#%D0%BF%D0%B5%D1%80%D0%B5%D0%BC%D0%B5%D0%BD%D0%BD%D1%8B%D0%B5">Переменные</a></li>
+<li><a href="#%D0%BF%D0%BE%D0%B2%D1%82%D0%BE%D1%80%D0%BD%D0%BE%D0%B5-%D0%BF%D1%80%D0%B8%D1%81%D0%B2%D0%B0%D0%B8%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5">Повторное присваивание</a></li>
+<li><a href="#%D0%B8%D0%BC%D0%B5%D0%BD%D0%B0-%D0%BF%D0%B5%D1%80%D0%B5%D0%BC%D0%B5%D0%BD%D0%BD%D1%8B%D1%85">Имена переменных</a></li>
+<li><a href="#%D0%BF%D0%B5%D1%80%D0%B5%D0%BC%D0%B5%D0%BD%D0%BD%D1%8B%D0%B5-%D0%B8-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8">Переменные и функции</a></li>
+<li><a href="#%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8">Функции</a></li>
+<li><a href="#%D0%B0%D1%80%D0%B3%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D1%8B">Аргументы</a></li>
+<li><a href="#%D0%B2%D0%BE%D0%B7%D0%B2%D1%80%D0%B0%D1%82-%D0%B7%D0%BD%D0%B0%D1%87%D0%B5%D0%BD%D0%B8%D1%8F">Возврат значения</a></li>
+<li><a href="#%D1%83%D1%81%D0%BB%D0%BE%D0%B2%D0%B8%D1%8F">Условия</a></li>
+<li><a href="#%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C-%D0%B2%D0%B8%D0%B4%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D0%B8">Область видимости</a></li>
+<li><a href="#%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8-%D0%B8-%D0%B8%D0%B7%D0%BE%D0%BB%D1%8F%D1%86%D0%B8%D1%8F-%D0%B4%D0%B5%D0%B9%D1%81%D1%82%D0%B2%D0%B8%D0%B9">Функции и изоляция действий</a></li>
+<li><a href="#%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8-%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F">Ошибки выполнения</a></li>
+<li><a href="#%D0%BF%D0%BE%D0%BB%D0%BD%D1%8B%D0%B9-%D0%BF%D1%80%D0%B8%D0%BC%D0%B5%D1%80">Полный пример</a></li>
+<li><a href="#%D0%B8%D1%82%D0%BE%D0%B3%D0%BE%D0%B2%D0%B0%D1%8F-%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B0-%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0">Итоговая структура языка</a></li>
+</ul>
+<p><a href="../English-Docs/05-language.html">English version</a> · <a href="../README.html">README проекта</a></p>
+<p>Этот документ описывает базовый синтаксис языка OzvyxScript. Он фиксирует основные элементы программы: исходный файл, идентификаторы, литералы, операторы, переменные, функции, условия и правила выполнения.</p>
+<h2 id="исходный-файл">Исходный файл</h2>
+<p>Программа на OzvyxScript хранится в текстовом файле с расширением <code>.ozvx</code>. Файл читается как текст в кодировке UTF-8. Содержимое файла обрабатывается сверху вниз.</p>
+<p>Пустые строки не влияют на выполнение. Они могут использоваться для визуального разделения частей кода.</p>
+<p>Пример минимального файла:</p>
+<pre><code class="language-ozvx">print(&quot;Ozvyx&quot;)
+</code></pre>
+<p>Такой файл можно выполнить командой:</p>
+<pre><code class="language-bash">node dist/cli.js run script.ozvx
+</code></pre>
+<p>Если файл находится в текущей директории, достаточно указать только его имя.</p>
+<h2 id="порядок-выполнения">Порядок выполнения</h2>
+<p>Код выполняется последовательно. Если в файле сначала объявляется переменная, затем функция, а затем вызов, интерпретатор проходит эти элементы в том порядке, в котором они записаны.</p>
+<p>Пример:</p>
+<pre><code class="language-ozvx">let name = &quot;Ozvyx&quot;
+
+fn makeMessage(value) {
+  return &quot;Hello, &quot; + value
+}
+
+print(makeMessage(name))
+</code></pre>
+<p>Ожидаемый вывод:</p>
+<pre><code class="language-text">Hello, Ozvyx
+</code></pre>
+<p>В этом файле сначала создаётся значение переменной <code>name</code>, затем объявляется функция <code>makeMessage</code>, затем выполняется вызов функции с передачей значения.</p>
+<h2 id="лексика">Лексика</h2>
+<p>Лексика языка состоит из идентификаторов, литералов, операторов, разделителей и ключевых слов.</p>
+<h3 id="идентификаторы">Идентификаторы</h3>
+<p>Идентификатор — это имя переменной или функции. Имя должно начинаться с буквы или символа подчеркивания. Дальше могут идти буквы, цифры и символы подчеркивания.</p>
+<p>Правильные имена:</p>
+<pre><code class="language-ozvx">let value = 1
+let user_name = &quot;Ozvyx&quot;
+let counter2 = 10
+
+fn getName() {
+  return &quot;Ozvyx&quot;
+}
+</code></pre>
+<p>Имена не должны начинаться с цифры:</p>
+<pre><code class="language-ozvx">let 2value = 1
+</code></pre>
+<p>Такая запись является ошибочной.</p>
+<h3 id="ключевые-слова">Ключевые слова</h3>
+<p>В базовом наборе языка используются следующие ключевые слова:</p>
+<pre><code class="language-text">let
+fn
+if
+else
+return
+true
+false
+</code></pre>
+<p><code>let</code> объявляет переменную.<br />
+<code>fn</code> объявляет функцию.<br />
+<code>if</code> и <code>else</code> задают ветвление.<br />
+<code>return</code> возвращает результат из функции.<br />
+<code>true</code> и <code>false</code> представляют логические значения.</p>
+<h3 id="разделители">Разделители</h3>
+<p>В коде используются круглые скобки, фигурные скобки, запятые и знак равенства.</p>
+<p>Круглые скобки применяются при вызове функций и в условиях:</p>
+<pre><code class="language-ozvx">fn add(a, b) {
+  return a + b
+}
+
+print(add(2, 3))
+</code></pre>
+<p>Фигурные скобки задают тело функции и блоки условий:</p>
+<pre><code class="language-ozvx">fn check(value) {
+  if value &gt; 0 {
+    return &quot;positive&quot;
+  }
+
+  return &quot;not positive&quot;
+}
+</code></pre>
+<h2 id="литералы">Литералы</h2>
+<p>Литерал — это запись значения прямо в коде.</p>
+<h3 id="числовые-литералы">Числовые литералы</h3>
+<p>Числа используются для арифметики и сравнений.</p>
+<pre><code class="language-ozvx">let count = 10
+let price = 250
+let ratio = 0.5
+
+print(count)
+print(price)
+print(ratio)
+</code></pre>
+<p>Ожидаемый вывод:</p>
+<pre><code class="language-text">10
+250
+0.5
+</code></pre>
+<h3 id="строковые-литералы">Строковые литералы</h3>
+<p>Строка заключается в двойные кавычки.</p>
+<pre><code class="language-ozvx">let name = &quot;Ozvyx&quot;
+let message = &quot;Hello&quot;
+
+print(name)
+print(message)
+</code></pre>
+<p>Ожидаемый вывод:</p>
+<pre><code class="language-text">Ozvyx
+Hello
+</code></pre>
+<p>Строки можно соединять оператором <code>+</code>.</p>
+<pre><code class="language-ozvx">let first = &quot;Ozvyx&quot;
+let second = &quot;Script&quot;
+
+print(first + second)
+</code></pre>
+<p>Ожидаемый вывод:</p>
+<pre><code class="language-text">OzvyxScript
+</code></pre>
+<h3 id="логические-литералы">Логические литералы</h3>
+<p>Логические значения представляют истину и ложь.</p>
+<pre><code class="language-ozvx">let enabled = true
+let finished = false
+
+print(enabled)
+print(finished)
+</code></pre>
+<p>Ожидаемый вывод:</p>
+<pre><code class="language-text">true
+false
+</code></pre>
+<p>Логические значения используются в условиях и функциях, которые проверяют состояние.</p>
+<h2 id="операторы">Операторы</h2>
+<p>Операторы выполняют действия над значениями.</p>
+<h3 id="арифметические-операторы">Арифметические операторы</h3>
+<pre><code class="language-ozvx">let a = 10
+let b = 4
+
+print(a + b)
+print(a - b)
+print(a * b)
+print(a / b)
+</code></pre>
+<p>Ожидаемый вывод:</p>
+<pre><code class="language-text">14
+6
+40
+2.5
+</code></pre>
+<h3 id="операторы-сравнения">Операторы сравнения</h3>
+<p>Операторы сравнения возвращают логическое значение.</p>
+<pre><code class="language-ozvx">let x = 7
+
+print(x &gt; 5)
+print(x &lt; 5)
+print(x == 7)
+print(x != 7)
+print(x &gt;= 7)
+print(x &lt;= 6)
+</code></pre>
+<p>Ожидаемый вывод:</p>
+<pre><code class="language-text">true
+false
+true
+false
+true
+false
+</code></pre>
+<h3 id="оператор-присваивания">Оператор присваивания</h3>
+<p>Оператор <code>=</code> присваивает значение переменной.</p>
+<pre><code class="language-ozvx">let value = 1
+
+print(value)
+
+value = 2
+
+print(value)
+</code></pre>
+<p>Ожидаемый вывод:</p>
+<pre><code class="language-text">1
+2
+</code></pre>
+<p>Переменная, объявленная через <code>let</code>, может получать новое значение.</p>
+<h3 id="строковый-оператор">Строковый оператор</h3>
+<p>Оператор <code>+</code> соединяет строки.</p>
+<pre><code class="language-ozvx">let left = &quot;Ozvyx&quot;
+let right = &quot;ready&quot;
+
+print(left + &quot; is &quot; + right)
+</code></pre>
+<p>Ожидаемый вывод:</p>
+<pre><code class="language-text">Ozvyx is ready
+</code></pre>
+<p>Если в соединении участвуют числа и строки, результат приводится к строковому представлению в контексте операции.</p>
+<h2 id="выражения">Выражения</h2>
+<p>Выражение — это конструкция, которая возвращает значение.</p>
+<p>Примеры выражений:</p>
+<pre><code class="language-ozvx">1 + 2
+&quot;Ozvyx&quot; + &quot;Script&quot;
+5 &gt; 3
+add(2, 3)
+</code></pre>
+<p>Выражение может быть частью другого выражения.</p>
+<pre><code class="language-ozvx">let a = 2
+let b = 3
+let sum = a + b
+let doubled = sum * 2
+
+print(doubled)
+</code></pre>
+<p>Ожидаемый вывод:</p>
+<pre><code class="language-text">10
+</code></pre>
+<p>Здесь <code>a + b</code> является выражением, которое возвращает <code>5</code>. Затем это значение сохраняется в переменной <code>sum</code>. Выражение <code>sum * 2</code> возвращает <code>10</code>.</p>
+<h2 id="вызов-функции-как-выражение">Вызов функции как выражение</h2>
+<p>Если функция возвращает значение, её вызов является выражением.</p>
+<pre><code class="language-ozvx">fn add(a, b) {
+  return a + b
+}
+
+let result = add(4, 6)
+
+print(result)
+</code></pre>
+<p>Ожидаемый вывод:</p>
+<pre><code class="language-text">10
+</code></pre>
+<p>Вызов функции можно использовать внутри другого вызова.</p>
+<pre><code class="language-ozvx">fn add(a, b) {
+  return a + b
+}
+
+fn format(value) {
+  return &quot;Result: &quot; + value
+}
+
+print(format(add(2, 3)))
+</code></pre>
+<p>Ожидаемый вывод:</p>
+<pre><code class="language-text">Result: 5
+</code></pre>
+<p>Здесь сначала выполняется <code>add(2, 3)</code>, затем результат передаётся в <code>format</code>.</p>
+<h2 id="переменные">Переменные</h2>
+<p>Переменная связывает имя со значением. Объявление переменной выполняется через <code>let</code>.</p>
+<pre><code class="language-ozvx">let title = &quot;OzvyxScript&quot;
+let version = 1
+let active = true
+
+print(title)
+print(version)
+print(active)
+</code></pre>
+<p>Ожидаемый вывод:</p>
+<pre><code class="language-text">OzvyxScript
+1
+true
+</code></pre>
+<h2 id="повторное-присваивание">Повторное присваивание</h2>
+<p>Переменную можно изменить.</p>
+<pre><code class="language-ozvx">let value = 1
+
+print(value)
+
+value = 2
+
+print(value)
+
+value = value + 10
+
+print(value)
+</code></pre>
+<p>Ожидаемый вывод:</p>
+<pre><code class="language-text">1
+2
+12
+</code></pre>
+<h2 id="имена-переменных">Имена переменных</h2>
+<p>Имя переменной должно объяснять значение.</p>
+<p>Плохо:</p>
+<pre><code class="language-ozvx">let x = 5
+let y = 10
+let z = x * y
+</code></pre>
+<p>Лучше:</p>
+<pre><code class="language-ozvx">let width = 5
+let height = 10
+let area = width * height
+</code></pre>
+<p>Второй вариант читается легче, потому что имена показывают смысл данных.</p>
+<h2 id="переменные-и-функции">Переменные и функции</h2>
+<p>Переменные можно передавать в функции.</p>
+<pre><code class="language-ozvx">let userName = &quot;Ozvyx&quot;
+
+fn greet(name) {
+  return &quot;Hello, &quot; + name
+}
+
+print(greet(userName))
+</code></pre>
+<p>Ожидаемый вывод:</p>
+<pre><code class="language-text">Hello, Ozvyx
+</code></pre>
+<p>В этом примере переменная <code>userName</code> хранит данные, а функция <code>greet</code> использует их как аргумент.</p>
+<h2 id="функции">Функции</h2>
+<p>Функция объявляется через <code>fn</code>. После имени указывается список аргументов в круглых скобках, затем тело в фигурных скобках.</p>
+<p>Общий вид:</p>
+<pre><code class="language-ozvx">fn name(argument1, argument2) {
+  return value
+}
+</code></pre>
+<p>Пример:</p>
+<pre><code class="language-ozvx">fn add(a, b) {
+  return a + b
+}
+
+print(add(2, 3))
+</code></pre>
+<p>Ожидаемый вывод:</p>
+<pre><code class="language-text">5
+</code></pre>
+<h2 id="аргументы">Аргументы</h2>
+<p>Аргументы — это значения, которые передаются в функцию при вызове.</p>
+<pre><code class="language-ozvx">fn describe(name, version) {
+  return name + &quot; v&quot; + version
+}
+
+print(describe(&quot;OzvyxScript&quot;, 1))
+</code></pre>
+<p>Ожидаемый вывод:</p>
+<pre><code class="language-text">OzvyxScript v1
+</code></pre>
+<p>Функция может принимать несколько аргументов. Порядок аргументов важен.</p>
+<pre><code class="language-ozvx">fn subtract(a, b) {
+  return a - b
+}
+
+print(subtract(10, 4))
+print(subtract(4, 10))
+</code></pre>
+<p>Ожидаемый вывод:</p>
+<pre><code class="language-text">6
+-6
+</code></pre>
+<h2 id="возврат-значения">Возврат значения</h2>
+<p>Для возврата результата используется <code>return</code>.</p>
+<pre><code class="language-ozvx">fn isPositive(value) {
+  if value &gt; 0 {
+    return true
+  }
+
+  return false
+}
+
+print(isPositive(5))
+print(isPositive(-1))
+</code></pre>
+<p>Ожидаемый вывод:</p>
+<pre><code class="language-text">true
+false
+</code></pre>
+<p>Если функция должна передать результат дальше, она должна использовать <code>return</code>.</p>
+<h2 id="условия">Условия</h2>
+<p>Условия позволяют выполнять разные действия в зависимости от данных.</p>
+<h3 id="базовая-форма">Базовая форма</h3>
+<pre><code class="language-ozvx">let value = 8
+
+if value &gt; 5 {
+  print(&quot;high&quot;)
+} else {
+  print(&quot;low&quot;)
+}
+</code></pre>
+<p>Ожидаемый вывод:</p>
+<pre><code class="language-text">high
+</code></pre>
+<p>Если условие истинно, выполняется блок после <code>if</code>. Если ложно, выполняется блок после <code>else</code>.</p>
+<h3 id="условие-внутри-функции">Условие внутри функции</h3>
+<pre><code class="language-ozvx">fn state(value) {
+  if value {
+    return &quot;on&quot;
+  }
+
+  return &quot;off&quot;
+}
+
+print(state(true))
+print(state(false))
+</code></pre>
+<p>Ожидаемый вывод:</p>
+<pre><code class="language-text">on
+off
+</code></pre>
+<h3 id="несколько-проверок">Несколько проверок</h3>
+<p>Если нужно проверить несколько вариантов, можно использовать несколько <code>if</code>.</p>
+<pre><code class="language-ozvx">fn level(score) {
+  if score &gt; 90 {
+    return &quot;expert&quot;
+  }
+
+  if score &gt; 60 {
+    return &quot;normal&quot;
+  }
+
+  return &quot;basic&quot;
+}
+
+print(level(95))
+print(level(75))
+print(level(20))
+</code></pre>
+<p>Ожидаемый вывод:</p>
+<pre><code class="language-text">expert
+normal
+basic
+</code></pre>
+<p>В этом примере каждая проверка выполняется по очереди. Если одна из них возвращает результат, дальнейшие ветки уже не нужны.</p>
+<h3 id="сравнение-строк">Сравнение строк</h3>
+<pre><code class="language-ozvx">fn checkName(name) {
+  if name == &quot;Ozvyx&quot; {
+    return &quot;known&quot;
+  }
+
+  return &quot;unknown&quot;
+}
+
+print(checkName(&quot;Ozvyx&quot;))
+print(checkName(&quot;Other&quot;))
+</code></pre>
+<p>Ожидаемый вывод:</p>
+<pre><code class="language-text">known
+unknown
+</code></pre>
+<h2 id="область-видимости">Область видимости</h2>
+<p>Область видимости определяет, где доступно имя.</p>
+<p>Переменная, объявленная на верхнем уровне файла, доступна ниже по коду.</p>
+<pre><code class="language-ozvx">let name = &quot;Ozvyx&quot;
+
+fn show() {
+  return name
+}
+
+print(show())
+</code></pre>
+<p>Ожидаемый вывод:</p>
+<pre><code class="language-text">Ozvyx
+</code></pre>
+<p>Переменная, объявленная внутри функции, доступна только внутри этой функции.</p>
+<pre><code class="language-ozvx">fn makeValue() {
+  let inner = 10
+  return inner
+}
+
+print(makeValue())
+</code></pre>
+<p>Ожидаемый вывод:</p>
+<pre><code class="language-text">10
+</code></pre>
+<p>Если имя объявлено внутри функции, его нельзя использовать снаружи этой функции. Такое разделение уменьшает случайные конфликты между частями программы.</p>
+<h2 id="функции-и-изоляция-действий">Функции и изоляция действий</h2>
+<p>Функции позволяют изолировать логику. Если действие нужно выполнить в одном месте, его можно оформить как функцию и вызывать там, где оно необходимо.</p>
+<pre><code class="language-ozvx">fn makeLabel(name) {
+  return &quot;Service: &quot; + name
+}
+
+print(makeLabel(&quot;gateway&quot;))
+print(makeLabel(&quot;storage&quot;))
+</code></pre>
+<p>Ожидаемый вывод:</p>
+<pre><code class="language-text">Service: gateway
+Service: storage
+</code></pre>
+<p>В таком коде логика формирования метки находится в одном месте.</p>
+<h2 id="ошибки-выполнения">Ошибки выполнения</h2>
+<p>При выполнении скриптов могут возникать ошибки. Важно различать ошибки окружения и ошибки кода.</p>
+<h3 id="файл-не-найден">Файл не найден</h3>
+<p>Если запустить файл, которого нет:</p>
+<pre><code class="language-bash">node dist/cli.js run missing.ozvx
+</code></pre>
+<p>команда сообщит, что файл недоступен. В этом случае нужно проверить имя файла и текущую директорию:</p>
+<pre><code class="language-bash">pwd
+ls -la
+</code></pre>
+<h3 id="ошибка-синтаксиса">Ошибка синтаксиса</h3>
+<p>Если код содержит незакрытую скобку, неверное объявление функции или неправильную конструкцию, выполнение остановится с указанием места ошибки.</p>
+<p>Пример ошибочного кода:</p>
+<pre><code class="language-ozvx">fn broken( {
+  return 1
+}
+</code></pre>
+<p>Такой файл не будет выполнен, потому что объявление функции повреждено.</p>
+<h3 id="необъявленная-переменная">Необъявленная переменная</h3>
+<p>Если используется переменная, которая не была объявлена, программа не сможет продолжить.</p>
+<pre><code class="language-ozvx">print(missingValue)
+</code></pre>
+<p>Такой вызов приведёт к ошибке, потому что <code>missingValue</code> не существует.</p>
+<h3 id="неверное-число-аргументов">Неверное число аргументов</h3>
+<p>Если функция ожидает два аргумента, а вызывается с одним, это также является ошибкой.</p>
+<pre><code class="language-ozvx">fn add(a, b) {
+  return a + b
+}
+
+print(add(1))
+</code></pre>
+<p>В таком случае нужно проверить вызов функции и передать нужное количество аргументов.</p>
+<h2 id="полный-пример">Полный пример</h2>
+<p>Ниже приведён скрипт, который использует переменные, функции, условия и возврат результата.</p>
+<pre><code class="language-ozvx">let service = &quot;gateway&quot;
+let port = 8080
+let open = true
+
+fn statusText(state) {
+  if state {
+    return &quot;open&quot;
+  }
+
+  return &quot;closed&quot;
+}
+
+fn endpoint(name, p, state) {
+  return name + &quot;:&quot; + p + &quot; is &quot; + statusText(state)
+}
+
+print(endpoint(service, port, open))
+</code></pre>
+<p>Ожидаемый вывод:</p>
+<pre><code class="language-text">gateway:8080 is open
+</code></pre>
+<p>Если изменить <code>open</code> на <code>false</code>:</p>
+<pre><code class="language-ozvx">let open = false
+</code></pre>
+<p>вывод будет:</p>
+<pre><code class="language-text">gateway:8080 is closed
+</code></pre>
+<p>Этот пример показывает основной стиль построения кода:</p>
+<ul>
+<li>данные объявляются отдельно;</li>
+<li>действия находятся в функциях;</li>
+<li>результат получается через вызов функции;</li>
+<li>проверка состояния выполняется через условие.</li>
+</ul>
+<h2 id="итоговая-структура-языка">Итоговая структура языка</h2>
+<p>Базовый код на OzvyxScript строится из следующих элементов:</p>
+<ul>
+<li>переменные через <code>let</code>;</li>
+<li>функции через <code>fn</code>;</li>
+<li>возврат результата через <code>return</code>;</li>
+<li>условия через <code>if</code> и <code>else</code>;</li>
+<li>вывод через <code>print</code>;</li>
+<li>строки в двойных кавычках;</li>
+<li>числа без кавычек;</li>
+<li>логические значения <code>true</code> и <code>false</code>.</li>
+</ul>
+<p>Этих элементов достаточно для построения простых скриптов, отчетов, проверок и небольших вычислительных программ.</p>
+<h2 id="связанные-документы">Связанные документы</h2>
+<p><a href="07-syntax-reference.html">Справочник по синтаксису</a> · <a href="08-standard-library.html">Стандартная библиотека</a> · <a href="09-errors.html">Ошибки и диагностика</a></p>
+</article>
+      <nav class="article-pager" aria-label="Document navigation"><a class="pager-card" href="../Russian-Docs/04-practices.html"><span>Предыдущий раздел</span><strong>← Практические приёмы</strong></a><a class="pager-card next" href="../Russian-Docs/06-cli.html"><span>Следующий раздел</span><strong>CLI и командная строка →</strong></a></nav>
+      <footer class="article-footer"><span>© 2026 OzvyxScript · MIT License</span><a href="https://github.com/mixailneAI/OzvyxScript" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a></footer>
+    </main>
+    <aside class="toc-panel" aria-label="Table of contents"><div class="toc-sticky"><div class="toc-title">На этой странице</div><nav id="toc-list"><span class="toc-empty">Заголовки появятся здесь</span></nav><div class="toc-bottom"><span class="toc-line"></span><span>OZVYXSCRIPT / 1.0.0</span></div></div></aside>
+  </div>
+  <script defer src="../site/assets/app.js"></script>
+</body>
+</html>

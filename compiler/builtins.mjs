@@ -12,7 +12,7 @@ export function createBuiltins(interpreter) {
 
   env.define('len', builtin('len', (args, interp) => {
     const val = args[0];
-    if (typeof val === 'string') return val.length;
+    if (typeof val === 'string') return Array.from(val).length;
     if (val && val.kind === 'list') return val.items.length;
     if (val && val.kind === 'map') return Object.keys(val.data).length;
     throw new OzvyxError(`len не применим к типу ${interp.typeName(val)}`);

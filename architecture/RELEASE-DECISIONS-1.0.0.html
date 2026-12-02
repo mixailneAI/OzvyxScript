@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090f1d">
+  <meta name="description" content="OzvyxScript 1.0.0 Release — принятые архитектурные решения Статус: решения выбраны техническим руководителем по делегированию основателя и реализованы/зафиксированы в Release-дереве. Этот документ является итоговым источ">
+  <meta property="og:title" content="OzvyxScript 1.0.0 Release — принятые архитектурные решения — OzvyxScript">
+  <meta property="og:description" content="OzvyxScript 1.0.0 Release — принятые архитектурные решения Статус: решения выбраны техническим руководителем по делегированию основателя и реализованы/зафиксированы в Release-дереве. Этот документ является итоговым источ">
+  <meta property="og:type" content="article">
+  <title>OzvyxScript 1.0.0 Release — принятые архитектурные решения — OzvyxScript Docs</title>
+  <link rel="icon" href="../site/assets/brand.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../site/assets/styles.css">
+</head>
+<body data-site-root="../" data-page-id="architecture/release-decisions-1.0.0" data-lang="ru">
+  <div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
+  <header class="topbar">
+    <a class="brand" href="../index.html" aria-label="OzvyxScript home">
+      <span class="brand-mark">O<span>.</span></span><span class="brand-word">Ozvyx<span>Script</span></span>
+    </a>
+    <div class="topbar-center"><span class="topbar-context">Архитектура и разработка</span><span class="release-pill">v1.0.0 <i></i> Release</span></div>
+    <div class="topbar-actions">
+      <label class="global-search"><span class="search-icon">⌕</span><input type="search" id="doc-search" placeholder="Поиск по документации…" autocomplete="off"><kbd>Ctrl K</kbd></label>
+      <div id="search-results" class="search-results" hidden></div>
+      <a class="top-link language-switch" href="../architecture/RELEASE-DECISIONS-1.0.0-EN.html">English</a>
+      <button class="icon-button" id="theme-toggle" type="button" aria-label="Переключить тему" title="Переключить тему">◐</button>
+      <button class="icon-button mobile-menu-button" id="mobile-menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false">☰</button>
+    </div>
+  </header>
+  <div class="mobile-scrim" id="mobile-scrim"></div>
+  <div class="docs-layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-heading"><span>НАВИГАЦИЯ</span><span class="sidebar-version">01 / 1.0.0</span></div>
+      <nav class="side-nav" aria-label="Documentation navigation"><div class="nav-group"><div class="nav-group-title">Руководство</div><div class="nav-items"><a class="nav-link" href="../Russian-Docs/01-overview.html" data-page-link="russian-docs/01-overview"><span class="nav-link-text">Обзор OzvyxScript</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/02-installation.html" data-page-link="russian-docs/02-installation"><span class="nav-link-text">Установка и настройка</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/03-quickstart.html" data-page-link="russian-docs/03-quickstart"><span class="nav-link-text">Быстрый старт</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/04-practices.html" data-page-link="russian-docs/04-practices"><span class="nav-link-text">Практические приёмы</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/05-language.html" data-page-link="russian-docs/05-language"><span class="nav-link-text">Язык и синтаксис</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/06-cli.html" data-page-link="russian-docs/06-cli"><span class="nav-link-text">CLI и командная строка</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/07-syntax-reference.html" data-page-link="russian-docs/07-syntax-reference"><span class="nav-link-text">Справочник по синтаксису</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/08-standard-library.html" data-page-link="russian-docs/08-standard-library"><span class="nav-link-text">Стандартная библиотека</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/09-errors.html" data-page-link="russian-docs/09-errors"><span class="nav-link-text">Руководство по ошибкам и диагностике</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/10-architecture.html" data-page-link="russian-docs/10-architecture"><span class="nav-link-text">Архитектура интерпретатора</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/11-extending.html" data-page-link="russian-docs/11-extending"><span class="nav-link-text">Руководство по расширению и встраиванию</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/12-faq.html" data-page-link="russian-docs/12-faq"><span class="nav-link-text">Часто задаваемые вопросы</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/13-changelog.html" data-page-link="russian-docs/13-changelog"><span class="nav-link-text">История изменений</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/14-migration.html" data-page-link="russian-docs/14-migration"><span class="nav-link-text">Руководство по миграции</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a></div></div><div class="nav-group"><div class="nav-group-title">Спецификация языка</div><div class="nav-items"><a class="nav-link" href="../spec/OzvyxScript-Language-Specification-1.0.0-RU.html" data-page-link="spec/ozvyxscript-language-specification-1.0.0-ru"><span class="nav-link-text">OzvyxScript Language Specification 1.0.0</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../spec/README.html" data-page-link="spec/readme"><span class="nav-link-text">OzvyxScript 1.0.0 Language Specification</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a></div></div><div class="nav-group"><div class="nav-group-title">Архитектура и разработка</div><div class="nav-items"><a class="nav-link" href="../architecture/ADR-0001-0012-RU.html" data-page-link="architecture/adr-0001-0012-ru"><span class="nav-link-text">Architecture Decision Records — OzvyxScript 1.0.0 → Release</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../architecture/COMPATIBILITY-STRATEGY-1.0.0-RU.html" data-page-link="architecture/compatibility-strategy-1.0.0-ru"><span class="nav-link-text">OzvyxScript — Compatibility Strategy 1.0.0</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../architecture/REGRESSION-BASELINE-1.0.0-RU.html" data-page-link="architecture/regression-baseline-1.0.0-ru"><span class="nav-link-text">OzvyxScript 1.0.0 — Regression Baseline и Release QA Plan</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link is-active" href="../architecture/RELEASE-DECISIONS-1.0.0.html" data-page-link="architecture/release-decisions-1.0.0"><span class="nav-link-text">OzvyxScript 1.0.0 Release — принятые архитектурные решения</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a></div></div><div class="nav-group"><div class="nav-group-title">О проекте</div><div class="nav-items"><a class="nav-link" href="../BREAKING-CHANGES.html" data-page-link="breaking-changes"><span class="nav-link-text">OzvyxScript 1.0.0 Beta → Release compatibility notes</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../CHANGELOG.html" data-page-link="changelog"><span class="nav-link-text">Changelog</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../CONTRIBUTING.html" data-page-link="contributing"><span class="nav-link-text">Contributing to OzvyxScript</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../README.html" data-page-link="readme"><span class="nav-link-text">OzvyxScript</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../RELEASE-MANIFEST.html" data-page-link="release-manifest"><span class="nav-link-text">OzvyxScript 1.0.0 Release — Build Manifest</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../SECURITY.html" data-page-link="security"><span class="nav-link-text">Security Policy</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a></div></div></nav>
+      <div class="sidebar-bottom"><a href="../README.html">О проекте</a><a href="https://github.com/mixailneAI/OzvyxScript" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+    </aside>
+    <main class="article-main" id="main-content">
+      <div class="article-toolbar">
+        <a class="back-home" href="../index.html">← На главную</a>
+        <div class="article-tools"><span class="reading-time">◷ 4 мин. чтения</span><button class="text-button" type="button" id="print-page">Печать</button></div>
+      </div>
+      <div class="article-heading-meta"><span class="article-category">Архитектура и разработка</span><span class="meta-dot">·</span><span>Русский</span><span class="meta-dot">·</span><span>OzvyxScript 1.0.0</span></div>
+      <div class="article-actions"><a class="download-button" href="../architecture/RELEASE-DECISIONS-1.0.0.md" download>↓ <span>Скачать Markdown</span></a><span class="source-note">Исходный файл сохранён отдельно</span></div>
+      <details class="mobile-toc" id="mobile-toc"><summary>На этой странице</summary><nav id="mobile-toc-list"></nav></details>
+      <article class="prose" id="article"><h1 id="ozvyxscript-100-release--принятые-архитектурные-решения">OzvyxScript 1.0.0 Release — принятые архитектурные решения</h1>
+<p><strong>Статус:</strong> решения выбраны техническим руководителем по делегированию основателя и реализованы/зафиксированы в Release-дереве.</p>
+<p>Этот документ является итоговым источником решений для <code>1.0.0 Release</code>. Подробный файл <code>ADR-0001-0012-RU.md</code> сохраняет исследованные альтернативы; если формулировки расходятся, приоритет имеет этот итоговый документ.</p>
+<h2 id="adr-0001--повторные-объявления-let-и-const">ADR-0001 — Повторные объявления <code>let</code> и <code>const</code></h2>
+<p><strong>Решение:</strong> запрещать повторное объявление имени в одной и той же <code>Environment</code> для <code>let</code>, <code>const</code>, <code>fn</code>, <code>record</code> и <code>choice</code>. Проверка <code>let</code>/<code>const</code> выполняется до вычисления initializer. Затенение имени в дочерней области видимости разрешено. Для изменения значения используется <code>=</code>.</p>
+<p><strong>Причина:</strong> предотвращение случайной потери значения и sticky-const-семантики, предсказуемая модель областей видимости. Beta-скрипты, использовавшие повторное объявление как перезапись, должны быть мигрированы.</p>
+<h2 id="adr-0002--пространства-имён-и-конструкторы-choice">ADR-0002 — Пространства имён и конструкторы Choice</h2>
+<p><strong>Решение:</strong> канонический синтаксис — <code>ChoiceName.Variant(...)</code>, nullary variant — <code>ChoiceName.Variant</code>. Краткая форма <code>Variant(...)</code> сохраняется, только если alias свободен в цепочке окружений. Коллизия не перезаписывает существующее имя; применяется квалифицированная форма. В <code>switch</code> доступны <code>on ChoiceName.Variant(x)</code> и <code>on ChoiceName.Variant</code>; квалифицированное сопоставление проверяет и имя Choice, и имя варианта. Для обратной совместимости поддержан вызов <code>ChoiceName(...)</code>, когда существует payload-вариант с тем же именем, что и Choice type.</p>
+<p><strong>Причина:</strong> предотвращение конфликтов одинаково названных вариантов без одномоментного отказа от существующего короткого синтаксиса.</p>
+<h2 id="adr-0003--unicode-identifiers">ADR-0003 — Unicode identifiers</h2>
+<p><strong>Решение:</strong> оставить идентификаторы ASCII-only в <code>1.0.x</code>. Unicode разрешён в строковых значениях и комментариях. Host API <code>setVariable()</code> использует те же ASCII-правила.</p>
+<p><strong>Причина:</strong> единая переносимая грамматика и отсутствие зависимости от версии Unicode-таблиц Node.js. Unicode identifiers требуют отдельной спецификации <code>ID_Start</code>/<code>ID_Continue</code>, normalization и confusables; это не входит в текущий release.</p>
+<h2 id="adr-0004--неизвестные-escape-последовательности">ADR-0004 — Неизвестные escape-последовательности</h2>
+<p><strong>Решение:</strong> неизвестная или незавершённая escape-последовательность — лексическая ошибка. Поддерживаемые escapes: <code>\\n</code>, <code>\\t</code>, <code>\\&quot;</code>, <code>\\\\</code>.</p>
+<p><strong>Причина:</strong> не допускать тихой потери обратной косой черты и незаметного повреждения путей/данных. Для буквального <code>\\q</code> в исходнике пишется <code>\\\\q</code>.</p>
+<h2 id="adr-0005--unicode-semantics-строк">ADR-0005 — Unicode semantics строк</h2>
+<p><strong>Решение:</strong> <code>len(Text)</code> и <code>text.reverse(Text)</code> используют Unicode code points. <code>text.find(Text, Search)</code> сохраняет JavaScript <code>indexOf</code> semantics и возвращает UTF-16 code-unit offset. Grapheme-cluster operations не обещаются.</p>
+<p><strong>Причина:</strong> исправить разрушение surrogate pairs в reverse без введения runtime-зависимой сегментации grapheme clusters. Разницу единиц длины и индексации явно документировать.</p>
+<h2 id="adr-0006--immutability-records">ADR-0006 — Immutability Records</h2>
+<p><strong>Решение:</strong> shallow immutability. Поля Record нельзя переназначить после создания; вложенные Lists/Maps остаются изменяемыми.</p>
+<p><strong>Причина:</strong> это фактическая модель текущего Runtime, сохраняющая обычное поведение коллекций. Deep-freeze потребовал бы отдельной семантики копирования/совместного владения и был бы несовместимее.</p>
+<h2 id="adr-0007--source-locations">ADR-0007 — Source Locations</h2>
+<p><strong>Решение:</strong> Lexer tokens содержат <code>line</code>, <code>column</code>, <code>start</code>, <code>end</code>. <code>column</code> — one-based UTF-16 code units; <code>start</code>/<code>end</code> — zero-based UTF-16 offsets; <code>end</code> exclusive. Parser syntax errors передают эти позиции в <code>OzvyxError</code>, а <code>format()</code> отображает столбец. Runtime errors сохраняют file/line, но full AST source maps и отдельные spans для каждого runtime expression отложены.</p>
+<p><strong>Причина:</strong> улучшить диагностику и создать основу для Debugger без полной переработки AST.</p>
+<h2 id="adr-0008--синтаксическая-и-семантическая-проверка">ADR-0008 — Синтаксическая и семантическая проверка</h2>
+<p><strong>Решение:</strong> <code>check()</code> остаётся лексической и синтаксической проверкой. Она возвращает <code>true</code> для грамматически корректной программы даже при неизвестном имени; semantic analysis/type checking не входят в <code>1.0.0</code>.</p>
+<p><strong>Причина:</strong> не менять смысл публичного API в стабильной версии. Будущий Semantic Analyzer должен появиться как отдельная API/CLI-возможность в совместимом MINOR.</p>
+<h2 id="adr-0009--debugger">ADR-0009 — Debugger</h2>
+<p><strong>Решение:</strong> полноценный Debugger не входит в <code>1.0.0</code>. Будущую архитектуру строить поверх событий/инструментирования существующего Interpreter: statement boundaries, call enter/leave, environment snapshots, execution pause/resume. Не подменять отладчик логированием.</p>
+<p><strong>Причина:</strong> сохранить текущий execution engine; полноценные breakpoints/step semantics требуют отдельного дизайна source maps и execution hooks.</p>
+<h2 id="adr-0010--security-runtime">ADR-0010 — Security Runtime</h2>
+<p><strong>Решение:</strong> <code>1.0.0</code> не является sandbox и исполняет доверенный код в полном контексте Node.js процесса. В документации явно предупреждать о filesystem, process environment и блокирующем <code>time.sleep</code>. Не добавлять фиктивные <code>permissions</code> опции. Будущую безопасную модель строить через capability-based host API и OS-level process/container isolation; V8 <code>vm</code> не считать достаточной security boundary.</p>
+<p><strong>Причина:</strong> честно зафиксировать фактическую границу безопасности и не обещать изоляцию, которой нет.</p>
+<h2 id="adr-0011--interpreter-и-bytecode-vm">ADR-0011 — Interpreter и Bytecode VM</h2>
+<p><strong>Решение:</strong> сохранить AST tree-walking Interpreter как эталонный backend <code>1.0.0</code>. Bytecode VM — отдельный исследовательский прототип следующего этапа; он не заменяет Interpreter до differential conformance, benchmark и compatibility gate. JIT/native code generation отложены.</p>
+<p><strong>Причина:</strong> минимизировать риск для рабочей Beta и обеспечить reference semantics для будущих backend.</p>
+<h2 id="adr-0012--garbage-collection-и-ffi">ADR-0012 — Garbage Collection и FFI</h2>
+<p><strong>Решение:</strong> управление памятью остаётся на стороне Node.js/V8 GC. <code>1.0.0</code> поддерживает JavaScript embedding API, но не объявляет universal/native FFI или стабильный ABI. Native FFI потребует отдельного ownership/lifetime contract, handle model и межпоточных правил.</p>
+<p><strong>Причина:</strong> не создавать небезопасную ручную модель владения в Runtime, который сам не управляет native allocation.</p>
+<h2 id="дополнительные-ограничения-release">Дополнительные ограничения Release</h2>
+<ul>
+<li>Нет async/await, threads API, JIT, Bytecode VM, native backend, собственных GC, Sandbox, public plugin API, macros, reflection, anonymous function expressions, static Type Checker или Semantic Analyzer.</li>
+<li><code>check()</code> не выполняет runtime и не разрешает имена.</li>
+<li>Runtime может обращаться к ресурсам процесса; запускайте только доверенные скрипты.</li>
+<li>Платформой исполнения является Node.js <code>&gt;=20</code>. Android/iOS/embedded не объявляются поддержанными targets этой версии.</li>
+<li>Release archive не означает автоматическую публикацию в npm или GitHub.</li>
+</ul>
+</article>
+      <nav class="article-pager" aria-label="Document navigation"><a class="pager-card" href="../architecture/REGRESSION-BASELINE-1.0.0-RU.html"><span>Предыдущий раздел</span><strong>← OzvyxScript 1.0.0 — Regression Baseline и Release QA Plan</strong></a><span></span></nav>
+      <footer class="article-footer"><span>© 2026 OzvyxScript · MIT License</span><a href="https://github.com/mixailneAI/OzvyxScript" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a></footer>
+    </main>
+    <aside class="toc-panel" aria-label="Table of contents"><div class="toc-sticky"><div class="toc-title">На этой странице</div><nav id="toc-list"><span class="toc-empty">Заголовки появятся здесь</span></nav><div class="toc-bottom"><span class="toc-line"></span><span>OZVYXSCRIPT / 1.0.0</span></div></div></aside>
+  </div>
+  <script defer src="../site/assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090f1d">
+  <meta name="description" content="Руководство по ошибкам и диагностике English version · README проекта Содержание Формат сообщения Лексические и синтаксические ошибки Ошибки времени выполнения Неверное количество аргументов Ошибки типов и значений Ошибк">
+  <meta property="og:title" content="Руководство по ошибкам и диагностике — OzvyxScript">
+  <meta property="og:description" content="Руководство по ошибкам и диагностике English version · README проекта Содержание Формат сообщения Лексические и синтаксические ошибки Ошибки времени выполнения Неверное количество аргументов Ошибки типов и значений Ошибк">
+  <meta property="og:type" content="article">
+  <title>Руководство по ошибкам и диагностике — OzvyxScript Docs</title>
+  <link rel="icon" href="../site/assets/brand.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../site/assets/styles.css">
+</head>
+<body data-site-root="../" data-page-id="russian-docs/09-errors" data-lang="ru">
+  <div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
+  <header class="topbar">
+    <a class="brand" href="../index.html" aria-label="OzvyxScript home">
+      <span class="brand-mark">O<span>.</span></span><span class="brand-word">Ozvyx<span>Script</span></span>
+    </a>
+    <div class="topbar-center"><span class="topbar-context">Руководство</span><span class="release-pill">v1.0.0 <i></i> Release</span></div>
+    <div class="topbar-actions">
+      <label class="global-search"><span class="search-icon">⌕</span><input type="search" id="doc-search" placeholder="Поиск по документации…" autocomplete="off"><kbd>Ctrl K</kbd></label>
+      <div id="search-results" class="search-results" hidden></div>
+      <a class="top-link language-switch" href="../English-Docs/09-errors.html">English</a>
+      <button class="icon-button" id="theme-toggle" type="button" aria-label="Переключить тему" title="Переключить тему">◐</button>
+      <button class="icon-button mobile-menu-button" id="mobile-menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false">☰</button>
+    </div>
+  </header>
+  <div class="mobile-scrim" id="mobile-scrim"></div>
+  <div class="docs-layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-heading"><span>НАВИГАЦИЯ</span><span class="sidebar-version">01 / 1.0.0</span></div>
+      <nav class="side-nav" aria-label="Documentation navigation"><div class="nav-group"><div class="nav-group-title">Руководство</div><div class="nav-items"><a class="nav-link" href="../Russian-Docs/01-overview.html" data-page-link="russian-docs/01-overview"><span class="nav-link-text">Обзор OzvyxScript</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/02-installation.html" data-page-link="russian-docs/02-installation"><span class="nav-link-text">Установка и настройка</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/03-quickstart.html" data-page-link="russian-docs/03-quickstart"><span class="nav-link-text">Быстрый старт</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/04-practices.html" data-page-link="russian-docs/04-practices"><span class="nav-link-text">Практические приёмы</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/05-language.html" data-page-link="russian-docs/05-language"><span class="nav-link-text">Язык и синтаксис</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/06-cli.html" data-page-link="russian-docs/06-cli"><span class="nav-link-text">CLI и командная строка</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/07-syntax-reference.html" data-page-link="russian-docs/07-syntax-reference"><span class="nav-link-text">Справочник по синтаксису</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/08-standard-library.html" data-page-link="russian-docs/08-standard-library"><span class="nav-link-text">Стандартная библиотека</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link is-active" href="../Russian-Docs/09-errors.html" data-page-link="russian-docs/09-errors"><span class="nav-link-text">Руководство по ошибкам и диагностике</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/10-architecture.html" data-page-link="russian-docs/10-architecture"><span class="nav-link-text">Архитектура интерпретатора</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/11-extending.html" data-page-link="russian-docs/11-extending"><span class="nav-link-text">Руководство по расширению и встраиванию</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/12-faq.html" data-page-link="russian-docs/12-faq"><span class="nav-link-text">Часто задаваемые вопросы</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/13-changelog.html" data-page-link="russian-docs/13-changelog"><span class="nav-link-text">История изменений</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/14-migration.html" data-page-link="russian-docs/14-migration"><span class="nav-link-text">Руководство по миграции</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a></div></div><div class="nav-group"><div class="nav-group-title">Спецификация языка</div><div class="nav-items"><a class="nav-link" href="../spec/OzvyxScript-Language-Specification-1.0.0-RU.html" data-page-link="spec/ozvyxscript-language-specification-1.0.0-ru"><span class="nav-link-text">OzvyxScript Language Specification 1.0.0</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../spec/README.html" data-page-link="spec/readme"><span class="nav-link-text">OzvyxScript 1.0.0 Language Specification</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a></div></div><div class="nav-group"><div class="nav-group-title">Архитектура и разработка</div><div class="nav-items"><a class="nav-link" href="../architecture/ADR-0001-0012-RU.html" data-page-link="architecture/adr-0001-0012-ru"><span class="nav-link-text">Architecture Decision Records — OzvyxScript 1.0.0 → Release</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../architecture/COMPATIBILITY-STRATEGY-1.0.0-RU.html" data-page-link="architecture/compatibility-strategy-1.0.0-ru"><span class="nav-link-text">OzvyxScript — Compatibility Strategy 1.0.0</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../architecture/REGRESSION-BASELINE-1.0.0-RU.html" data-page-link="architecture/regression-baseline-1.0.0-ru"><span class="nav-link-text">OzvyxScript 1.0.0 — Regression Baseline и Release QA Plan</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../architecture/RELEASE-DECISIONS-1.0.0.html" data-page-link="architecture/release-decisions-1.0.0"><span class="nav-link-text">OzvyxScript 1.0.0 Release — принятые архитектурные решения</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a></div></div><div class="nav-group"><div class="nav-group-title">О проекте</div><div class="nav-items"><a class="nav-link" href="../BREAKING-CHANGES.html" data-page-link="breaking-changes"><span class="nav-link-text">OzvyxScript 1.0.0 Beta → Release compatibility notes</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../CHANGELOG.html" data-page-link="changelog"><span class="nav-link-text">Changelog</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../CONTRIBUTING.html" data-page-link="contributing"><span class="nav-link-text">Contributing to OzvyxScript</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../README.html" data-page-link="readme"><span class="nav-link-text">OzvyxScript</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../RELEASE-MANIFEST.html" data-page-link="release-manifest"><span class="nav-link-text">OzvyxScript 1.0.0 Release — Build Manifest</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../SECURITY.html" data-page-link="security"><span class="nav-link-text">Security Policy</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a></div></div></nav>
+      <div class="sidebar-bottom"><a href="../README.html">О проекте</a><a href="https://github.com/mixailneAI/OzvyxScript" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+    </aside>
+    <main class="article-main" id="main-content">
+      <div class="article-toolbar">
+        <a class="back-home" href="../index.html">← На главную</a>
+        <div class="article-tools"><span class="reading-time">◷ 4 мин. чтения</span><button class="text-button" type="button" id="print-page">Печать</button></div>
+      </div>
+      <div class="article-heading-meta"><span class="article-category">Руководство</span><span class="meta-dot">·</span><span>Русский</span><span class="meta-dot">·</span><span>OzvyxScript 1.0.0</span></div>
+      <div class="article-actions"><a class="download-button" href="../Russian-Docs/09-errors.md" download>↓ <span>Скачать Markdown</span></a><span class="source-note">Исходный файл сохранён отдельно</span></div>
+      <details class="mobile-toc" id="mobile-toc"><summary>На этой странице</summary><nav id="mobile-toc-list"></nav></details>
+      <article class="prose" id="article"><h1 id="руководство-по-ошибкам-и-диагностике">Руководство по ошибкам и диагностике</h1>
+<p><a href="../English-Docs/09-errors.html">English version</a> · <a href="../README.html">README проекта</a></p>
+<h2 id="содержание">Содержание</h2>
+<ul>
+<li><a href="#%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82-%D1%81%D0%BE%D0%BE%D0%B1%D1%89%D0%B5%D0%BD%D0%B8%D1%8F">Формат сообщения</a></li>
+<li><a href="#%D0%BB%D0%B5%D0%BA%D1%81%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5-%D0%B8-%D1%81%D0%B8%D0%BD%D1%82%D0%B0%D0%BA%D1%81%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8">Лексические и синтаксические ошибки</a></li>
+<li><a href="#%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8-%D0%B2%D1%80%D0%B5%D0%BC%D0%B5%D0%BD%D0%B8-%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F">Ошибки времени выполнения</a></li>
+<li><a href="#%D0%BD%D0%B5%D0%B2%D0%B5%D1%80%D0%BD%D0%BE%D0%B5-%D0%BA%D0%BE%D0%BB%D0%B8%D1%87%D0%B5%D1%81%D1%82%D0%B2%D0%BE-%D0%B0%D1%80%D0%B3%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D0%BE%D0%B2">Неверное количество аргументов</a></li>
+<li><a href="#%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8-%D1%82%D0%B8%D0%BF%D0%BE%D0%B2-%D0%B8-%D0%B7%D0%BD%D0%B0%D1%87%D0%B5%D0%BD%D0%B8%D0%B9">Ошибки типов и значений</a></li>
+<li><a href="#%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8-%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D0%B5%D0%B9-%D0%B8-%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2">Ошибки модулей и файлов</a></li>
+<li><a href="#%D1%81%D1%82%D0%B5%D0%BA-%D0%B2%D1%8B%D0%B7%D0%BE%D0%B2%D0%BE%D0%B2">Стек вызовов</a></li>
+<li><a href="#%D0%BE%D0%B6%D0%B8%D0%B4%D0%B0%D0%B5%D0%BC%D1%8B%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8-maybe-%D0%B8-outcome">Ожидаемые ошибки: Maybe и Outcome</a></li>
+<li><a href="#%D0%BF%D0%BE%D1%80%D1%8F%D0%B4%D0%BE%D0%BA-%D0%B4%D0%B8%D0%B0%D0%B3%D0%BD%D0%BE%D1%81%D1%82%D0%B8%D0%BA%D0%B8">Порядок диагностики</a></li>
+<li><a href="#%D0%BE%D0%B3%D1%80%D0%B0%D0%BD%D0%B8%D1%87%D0%B5%D0%BD%D0%B8%D1%8F-%D0%B4%D0%B8%D0%B0%D0%B3%D0%BD%D0%BE%D1%81%D1%82%D0%B8%D0%BA%D0%B8">Ограничения диагностики</a></li>
+</ul>
+<h2 id="формат-сообщения">Формат сообщения</h2>
+<p>Языковые ошибки представлены классом <code>OzvyxError</code>. Если информация о местоположении доступна, CLI выводит файл и номер строки:</p>
+<pre><code class="language-text">Ошибка в файле &quot;script.ozvx&quot;, строка 4:
+  Переменная &quot;missing&quot; не объявлена
+
+Стек вызовов:
+  в main
+  в load_value
+</code></pre>
+<p>Некоторые ошибки лексера дополнительно содержат позицию символа. Сообщения текущего runtime написаны на русском языке.</p>
+<p>В версии 1.0 нет стабильных числовых кодов ошибок. Не следует строить внешние инструменты на разборе точного текста каждого сообщения: формулировки могут уточняться в patch-релизах.</p>
+<h2 id="лексические-и-синтаксические-ошибки">Лексические и синтаксические ошибки</h2>
+<p>Лексер сообщает об ошибке, если не может распознать символ или завершить разбор литерала. Парсер сообщает об ошибке, если последовательность токенов не соответствует грамматике. Частые причины:</p>
+<ul>
+<li>незакрытая строка или комментарий;</li>
+<li>неожиданный символ;</li>
+<li>пропущенная закрывающая скобка <code>)</code>, <code>]</code> или <code>}</code>;</li>
+<li>ключевое слово там, где требуется идентификатор;</li>
+<li>неверная форма объявления или выражения.</li>
+</ul>
+<p>Проверить синтаксис можно без выполнения программы:</p>
+<pre><code class="language-bash">node dist/cli.js check script.ozvx
+</code></pre>
+<p>Команда <code>check</code> не обнаруживает ошибки, возникающие только во время вычисления выражения или выполнения конкретной ветви программы.</p>
+<h2 id="ошибки-времени-выполнения">Ошибки времени выполнения</h2>
+<p>Ошибка времени выполнения появляется, когда синтаксически корректная программа выполняет недопустимую операцию. Примеры: чтение необъявленной переменной, изменение константы, вызов значения, не являющегося функцией, неверная операция над типами или обращение к коллекции за пределами допустимого диапазона.</p>
+<p>Для входных данных полезно проверять условия до выполнения операции. Например:</p>
+<pre><code class="language-ozvx">fn divide(numerator, denominator) {
+  if denominator == 0 {
+    return fail(&quot;знаменатель не должен быть равен нулю&quot;)
+  }
+  return ok(numerator / denominator)
+}
+</code></pre>
+<p>Здесь функция возвращает значение <code>Outcome</code>, а не выбрасывает исключение.</p>
+<h2 id="неверное-количество-аргументов">Неверное количество аргументов</h2>
+<p>Интерпретатор проверяет количество аргументов пользовательских функций, встроенных функций, функций стандартной библиотеки, методов коллекций и конструкторов вариантов.</p>
+<pre><code class="language-ozvx">fn greet(name, punctuation = &quot;!&quot;) {
+  return &quot;Привет, &quot; + name + punctuation
+}
+
+greet(&quot;Ада&quot;)          # корректно: используется значение по умолчанию
+greet(&quot;Ада&quot;, &quot;.&quot;)     # корректно
+greet()                 # ошибка: отсутствует обязательный name
+greet(&quot;Ада&quot;, &quot;!&quot;, &quot;?&quot;) # ошибка: лишний аргумент
+</code></pre>
+<p>Значения по умолчанию уменьшают минимальное число обязательных аргументов. Все обязательные позиционные параметры должны быть переданы; дополнительные аргументы отклоняются. Проверка выполняется до вычисления выражений аргументов, поэтому отклонённый вызов не выполняет их побочные эффекты.</p>
+<p>Сообщение содержит имя вызываемой функции или метода, ожидаемое и фактическое количество аргументов.</p>
+<h2 id="ошибки-типов-и-значений">Ошибки типов и значений</h2>
+<p>При создании записи проверяются обязательные поля и объявленные типы. Конструктор варианта проверяет количество и типы payload-значений.</p>
+<pre><code class="language-ozvx">record User { age: Int }
+let user = User { age: &quot;unknown&quot; } # ошибка типа
+
+choice Shape { Circle(Float) }
+let shape = Circle(&quot;wide&quot;)         # ошибка типа
+</code></pre>
+<p><code>Int</code> требует целое число. <code>Float</code> принимает значение JavaScript типа <code>number</code>; целые и дробные числовые значения представлены одним типом <code>number</code>. Проверка других типов описана в <a href="07-syntax-reference.html">справочнике по синтаксису</a>.</p>
+<p>Ошибки стандартной библиотеки, возникшие как нативные исключения JavaScript, преобразуются в <code>OzvyxError</code>, чтобы сохранить единый формат диагностики.</p>
+<h2 id="ошибки-модулей-и-файлов">Ошибки модулей и файлов</h2>
+<p>Ошибки импорта возникают, если файл не найден, запрошенное имя не экспортируется или обнаружен циклический импорт. Успешно загруженные модули кешируются экземпляром интерпретатора. Неудачная инициализация очищает состояние загрузки и не оставляет испорченную запись в кеше.</p>
+<p>Модуль <code>io</code> обращается к файловой системе Node.js. Пути <code>io</code> интерпретируются относительно текущего рабочего каталога процесса, а не автоматически относительно файла <code>.ozvx</code>. Ошибки прав доступа и отсутствующих файлов передаются как ошибки времени выполнения.</p>
+<h2 id="стек-вызовов">Стек вызовов</h2>
+<p>При прохождении ошибки через пользовательские функции интерпретатор добавляет имена функций в стек вызовов. Текущее имя файла и стек восстанавливаются при выходе из вызова, в том числе при исключении.</p>
+<p>Это стек вызовов на уровне языка, а не полный стек JavaScript. Отдельная строка исходника для каждого кадра пока не выводится.</p>
+<h2 id="ожидаемые-ошибки-maybe-и-outcome">Ожидаемые ошибки: Maybe и Outcome</h2>
+<p><code>Maybe</code> подходит для значения, которое может отсутствовать. <code>Outcome</code> подходит для операции, которая должна вернуть успех или описание отказа:</p>
+<pre><code class="language-ozvx">fn find_user(users, wanted_id) {
+  for user in users {
+    if user.id == wanted_id {
+      return some(user)
+    }
+  }
+  return none
+}
+
+fn parse_port(value) {
+  let port = int(value)
+  if port &lt;= 0 || port &gt; 65535 {
+    return fail(&quot;порт вне допустимого диапазона&quot;)
+  }
+  return ok(port)
+}
+</code></pre>
+<p><code>error(message)</code> предназначена для намеренного прерывания с ошибкой, а <code>assert(condition, message)</code> — для проверки инвариантов.</p>
+<h2 id="порядок-диагностики">Порядок диагностики</h2>
+<ol>
+<li>Выполните <code>node dist/cli.js check &lt;file&gt;</code>, чтобы исключить лексические и синтаксические ошибки.</li>
+<li>Откройте указанный файл и строку.</li>
+<li>Проверьте значения и типы, участвующие в выражении.</li>
+<li>Если ошибка связана с вызовом функции, сравните вызов с параметрами и значениями по умолчанию.</li>
+<li>Сведите проблему к короткому примеру.</li>
+<li>После изменения runtime выполните <code>npm test</code>.</li>
+</ol>
+<h2 id="ограничения-диагностики">Ограничения диагностики</h2>
+<p>В версии 1.0 нет статического анализатора, который предупреждает о неиспользуемых переменных или неявном отсутствии <code>return</code>. Не реализованы и стабильные числовые коды диагностики. Наличие таких возможностей в старых проектных заметках не означает, что они поддерживаются текущим runtime.</p>
+<h2 id="связанные-документы">Связанные документы</h2>
+<p><a href="06-cli.html">CLI</a> · <a href="10-architecture.html">Архитектура</a> · <a href="12-faq.html">FAQ</a></p>
+</article>
+      <nav class="article-pager" aria-label="Document navigation"><a class="pager-card" href="../Russian-Docs/08-standard-library.html"><span>Предыдущий раздел</span><strong>← Стандартная библиотека</strong></a><a class="pager-card next" href="../Russian-Docs/10-architecture.html"><span>Следующий раздел</span><strong>Архитектура интерпретатора →</strong></a></nav>
+      <footer class="article-footer"><span>© 2026 OzvyxScript · MIT License</span><a href="https://github.com/mixailneAI/OzvyxScript" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a></footer>
+    </main>
+    <aside class="toc-panel" aria-label="Table of contents"><div class="toc-sticky"><div class="toc-title">На этой странице</div><nav id="toc-list"><span class="toc-empty">Заголовки появятся здесь</span></nav><div class="toc-bottom"><span class="toc-line"></span><span>OZVYXSCRIPT / 1.0.0</span></div></div></aside>
+  </div>
+  <script defer src="../site/assets/app.js"></script>
+</body>
+</html>

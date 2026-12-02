@@ -42,7 +42,7 @@ function createTextModule() {
     trim: builtin('text.trim', (args) => String(args[0]).trim()),
     replace: builtin('text.replace', (args) => String(args[0]).split(args[1]).join(args[2])),
     repeat: builtin('text.repeat', (args) => String(args[0]).repeat(args[1])),
-    reverse: builtin('text.reverse', (args) => String(args[0]).split('').reverse().join('')),
+    reverse: builtin('text.reverse', (args) => Array.from(String(args[0])).reverse().join('')),
     split: builtin('text.split', (args) => ({
       kind: 'list',
       items: String(args[0]).split(args[1])

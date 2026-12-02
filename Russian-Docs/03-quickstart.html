@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090f1d">
+  <meta name="description" content="Быстрый старт Содержание Исходные условия Рабочая директория Проверка готовности окружения Первый скрипт Разбор первого скрипта Переменные Повторное использование значений Функции Возврат результата Условия Проверка неск">
+  <meta property="og:title" content="Быстрый старт — OzvyxScript">
+  <meta property="og:description" content="Быстрый старт Содержание Исходные условия Рабочая директория Проверка готовности окружения Первый скрипт Разбор первого скрипта Переменные Повторное использование значений Функции Возврат результата Условия Проверка неск">
+  <meta property="og:type" content="article">
+  <title>Быстрый старт — OzvyxScript Docs</title>
+  <link rel="icon" href="../site/assets/brand.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../site/assets/styles.css">
+</head>
+<body data-site-root="../" data-page-id="russian-docs/03-quickstart" data-lang="ru">
+  <div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
+  <header class="topbar">
+    <a class="brand" href="../index.html" aria-label="OzvyxScript home">
+      <span class="brand-mark">O<span>.</span></span><span class="brand-word">Ozvyx<span>Script</span></span>
+    </a>
+    <div class="topbar-center"><span class="topbar-context">Руководство</span><span class="release-pill">v1.0.0 <i></i> Release</span></div>
+    <div class="topbar-actions">
+      <label class="global-search"><span class="search-icon">⌕</span><input type="search" id="doc-search" placeholder="Поиск по документации…" autocomplete="off"><kbd>Ctrl K</kbd></label>
+      <div id="search-results" class="search-results" hidden></div>
+      <a class="top-link language-switch" href="../English-Docs/03-quickstart.html">English</a>
+      <button class="icon-button" id="theme-toggle" type="button" aria-label="Переключить тему" title="Переключить тему">◐</button>
+      <button class="icon-button mobile-menu-button" id="mobile-menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false">☰</button>
+    </div>
+  </header>
+  <div class="mobile-scrim" id="mobile-scrim"></div>
+  <div class="docs-layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-heading"><span>НАВИГАЦИЯ</span><span class="sidebar-version">01 / 1.0.0</span></div>
+      <nav class="side-nav" aria-label="Documentation navigation"><div class="nav-group"><div class="nav-group-title">Руководство</div><div class="nav-items"><a class="nav-link" href="../Russian-Docs/01-overview.html" data-page-link="russian-docs/01-overview"><span class="nav-link-text">Обзор OzvyxScript</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/02-installation.html" data-page-link="russian-docs/02-installation"><span class="nav-link-text">Установка и настройка</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link is-active" href="../Russian-Docs/03-quickstart.html" data-page-link="russian-docs/03-quickstart"><span class="nav-link-text">Быстрый старт</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/04-practices.html" data-page-link="russian-docs/04-practices"><span class="nav-link-text">Практические приёмы</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/05-language.html" data-page-link="russian-docs/05-language"><span class="nav-link-text">Язык и синтаксис</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/06-cli.html" data-page-link="russian-docs/06-cli"><span class="nav-link-text">CLI и командная строка</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/07-syntax-reference.html" data-page-link="russian-docs/07-syntax-reference"><span class="nav-link-text">Справочник по синтаксису</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/08-standard-library.html" data-page-link="russian-docs/08-standard-library"><span class="nav-link-text">Стандартная библиотека</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/09-errors.html" data-page-link="russian-docs/09-errors"><span class="nav-link-text">Руководство по ошибкам и диагностике</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/10-architecture.html" data-page-link="russian-docs/10-architecture"><span class="nav-link-text">Архитектура интерпретатора</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/11-extending.html" data-page-link="russian-docs/11-extending"><span class="nav-link-text">Руководство по расширению и встраиванию</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/12-faq.html" data-page-link="russian-docs/12-faq"><span class="nav-link-text">Часто задаваемые вопросы</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/13-changelog.html" data-page-link="russian-docs/13-changelog"><span class="nav-link-text">История изменений</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../Russian-Docs/14-migration.html" data-page-link="russian-docs/14-migration"><span class="nav-link-text">Руководство по миграции</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a></div></div><div class="nav-group"><div class="nav-group-title">Спецификация языка</div><div class="nav-items"><a class="nav-link" href="../spec/OzvyxScript-Language-Specification-1.0.0-RU.html" data-page-link="spec/ozvyxscript-language-specification-1.0.0-ru"><span class="nav-link-text">OzvyxScript Language Specification 1.0.0</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../spec/README.html" data-page-link="spec/readme"><span class="nav-link-text">OzvyxScript 1.0.0 Language Specification</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a></div></div><div class="nav-group"><div class="nav-group-title">Архитектура и разработка</div><div class="nav-items"><a class="nav-link" href="../architecture/ADR-0001-0012-RU.html" data-page-link="architecture/adr-0001-0012-ru"><span class="nav-link-text">Architecture Decision Records — OzvyxScript 1.0.0 → Release</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../architecture/COMPATIBILITY-STRATEGY-1.0.0-RU.html" data-page-link="architecture/compatibility-strategy-1.0.0-ru"><span class="nav-link-text">OzvyxScript — Compatibility Strategy 1.0.0</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../architecture/REGRESSION-BASELINE-1.0.0-RU.html" data-page-link="architecture/regression-baseline-1.0.0-ru"><span class="nav-link-text">OzvyxScript 1.0.0 — Regression Baseline и Release QA Plan</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../architecture/RELEASE-DECISIONS-1.0.0.html" data-page-link="architecture/release-decisions-1.0.0"><span class="nav-link-text">OzvyxScript 1.0.0 Release — принятые архитектурные решения</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a></div></div><div class="nav-group"><div class="nav-group-title">О проекте</div><div class="nav-items"><a class="nav-link" href="../BREAKING-CHANGES.html" data-page-link="breaking-changes"><span class="nav-link-text">OzvyxScript 1.0.0 Beta → Release compatibility notes</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../CHANGELOG.html" data-page-link="changelog"><span class="nav-link-text">Changelog</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../CONTRIBUTING.html" data-page-link="contributing"><span class="nav-link-text">Contributing to OzvyxScript</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../README.html" data-page-link="readme"><span class="nav-link-text">OzvyxScript</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../RELEASE-MANIFEST.html" data-page-link="release-manifest"><span class="nav-link-text">OzvyxScript 1.0.0 Release — Build Manifest</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../SECURITY.html" data-page-link="security"><span class="nav-link-text">Security Policy</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a></div></div></nav>
+      <div class="sidebar-bottom"><a href="../README.html">О проекте</a><a href="https://github.com/mixailneAI/OzvyxScript" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+    </aside>
+    <main class="article-main" id="main-content">
+      <div class="article-toolbar">
+        <a class="back-home" href="../index.html">← На главную</a>
+        <div class="article-tools"><span class="reading-time">◷ 11 мин. чтения</span><button class="text-button" type="button" id="print-page">Печать</button></div>
+      </div>
+      <div class="article-heading-meta"><span class="article-category">Руководство</span><span class="meta-dot">·</span><span>Русский</span><span class="meta-dot">·</span><span>OzvyxScript 1.0.0</span></div>
+      <div class="article-actions"><a class="download-button" href="../Russian-Docs/03-quickstart.md" download>↓ <span>Скачать Markdown</span></a><span class="source-note">Исходный файл сохранён отдельно</span></div>
+      <details class="mobile-toc" id="mobile-toc"><summary>На этой странице</summary><nav id="mobile-toc-list"></nav></details>
+      <article class="prose" id="article"><h1 id="быстрый-старт">Быстрый старт</h1>
+<h2 id="содержание">Содержание</h2>
+<ul>
+<li><a href="#%D0%B8%D1%81%D1%85%D0%BE%D0%B4%D0%BD%D1%8B%D0%B5-%D1%83%D1%81%D0%BB%D0%BE%D0%B2%D0%B8%D1%8F">Исходные условия</a></li>
+<li><a href="#%D1%80%D0%B0%D0%B1%D0%BE%D1%87%D0%B0%D1%8F-%D0%B4%D0%B8%D1%80%D0%B5%D0%BA%D1%82%D0%BE%D1%80%D0%B8%D1%8F">Рабочая директория</a></li>
+<li><a href="#%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BA%D0%B0-%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BD%D0%BE%D1%81%D1%82%D0%B8-%D0%BE%D0%BA%D1%80%D1%83%D0%B6%D0%B5%D0%BD%D0%B8%D1%8F">Проверка готовности окружения</a></li>
+<li><a href="#%D0%BF%D0%B5%D1%80%D0%B2%D1%8B%D0%B9-%D1%81%D0%BA%D1%80%D0%B8%D0%BF%D1%82">Первый скрипт</a></li>
+<li><a href="#%D1%80%D0%B0%D0%B7%D0%B1%D0%BE%D1%80-%D0%BF%D0%B5%D1%80%D0%B2%D0%BE%D0%B3%D0%BE-%D1%81%D0%BA%D1%80%D0%B8%D0%BF%D1%82%D0%B0">Разбор первого скрипта</a></li>
+<li><a href="#%D0%BF%D0%B5%D1%80%D0%B5%D0%BC%D0%B5%D0%BD%D0%BD%D1%8B%D0%B5">Переменные</a></li>
+<li><a href="#%D0%BF%D0%BE%D0%B2%D1%82%D0%BE%D1%80%D0%BD%D0%BE%D0%B5-%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5-%D0%B7%D0%BD%D0%B0%D1%87%D0%B5%D0%BD%D0%B8%D0%B9">Повторное использование значений</a></li>
+<li><a href="#%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8">Функции</a></li>
+<li><a href="#%D0%B2%D0%BE%D0%B7%D0%B2%D1%80%D0%B0%D1%82-%D1%80%D0%B5%D0%B7%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%82%D0%B0">Возврат результата</a></li>
+<li><a href="#%D1%83%D1%81%D0%BB%D0%BE%D0%B2%D0%B8%D1%8F">Условия</a></li>
+<li><a href="#%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BA%D0%B0-%D0%BD%D0%B5%D1%81%D0%BA%D0%BE%D0%BB%D1%8C%D0%BA%D0%B8%D1%85-%D1%83%D1%81%D0%BB%D0%BE%D0%B2%D0%B8%D0%B9">Проверка нескольких условий</a></li>
+<li><a href="#%D0%BD%D0%B5%D0%B1%D0%BE%D0%BB%D1%8C%D1%88%D0%BE%D0%B9-%D0%BF%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9-%D1%81%D0%BA%D1%80%D0%B8%D0%BF%D1%82">Небольшой практический скрипт</a></li>
+<li><a href="#%D0%B8%D0%B7%D0%BC%D0%B5%D0%BD%D0%B5%D0%BD%D0%B8%D0%B5-%D0%B2%D1%85%D0%BE%D0%B4%D0%BD%D1%8B%D1%85-%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85">Изменение входных данных</a></li>
+<li><a href="#%D1%87%D1%82%D0%B5%D0%BD%D0%B8%D0%B5-%D0%BE%D1%88%D0%B8%D0%B1%D0%BE%D0%BA">Чтение ошибок</a></li>
+<li><a href="#%D1%84%D0%B0%D0%B9%D0%BB-%D0%BD%D0%B5-%D0%BD%D0%B0%D0%B9%D0%B4%D0%B5%D0%BD">Файл не найден</a></li>
+<li><a href="#%D0%BE%D1%82%D1%81%D1%83%D1%82%D1%81%D1%82%D0%B2%D0%B8%D0%B5-%D1%82%D0%BE%D1%87%D0%BA%D0%B8-%D0%B2%D1%85%D0%BE%D0%B4%D0%B0-cli">Отсутствие точки входа CLI</a></li>
+<li><a href="#%D0%BE%D1%80%D0%B3%D0%B0%D0%BD%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F-%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2">Организация файлов</a></li>
+<li><a href="#%D0%BF%D0%BE%D0%B2%D1%82%D0%BE%D1%80%D1%8F%D0%B5%D0%BC%D0%BE%D1%81%D1%82%D1%8C">Повторяемость</a></li>
+<li><a href="#%D0%BC%D0%B0%D0%BB%D1%8B%D0%B5-%D0%B8%D0%B7%D0%BC%D0%B5%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F">Малые изменения</a></li>
+<li><a href="#%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%B0-%D1%81-%D1%80%D0%B5%D0%BF%D0%BE%D0%B7%D0%B8%D1%82%D0%BE%D1%80%D0%B8%D0%B5%D0%BC">Работа с репозиторием</a></li>
+<li><a href="#%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BA%D0%B0-%D0%BF%D0%BE%D1%81%D0%BB%D0%B5-%D0%BA%D0%BE%D0%BC%D0%BC%D0%B8%D1%82%D0%B0">Проверка после коммита</a></li>
+<li><a href="#%D1%87%D0%B8%D1%81%D1%82%D0%BE%D1%82%D0%B0-%D1%80%D0%B0%D0%B1%D0%BE%D1%87%D0%B5%D0%B9-%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D0%B8">Чистота рабочей области</a></li>
+<li><a href="#%D0%BE%D1%82%D0%BB%D0%B0%D0%B4%D0%BA%D0%B0-%D0%BF%D1%80%D0%BE%D1%81%D1%82%D1%8B%D1%85-%D1%81%D1%86%D0%B5%D0%BD%D0%B0%D1%80%D0%B8%D0%B5%D0%B2">Отладка простых сценариев</a></li>
+<li><a href="#%D1%80%D0%B0%D0%B7%D0%B4%D0%B5%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5-%D0%BB%D0%BE%D0%B3%D0%B8%D0%BA%D0%B8">Разделение логики</a></li>
+<li><a href="#%D0%B8%D0%BC%D0%B5%D0%BD%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5">Именование</a></li>
+<li><a href="#%D0%B8%D1%82%D0%BE%D0%B3%D0%BE%D0%B2%D1%8B%D0%B9-%D0%BC%D0%B8%D0%BD%D0%B8%D0%BC%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9-%D0%BD%D0%B0%D0%B1%D0%BE%D1%80-%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4">Итоговый минимальный набор команд</a></li>
+<li><a href="#%D0%B7%D0%B0%D0%B2%D0%B5%D1%80%D1%88%D0%B5%D0%BD%D0%B8%D0%B5-%D1%81%D1%82%D0%B0%D1%80%D1%82%D0%BE%D0%B2%D0%BE%D0%B3%D0%BE-%D1%86%D0%B8%D0%BA%D0%BB%D0%B0">Завершение стартового цикла</a></li>
+</ul>
+<p><a href="../English-Docs/03-quickstart.html">English version</a> · <a href="../README.html">README проекта</a></p>
+<p>Этот документ показывает практический вход в работу с OzvyxScript. Он рассчитан на ситуацию, когда Node.js установлен, а репозиторий склонирован или создан. Задача быстрого старта — дать устойчивое понимание базового цикла: создать скрипт, запустить его, прочитать результат, исправить ошибку и повторить.</p>
+<p>Быстрый старт не заменяет установку и обзор. Он связывает их воедино. После проверки окружения пользователь должен получить первый работающий результат за минимальное число шагов. Все команды предполагают, что текущей директорией является корень репозитория.</p>
+<h2 id="исходные-условия">Исходные условия</h2>
+<p>Перед началом должны быть выполнены следующие условия:</p>
+<ul>
+<li>установлен Git;</li>
+<li>установлен Node.js версии 20 или выше;</li>
+<li>установлен npm;</li>
+<li>репозиторий доступен локально;</li>
+<li>проект проходит проверку <code>npm run check</code>;</li>
+<li>файл <code>dist/cli.js</code> присутствует в репозитории.</li>
+</ul>
+<p>Если хотя бы один пункт не выполнен, сначала нужно вернуться к установке. Быстрый старт не должен использоваться для диагностики базовой среды, потому что это смешивает разные уровни ответственности.</p>
+<h2 id="рабочая-директория">Рабочая директория</h2>
+<p>Все команды выполняются из корня проекта. В рабочей сессии нужно явно перейти в каталог репозитория:</p>
+<pre><code class="language-bash">cd &quot;$HOME/OzvyxScript&quot;
+</code></pre>
+<p>После этого можно проверить содержимое:</p>
+<pre><code class="language-bash">ls -la
+</code></pre>
+<p>В корне должны быть видны служебные файлы, папки документации и файлы проекта. Такой вход исключает путаницу с вложенными каталогами и делает поведение команд предсказуемым.</p>
+<h2 id="проверка-готовности-окружения">Проверка готовности окружения</h2>
+<p>Первый шаг — убедиться, что инструменты доступны. Выполняем:</p>
+<pre><code class="language-bash">git --version
+node --version
+npm --version
+</code></pre>
+<p>Каждая команда должна вернуть версию. Если команда не найдена, окружение не готово.</p>
+<p>Далее проверяем комплектность проекта и синтаксис JavaScript:</p>
+<pre><code class="language-bash">npm run build
+</code></pre>
+<p><code>npm run build</code> — удобный псевдоним той же проверки. В OzvyxScript 1.0.0 отдельная транспиляция или генерация bundle не выполняется: <code>dist/cli.js</code> — готовая точка входа CLI, которая хранится в репозитории.</p>
+<p>Проверяем CLI:</p>
+<pre><code class="language-bash">node dist/cli.js --version
+node dist/cli.js --help
+</code></pre>
+<p>Первая команда показывает версию. Вторая показывает доступные команды. Если версия не выводится, проверьте наличие <code>dist/cli.js</code>, версию Node.js и сообщение об ошибке.</p>
+<h2 id="первый-скрипт">Первый скрипт</h2>
+<p>Создадим файл <code>hello.ozvx</code>:</p>
+<pre><code class="language-bash">cat &gt; hello.ozvx &lt;&lt;'OZVX'
+print(&quot;Hello, Ozvyx!&quot;)
+OZVX
+</code></pre>
+<p>Этот файл содержит одну команду: вывод текста. Такой скрипт удобен как минимальная проверка, потому что он не зависит от внешних данных, не использует сложные конструкции и сразу показывает результат.</p>
+<p>Запуск:</p>
+<pre><code class="language-bash">node dist/cli.js run hello.ozvx
+</code></pre>
+<p>Ожидаемый вывод:</p>
+<pre><code class="language-text">Hello, Ozvyx!
+</code></pre>
+<h2 id="разбор-первого-скрипта">Разбор первого скрипта</h2>
+<p>Файл <code>hello.ozvx</code> содержит одну строку:</p>
+<pre><code class="language-ozvx">print(&quot;Hello, Ozvyx!&quot;)
+</code></pre>
+<p>Здесь <code>print</code> является командой вывода, а текст в кавычках — строковым значением. Кавычки задают границу текста. Без кавычек программа попыталась бы воспринять содержимое как имя или конструкцию языка.</p>
+<p>Такой скрипт полезен не только как приветствие. Он показывает три важные вещи:</p>
+<ul>
+<li>файл с расширением <code>.ozvx</code> распознаётся как исходный код;</li>
+<li>команда запуска принимает путь к файлу;</li>
+<li>результат выполнения виден в терминале.</li>
+</ul>
+<p>После первого успешного запуска полезно изменить текст и выполнить скрипт снова:</p>
+<pre><code class="language-bash">cat &gt; hello.ozvx &lt;&lt;'OZVX'
+print(&quot;Ozvyx ready&quot;)
+OZVX
+
+node dist/cli.js run hello.ozvx
+</code></pre>
+<p>Ожидаемый вывод:</p>
+<pre><code class="language-text">Ozvyx ready
+</code></pre>
+<p>Этот короткий цикл «изменил → запустил → увидел результат» является основным в работе со скриптовым языком. Чем быстрее он проходит, тем удобнее разработка.</p>
+<p>Пример:</p>
+<pre><code class="language-ozvx">print(&quot;Ozvyx ready&quot;)
+</code></pre>
+<h2 id="переменные">Переменные</h2>
+<p>Переменные позволяют сохранять значения и использовать их позже. Создадим файл <code>variables.ozvx</code>:</p>
+<pre><code class="language-bash">cat &gt; variables.ozvx &lt;&lt;'OZVX'
+let project = &quot;OzvyxScript&quot;
+let version = 1
+
+print(project)
+print(version)
+OZVX
+</code></pre>
+<p>Запуск:</p>
+<pre><code class="language-bash">node dist/cli.js run variables.ozvx
+</code></pre>
+<p>Ожидаемый вывод:</p>
+<pre><code class="language-text">OzvyxScript
+1
+</code></pre>
+<p>В этом примере <code>project</code> хранит текст, а <code>version</code> хранит число. Имена переменных должны быть понятными. Имя <code>project</code> лучше, чем <code>p</code>, потому что оно сразу показывает смысл значения.</p>
+<p>Переменные полезны, когда одно и то же значение используется несколько раз:</p>
+<pre><code class="language-ozvx">let name = &quot;Ozvyx&quot;
+let message = &quot;Hello, &quot; + name
+
+print(message)
+</code></pre>
+<p>Здесь строка <code>&quot;Hello, &quot;</code> соединяется со значением переменной <code>name</code>, а результат сохраняется в переменной <code>message</code>. Такой подход делает код чище, потому что логика формирования сообщения видна отдельно от команды вывода.</p>
+<h2 id="повторное-использование-значений">Повторное использование значений</h2>
+<p>Если значение нужно использовать в нескольких местах, его стоит вынести в переменную. Это уменьшает дублирование и помогает менять программу в одном месте.</p>
+<p>Пример:</p>
+<pre><code class="language-ozvx">let appName = &quot;Ozvyx&quot;
+let started = &quot;started&quot;
+
+print(appName + &quot; &quot; + started)
+</code></pre>
+<p>Такой код легче читать, чем длинную строку, в которой все части смешаны. Переменные также помогают при отладке: можно вывести промежуточное значение и понять, что именно попало в следующую операцию.</p>
+<h2 id="функции">Функции</h2>
+<p>Функции позволяют оформить повторяющееся действие как отдельную конструкцию. Создадим файл <code>functions.ozvx</code>:</p>
+<pre><code class="language-bash">cat &gt; functions.ozvx &lt;&lt;'OZVX'
+fn greet(name) {
+  return &quot;Hello, &quot; + name
+}
+
+print(greet(&quot;Ozvyx&quot;))
+OZVX
+</code></pre>
+<p>Запуск:</p>
+<pre><code class="language-bash">node dist/cli.js run functions.ozvx
+</code></pre>
+<p>Ожидаемый вывод:</p>
+<pre><code class="language-text">Hello, Ozvyx
+</code></pre>
+<p>Функция <code>greet</code> принимает аргумент <code>name</code>, формирует строку и возвращает результат. Вызов <code>greet(&quot;Ozvyx&quot;)</code> передаёт строку <code>&quot;Ozvyx&quot;</code> как значение аргумента.</p>
+<p>Функции полезны, когда одна и та же операция выполняется с разными данными:</p>
+<pre><code class="language-ozvx">fn greet(name) {
+  return &quot;Hello, &quot; + name
+}
+
+print(greet(&quot;Alpha&quot;))
+print(greet(&quot;Beta&quot;))
+print(greet(&quot;Gamma&quot;))
+</code></pre>
+<p>Такой код не повторяет логику приветствия несколько раз. Он вызывает одну и ту же функцию с разными аргументами. Это снижает риск ошибок и упрощает изменения.</p>
+<h2 id="возврат-результата">Возврат результата</h2>
+<p>Функция может возвращать значение с помощью <code>return</code>. Результат можно сразу вывести или передать в другую функцию.</p>
+<p>Пример:</p>
+<pre><code class="language-ozvx">fn add(a, b) {
+  return a + b
+}
+
+print(add(2, 3))
+</code></pre>
+<p>Ожидаемый вывод:</p>
+<pre><code class="language-text">5
+</code></pre>
+<p>Если функция не возвращает значение, она может выполнять действие, например вывод:</p>
+<pre><code class="language-ozvx">fn announce(message) {
+  print(message)
+}
+
+announce(&quot;Ozvyx&quot;)
+</code></pre>
+<p>Выбор между возвратом значения и прямым действием зависит от задачи. Функции, которые возвращают данные, удобнее тестировать и комбинировать. Функции, которые выполняют вывод, удобны для простых служебных сообщений.</p>
+<h2 id="условия">Условия</h2>
+<p>Условия позволяют выбирать поведение в зависимости от данных. Создадим файл <code>conditions.ozvx</code>:</p>
+<pre><code class="language-bash">cat &gt; conditions.ozvx &lt;&lt;'OZVX'
+let value = 7
+
+if value &gt; 5 {
+  print(&quot;high&quot;)
+} else {
+  print(&quot;low&quot;)
+}
+OZVX
+</code></pre>
+<p>Запуск:</p>
+<pre><code class="language-bash">node dist/cli.js run conditions.ozvx
+</code></pre>
+<p>Ожидаемый вывод:</p>
+<pre><code class="language-text">high
+</code></pre>
+<p>В этом примере значение переменной <code>value</code> сравнивается с числом <code>5</code>. Если условие истинно, выполняется первый блок. Если ложно, выполняется блок после <code>else</code>.</p>
+<p>Условия часто используются внутри функций:</p>
+<pre><code class="language-ozvx">fn describe(value) {
+  if value &gt; 10 {
+    return &quot;big&quot;
+  }
+
+  return &quot;small&quot;
+}
+
+print(describe(42))
+print(describe(3))
+</code></pre>
+<p>Ожидаемый вывод:</p>
+<pre><code class="language-text">big
+small
+</code></pre>
+<p>Такой подход полезен, когда решение должно быть возвращено как данные, а не сразу напечатано. Функция возвращает результат, а вызывающий код решает, что с ним делать: вывести, сохранить или передать дальше.</p>
+<h2 id="проверка-нескольких-условий">Проверка нескольких условий</h2>
+<p>Если вариантов больше двух, можно использовать несколько проверок:</p>
+<pre><code class="language-ozvx">fn level(score) {
+  if score &gt; 90 {
+    return &quot;expert&quot;
+  }
+
+  if score &gt; 60 {
+    return &quot;normal&quot;
+  }
+
+  return &quot;basic&quot;
+}
+
+print(level(95))
+print(level(70))
+print(level(10))
+</code></pre>
+<p>Ожидаемый вывод:</p>
+<pre><code class="language-text">expert
+normal
+basic
+</code></pre>
+<p>Каждая проверка должна быть простой. Если условие становится длинным, его лучше вынести в переменную или функцию с понятным именем. Это сохраняет основную логику читаемой.</p>
+<h2 id="небольшой-практический-скрипт">Небольшой практический скрипт</h2>
+<p>Соединим переменные, функции и условия в одном файле. Создадим <code>report.ozvx</code>:</p>
+<pre><code class="language-bash">cat &gt; report.ozvx &lt;&lt;'OZVX'
+let project = &quot;OzvyxScript&quot;
+let version = 1
+
+fn statusText(ready) {
+  if ready {
+    return &quot;ready&quot;
+  }
+
+  return &quot;not ready&quot;
+}
+
+fn makeReport(name, ver, ready) {
+  return name + &quot; v&quot; + ver + &quot; is &quot; + statusText(ready)
+}
+
+print(makeReport(project, version, true))
+OZVX
+</code></pre>
+<p>Запуск:</p>
+<pre><code class="language-bash">node dist/cli.js run report.ozvx
+</code></pre>
+<p>Ожидаемый вывод:</p>
+<pre><code class="language-text">OzvyxScript v1 is ready
+</code></pre>
+<p>Этот скрипт показывает типичную структуру небольшой программы:</p>
+<ul>
+<li>данные объявлены в начале;</li>
+<li>вспомогательная функция возвращает текстовое состояние;</li>
+<li>основная функция собирает итоговое сообщение;</li>
+<li>вызов в конце передаёт конкретные значения.</li>
+</ul>
+<p>Такой стиль удобен тем, что каждая часть имеет свою роль. Данные отделены от логики, а логика отделена от финального вызова.</p>
+<h2 id="изменение-входных-данных">Изменение входных данных</h2>
+<p>Поменяем последнее значение:</p>
+<pre><code class="language-ozvx">print(makeReport(project, version, false))
+</code></pre>
+<p>Тогда вывод будет:</p>
+<pre><code class="language-text">OzvyxScript v1 is not ready
+</code></pre>
+<p>Это показывает важное свойство функций: одна и та же логика работает с разными входными данными. Программа становится не набором жёстких команд, а набором правил, которые применяются к значениям.</p>
+<h2 id="чтение-ошибок">Чтение ошибок</h2>
+<p>Ошибки являются нормальной частью разработки. Важно не просто увидеть сообщение, а понять его структуру. Обычно сообщение об ошибке содержит:</p>
+<ul>
+<li>имя файла;</li>
+<li>номер строки;</li>
+<li>причину;</li>
+<li>контекст выражения.</li>
+</ul>
+<p>Если команда запуска возвращает ошибку, сначала нужно прочитать первые строки вывода. Именно там чаще всего находится причина.</p>
+<p>Типичные ситуации:</p>
+<ul>
+<li>файл не найден;</li>
+<li>неверное расширение файла;</li>
+<li>синтаксическая ошибка;</li>
+<li>функция вызвана с неверным числом аргументов;</li>
+<li>переменная не объявлена;</li>
+<li>отсутствует точка входа CLI или нарушена комплектность репозитория.</li>
+</ul>
+<h2 id="файл-не-найден">Файл не найден</h2>
+<p>Если запустить несуществующий файл:</p>
+<pre><code class="language-bash">node dist/cli.js run missing.ozvx
+</code></pre>
+<p>ошибка укажет, что файл недоступен. В таком случае нужно проверить имя файла и текущую директорию:</p>
+<pre><code class="language-bash">pwd
+ls -la
+</code></pre>
+<p>Если файл создан в другом каталоге, запуск нужно выполнять либо из нужного каталога, либо с полным путём к файлу.</p>
+<h2 id="отсутствие-точки-входа-cli">Отсутствие точки входа CLI</h2>
+<p>Если <code>dist/cli.js</code> отсутствует, команда запуска не сработает. В релизном репозитории этот файл уже должен присутствовать. Проверьте комплектность проекта:</p>
+<pre><code class="language-bash">ls dist
+</code></pre>
+<p>Если файл отсутствует, восстановите его из репозитория или заново получите исходный код. <code>npm run build</code> не генерирует CLI, а проверяет наличие обязательных файлов, метаданные пакета и синтаксис JavaScript. После восстановления точки входа повторите запуск. Такой порядок помогает отделить ошибки скрипта от ошибок окружения.</p>
+<h2 id="организация-файлов">Организация файлов</h2>
+<p>Даже небольшие скрипты должны иметь понятные имена. Имя файла должно отражать назначение программы. Например:</p>
+<ul>
+<li><code>hello.ozvx</code> — минимальный пример;</li>
+<li><code>variables.ozvx</code> — работа с переменными;</li>
+<li><code>functions.ozvx</code> — функции;</li>
+<li><code>conditions.ozvx</code> — условия;</li>
+<li><code>report.ozvx</code> — формирование отчёта.</li>
+</ul>
+<p>Не следует давать файлам имена, которые не объясняют смысл: <code>test1.ozvx</code>, <code>script.ozvx</code>, <code>final2.ozvx</code>. Такие имена быстро теряют значение, когда файлов становится больше.</p>
+<h2 id="повторяемость">Повторяемость</h2>
+<p>Каждый скрипт должен быть воспроизводимым. Это означает, что его запуск не должен зависеть от скрытых условий, которые не видны в коде. Если скрипт использует данные, эти данные должны быть либо объявлены в самом файле, либо явно переданы при запуске.</p>
+<p>Хорошая практика — начинать файл с короткого назначения:</p>
+<pre><code class="language-ozvx"></code></pre>
+<h2 id="малые-изменения">Малые изменения</h2>
+<p>Работая со скриптами, лучше менять код небольшими шагами. После каждого изменения нужно выполнять запуск. Если изменения слишком большие, при ошибке сложно понять, какая именно строка её вызвала.</p>
+<p>Короткий цикл разработки выглядит так:</p>
+<pre><code class="language-text">изменил одну часть → запустил → проверил результат → изменил следующую часть
+</code></pre>
+<p>Этот подход особенно важен в скриптовых языках, где обратная связь должна быть быстрой.</p>
+<h2 id="работа-с-репозиторием">Работа с репозиторием</h2>
+<p>Документация и скрипты должны сохраняться в Git. Это даёт историю изменений и возможность вернуться к рабочей версии. После создания нового файла его нужно добавить в индекс:</p>
+<pre><code class="language-bash">git add Russian-Docs/03-quickstart.md
+</code></pre>
+<p>Если нужно добавить все изменения в документации:</p>
+<pre><code class="language-bash">git add Russian-Docs
+</code></pre>
+<p>Проверка состояния:</p>
+<pre><code class="language-bash">git status --short
+</code></pre>
+<p>Затем создаётся коммит:</p>
+<pre><code class="language-bash">git commit -m &quot;docs: add Russian quickstart&quot;
+</code></pre>
+<p>После этого изменения можно отправить в удалённый репозиторий:</p>
+<pre><code class="language-bash">git push origin main
+</code></pre>
+<p>Такой порядок подходит для документации, конфигурации и небольших скриптов. Для крупных изменений лучше создавать отдельные коммиты, чтобы история была читаемой.</p>
+<h2 id="проверка-после-коммита">Проверка после коммита</h2>
+<p>После коммита полезно проверить, что нужный файл действительно отслеживается:</p>
+<pre><code class="language-bash">git ls-files Russian-Docs
+</code></pre>
+<p>В выводе должен быть:</p>
+<pre><code class="language-text">Russian-Docs/03-quickstart.md
+</code></pre>
+<p>Если файла нет, значит он не был добавлен или находится вне репозитория. Тогда нужно проверить текущую директорию и расположение файла.</p>
+<h2 id="чистота-рабочей-области">Чистота рабочей области</h2>
+<p>Перед созданием новой документации или новых скриптов полезно убедиться, что рабочая область не содержит лишних изменений:</p>
+<pre><code class="language-bash">git status --short
+</code></pre>
+<p>Если вывод пуст, значит все изменения зафиксированы. Если есть неожиданные файлы, нужно либо добавить их осознанно, либо удалить, если они не нужны. Чистая рабочая область снижает риск случайных коммитов.</p>
+<h2 id="отладка-простых-сценариев">Отладка простых сценариев</h2>
+<p>Отладка скрипта обычно начинается с вывода промежуточных значений. Если программа ведёт себя не так, как ожидается, нужно понять, где именно данные расходятся с ожидаемым результатом.</p>
+<p>Пример:</p>
+<pre><code class="language-ozvx">let a = 2
+let b = 3
+let sum = a + b
+
+print(sum)
+</code></pre>
+<p>Если результат неожиданный, можно вывести каждое значение отдельно:</p>
+<pre><code class="language-ozvx">print(a)
+print(b)
+print(sum)
+</code></pre>
+<p>Такой подход показывает, какое значение появляется на каждом шаге. Он прост, но часто даёт быстрый результат.</p>
+<h2 id="разделение-логики">Разделение логики</h2>
+<p>Если скрипт растёт, его нужно делить на функции. Каждая функция должна выполнять одну задачу. Одна функция может готовить данные, другая — проверять условие, третья — формировать итоговый текст.</p>
+<p>Пример:</p>
+<pre><code class="language-ozvx">fn normalizeName(name) {
+  return name
+}
+
+fn makeLine(name) {
+  return &quot;Project: &quot; + normalizeName(name)
+}
+
+print(makeLine(&quot;Ozvyx&quot;))
+</code></pre>
+<p>Даже если <code>normalizeName</code> пока просто возвращает аргумент, структура уже готова к расширению. Позже внутри можно добавить очистку текста, проверку пустых значений или приведение к единому формату.</p>
+<h2 id="именование">Именование</h2>
+<p>Имена функций должны отвечать на вопрос, что делает функция. Хорошие имена:</p>
+<ul>
+<li><code>checkVersion</code>;</li>
+<li><code>makeReport</code>;</li>
+<li><code>formatDate</code>;</li>
+<li><code>statusText</code>;</li>
+<li><code>parseInput</code>.</li>
+</ul>
+<p>Плохие имена:</p>
+<ul>
+<li><code>doIt</code>;</li>
+<li><code>run</code>;</li>
+<li><code>func1</code>;</li>
+<li><code>temp</code>;</li>
+<li><code>handler</code>.</li>
+</ul>
+<h2 id="итоговый-минимальный-набор-команд">Итоговый минимальный набор команд</h2>
+<p>Для первого рабочего цикла достаточно следующих команд:</p>
+<pre><code class="language-bash">cd &quot;$HOME/OzvyxScript&quot;
+node dist/cli.js --version
+cat &gt; hello.ozvx &lt;&lt;'OZVX'
+print(&quot;Hello, Ozvyx!&quot;)
+OZVX
+node dist/cli.js run hello.ozvx
+</code></pre>
+<p>Если вывод появился, базовый путь пройден.</p>
+<p>Для дальнейшей работы можно использовать:</p>
+<pre><code class="language-bash">node dist/cli.js run variables.ozvx
+node dist/cli.js run functions.ozvx
+node dist/cli.js run conditions.ozvx
+node dist/cli.js run report.ozvx
+</code></pre>
+<p>Каждый файл должен существовать в текущей директории. Если файла нет, его нужно создать или указать правильный путь.</p>
+<h2 id="завершение-стартового-цикла">Завершение стартового цикла</h2>
+<p>Быстрый старт считается пройденным, если:</p>
+<ul>
+<li>окружение проверено;</li>
+<li><code>npm run check</code> завершается успешно;</li>
+<li>CLI отвечает на <code>--version</code> и <code>--help</code>;</li>
+<li>первый скрипт создан;</li>
+<li>первый скрипт запущен;</li>
+<li>результат виден в терминале;</li>
+<li>простые переменные, функции и условия работают;</li>
+<li>ошибки читаются и понимаются;</li>
+<li>изменения фиксируются в Git.</li>
+</ul>
+<h2 id="связанные-документы">Связанные документы</h2>
+<p><a href="01-overview.html">Обзор языка</a> · <a href="05-language.html">Язык и синтаксис</a> · <a href="07-syntax-reference.html">Справочник по синтаксису</a></p>
+</article>
+      <nav class="article-pager" aria-label="Document navigation"><a class="pager-card" href="../Russian-Docs/02-installation.html"><span>Предыдущий раздел</span><strong>← Установка и настройка</strong></a><a class="pager-card next" href="../Russian-Docs/04-practices.html"><span>Следующий раздел</span><strong>Практические приёмы →</strong></a></nav>
+      <footer class="article-footer"><span>© 2026 OzvyxScript · MIT License</span><a href="https://github.com/mixailneAI/OzvyxScript" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a></footer>
+    </main>
+    <aside class="toc-panel" aria-label="Table of contents"><div class="toc-sticky"><div class="toc-title">На этой странице</div><nav id="toc-list"><span class="toc-empty">Заголовки появятся здесь</span></nav><div class="toc-bottom"><span class="toc-line"></span><span>OZVYXSCRIPT / 1.0.0</span></div></div></aside>
+  </div>
+  <script defer src="../site/assets/app.js"></script>
+</body>
+</html>
