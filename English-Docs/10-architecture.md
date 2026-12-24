@@ -89,3 +89,19 @@ Prefer a user module when functionality can be written in OzvyxScript. Embed the
 ## Related documentation
 
 [Syntax reference](07-syntax-reference.md) · [Errors and diagnostics](09-errors.md) · [Extending and embedding](11-extending.md)
+
+## Host extensions and the game adapter (1.1.0)
+
+`Interpreter.registerModule(name, moduleValue)` registers a trusted host module with the same tagged Map representation used by the standard library. The module is resolved by `import name` before filesystem module lookup, while built-in standard-library module names cannot be overridden. `hostBuiltin(name, fn, minArgs, maxArgs)` creates a callable with explicit argument-count metadata.
+
+`OzvyxGame` is a separate browser-only host extension. Its boundary is:
+
+- OzvyxScript: state, scene functions, update/draw logic and event callbacks.
+- Interpreter: evaluates the script and synchronously invokes function values through `callValue()`.
+- Host adapter: validates calls and owns lifecycle.
+- Renderer: Canvas 2D drawing.
+- Input: keyboard and pointer events.
+- Asset manager: browser `Image` loading and Web Audio tones.
+- Game loop: `requestAnimationFrame`, seconds-based delta time capped at 0.1 seconds.
+
+Callbacks are synchronous. There is no language async/await, promise scheduling contract, native window API, or Node CLI graphics backend.

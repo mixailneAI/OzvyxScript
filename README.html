@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090f1d">
-  <meta name="description" content="OzvyxScript OzvyxScript is a compact, readable scripting language for automation, prototyping, and data processing. It is implemented in JavaScript, runs on Node.js, and can be embedded into JavaScript or TypeScript appl">
+  <meta name="description" content="OzvyxScript A language for clear code, practical tools and creative projects. Readable by design. Embeddable by nature. Built to grow. Русский: независимый язык программирования с понятным синтаксисом, собственным Runtim">
   <meta property="og:title" content="OzvyxScript — OzvyxScript">
-  <meta property="og:description" content="OzvyxScript OzvyxScript is a compact, readable scripting language for automation, prototyping, and data processing. It is implemented in JavaScript, runs on Node.js, and can be embedded into JavaScript or TypeScript appl">
+  <meta property="og:description" content="OzvyxScript A language for clear code, practical tools and creative projects. Readable by design. Embeddable by nature. Built to grow. Русский: независимый язык программирования с понятным синтаксисом, собственным Runtim">
   <meta property="og:type" content="article">
   <title>OzvyxScript — OzvyxScript Docs</title>
   <link rel="icon" href="./site/assets/brand.svg" type="image/svg+xml">
@@ -18,7 +18,7 @@
     <a class="brand" href="./index.html" aria-label="OzvyxScript home">
       <span class="brand-mark">O<span>.</span></span><span class="brand-word">Ozvyx<span>Script</span></span>
     </a>
-    <div class="topbar-center"><span class="topbar-context">О проекте</span><span class="release-pill">v1.0.0 <i></i> Release</span></div>
+    <div class="topbar-center"><span class="topbar-context">О проекте</span><span class="release-pill">v1.1.0 <i></i> Review candidate</span></div>
     <div class="topbar-actions">
       <label class="global-search"><span class="search-icon">⌕</span><input type="search" id="doc-search" placeholder="Поиск по документации…" autocomplete="off"><kbd>Ctrl K</kbd></label>
       <div id="search-results" class="search-results" hidden></div>
@@ -30,110 +30,199 @@
   <div class="mobile-scrim" id="mobile-scrim"></div>
   <div class="docs-layout">
     <aside class="sidebar" id="sidebar">
-      <div class="sidebar-heading"><span>НАВИГАЦИЯ</span><span class="sidebar-version">01 / 1.0.0</span></div>
-      <nav class="side-nav" aria-label="Documentation navigation"><div class="nav-group"><div class="nav-group-title">Руководство</div><div class="nav-items"><a class="nav-link" href="./Russian-Docs/01-overview.html" data-page-link="russian-docs/01-overview"><span class="nav-link-text">Обзор OzvyxScript</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="./Russian-Docs/02-installation.html" data-page-link="russian-docs/02-installation"><span class="nav-link-text">Установка и настройка</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="./Russian-Docs/03-quickstart.html" data-page-link="russian-docs/03-quickstart"><span class="nav-link-text">Быстрый старт</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="./Russian-Docs/04-practices.html" data-page-link="russian-docs/04-practices"><span class="nav-link-text">Практические приёмы</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="./Russian-Docs/05-language.html" data-page-link="russian-docs/05-language"><span class="nav-link-text">Язык и синтаксис</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="./Russian-Docs/06-cli.html" data-page-link="russian-docs/06-cli"><span class="nav-link-text">CLI и командная строка</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="./Russian-Docs/07-syntax-reference.html" data-page-link="russian-docs/07-syntax-reference"><span class="nav-link-text">Справочник по синтаксису</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="./Russian-Docs/08-standard-library.html" data-page-link="russian-docs/08-standard-library"><span class="nav-link-text">Стандартная библиотека</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="./Russian-Docs/09-errors.html" data-page-link="russian-docs/09-errors"><span class="nav-link-text">Руководство по ошибкам и диагностике</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="./Russian-Docs/10-architecture.html" data-page-link="russian-docs/10-architecture"><span class="nav-link-text">Архитектура интерпретатора</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="./Russian-Docs/11-extending.html" data-page-link="russian-docs/11-extending"><span class="nav-link-text">Руководство по расширению и встраиванию</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="./Russian-Docs/12-faq.html" data-page-link="russian-docs/12-faq"><span class="nav-link-text">Часто задаваемые вопросы</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="./Russian-Docs/13-changelog.html" data-page-link="russian-docs/13-changelog"><span class="nav-link-text">История изменений</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="./Russian-Docs/14-migration.html" data-page-link="russian-docs/14-migration"><span class="nav-link-text">Руководство по миграции</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a></div></div><div class="nav-group"><div class="nav-group-title">Спецификация языка</div><div class="nav-items"><a class="nav-link" href="./spec/OzvyxScript-Language-Specification-1.0.0-RU.html" data-page-link="spec/ozvyxscript-language-specification-1.0.0-ru"><span class="nav-link-text">OzvyxScript Language Specification 1.0.0</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="./spec/README.html" data-page-link="spec/readme"><span class="nav-link-text">OzvyxScript 1.0.0 Language Specification</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a></div></div><div class="nav-group"><div class="nav-group-title">Архитектура и разработка</div><div class="nav-items"><a class="nav-link" href="./architecture/ADR-0001-0012-RU.html" data-page-link="architecture/adr-0001-0012-ru"><span class="nav-link-text">Architecture Decision Records — OzvyxScript 1.0.0 → Release</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="./architecture/COMPATIBILITY-STRATEGY-1.0.0-RU.html" data-page-link="architecture/compatibility-strategy-1.0.0-ru"><span class="nav-link-text">OzvyxScript — Compatibility Strategy 1.0.0</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="./architecture/REGRESSION-BASELINE-1.0.0-RU.html" data-page-link="architecture/regression-baseline-1.0.0-ru"><span class="nav-link-text">OzvyxScript 1.0.0 — Regression Baseline и Release QA Plan</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="./architecture/RELEASE-DECISIONS-1.0.0.html" data-page-link="architecture/release-decisions-1.0.0"><span class="nav-link-text">OzvyxScript 1.0.0 Release — принятые архитектурные решения</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a></div></div><div class="nav-group"><div class="nav-group-title">О проекте</div><div class="nav-items"><a class="nav-link" href="./BREAKING-CHANGES.html" data-page-link="breaking-changes"><span class="nav-link-text">OzvyxScript 1.0.0 Beta → Release compatibility notes</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="./CHANGELOG.html" data-page-link="changelog"><span class="nav-link-text">Changelog</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="./CONTRIBUTING.html" data-page-link="contributing"><span class="nav-link-text">Contributing to OzvyxScript</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link is-active" href="./README.html" data-page-link="readme"><span class="nav-link-text">OzvyxScript</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="./RELEASE-MANIFEST.html" data-page-link="release-manifest"><span class="nav-link-text">OzvyxScript 1.0.0 Release — Build Manifest</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="./SECURITY.html" data-page-link="security"><span class="nav-link-text">Security Policy</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a></div></div></nav>
+      <div class="sidebar-heading"><span>НАВИГАЦИЯ</span><span class="sidebar-version">01 / 1.1.0</span></div>
+      <nav class="side-nav" aria-label="Documentation navigation"><div class="nav-group"><div class="nav-group-title">Руководство</div><div class="nav-items"><a class="nav-link" href="./Russian-Docs/01-overview.html" data-page-link="russian-docs/01-overview"><span class="nav-link-text">Обзор OzvyxScript</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="./Russian-Docs/02-installation.html" data-page-link="russian-docs/02-installation"><span class="nav-link-text">Установка и настройка</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="./Russian-Docs/03-quickstart.html" data-page-link="russian-docs/03-quickstart"><span class="nav-link-text">Быстрый старт</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="./Russian-Docs/04-practices.html" data-page-link="russian-docs/04-practices"><span class="nav-link-text">Практические приёмы</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="./Russian-Docs/05-language.html" data-page-link="russian-docs/05-language"><span class="nav-link-text">Язык и синтаксис</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="./Russian-Docs/06-cli.html" data-page-link="russian-docs/06-cli"><span class="nav-link-text">CLI и командная строка</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="./Russian-Docs/07-syntax-reference.html" data-page-link="russian-docs/07-syntax-reference"><span class="nav-link-text">Справочник по синтаксису</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="./Russian-Docs/08-standard-library.html" data-page-link="russian-docs/08-standard-library"><span class="nav-link-text">Стандартная библиотека</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="./Russian-Docs/09-errors.html" data-page-link="russian-docs/09-errors"><span class="nav-link-text">Руководство по ошибкам и диагностике</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="./Russian-Docs/10-architecture.html" data-page-link="russian-docs/10-architecture"><span class="nav-link-text">Архитектура интерпретатора</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="./Russian-Docs/11-extending.html" data-page-link="russian-docs/11-extending"><span class="nav-link-text">Руководство по расширению и встраиванию</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="./Russian-Docs/12-faq.html" data-page-link="russian-docs/12-faq"><span class="nav-link-text">Часто задаваемые вопросы</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="./Russian-Docs/13-changelog.html" data-page-link="russian-docs/13-changelog"><span class="nav-link-text">История изменений</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="./Russian-Docs/14-migration.html" data-page-link="russian-docs/14-migration"><span class="nav-link-text">Руководство по миграции</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a></div></div><div class="nav-group"><div class="nav-group-title">Спецификация языка</div><div class="nav-items"><a class="nav-link" href="./spec/OzvyxScript-Language-Specification-1.0.0-RU.html" data-page-link="spec/ozvyxscript-language-specification-1.0.0-ru"><span class="nav-link-text">OzvyxScript Language Specification 1.0.0</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="./spec/OzvyxScript-Language-Specification-1.1.0-RU.html" data-page-link="spec/ozvyxscript-language-specification-1.1.0-ru"><span class="nav-link-text">Спецификация языка OzvyxScript 1.1.0 — дополнения</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="./spec/README.html" data-page-link="spec/readme"><span class="nav-link-text">OzvyxScript Language Specifications</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a></div></div><div class="nav-group"><div class="nav-group-title">Архитектура и разработка</div><div class="nav-items"><a class="nav-link" href="./architecture/ADR-0001-0012-RU.html" data-page-link="architecture/adr-0001-0012-ru"><span class="nav-link-text">Architecture Decision Records — OzvyxScript 1.0.0 → Release</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="./architecture/ADR-0013-HOST-EXTENSION-API-1.1.0.html" data-page-link="architecture/adr-0013-host-extension-api-1.1.0"><span class="nav-link-text">ADR-0013: Host extension API for 1.1.0</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="./architecture/COMPATIBILITY-STRATEGY-1.0.0-RU.html" data-page-link="architecture/compatibility-strategy-1.0.0-ru"><span class="nav-link-text">OzvyxScript — Compatibility Strategy 1.0.0</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="./architecture/REGRESSION-BASELINE-1.0.0-RU.html" data-page-link="architecture/regression-baseline-1.0.0-ru"><span class="nav-link-text">OzvyxScript 1.0.0 — Regression Baseline и Release QA Plan</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="./architecture/RELEASE-DECISIONS-1.0.0.html" data-page-link="architecture/release-decisions-1.0.0"><span class="nav-link-text">OzvyxScript 1.0.0 Release — принятые архитектурные решения</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="./architecture/RELEASE-DECISIONS-1.1.0.html" data-page-link="architecture/release-decisions-1.1.0"><span class="nav-link-text">OzvyxScript 1.1.0 — release decisions</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a></div></div><div class="nav-group"><div class="nav-group-title">О проекте</div><div class="nav-items"><a class="nav-link" href="./BREAKING-CHANGES.html" data-page-link="breaking-changes"><span class="nav-link-text">Compatibility and behavior changes</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="./CHANGELOG.html" data-page-link="changelog"><span class="nav-link-text">Changelog</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="./CODE_OF_CONDUCT.html" data-page-link="code_of_conduct"><span class="nav-link-text">Code of Conduct</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="./CONTRIBUTING.html" data-page-link="contributing"><span class="nav-link-text">Contributing to OzvyxScript</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="./GOVERNANCE.html" data-page-link="governance"><span class="nav-link-text">Project Governance</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link is-active" href="./README.html" data-page-link="readme"><span class="nav-link-text">OzvyxScript</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="./RELEASE-MANIFEST.html" data-page-link="release-manifest"><span class="nav-link-text">OzvyxScript 1.1.0 — Review Build Manifest</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="./SECURITY.html" data-page-link="security"><span class="nav-link-text">Security Policy</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="./SUPPORT.html" data-page-link="support"><span class="nav-link-text">Support Policy</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a></div></div></nav>
       <div class="sidebar-bottom"><a href="./README.html">О проекте</a><a href="https://github.com/mixailneAI/OzvyxScript" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
     </aside>
     <main class="article-main" id="main-content">
       <div class="article-toolbar">
         <a class="back-home" href="./index.html">← На главную</a>
-        <div class="article-tools"><span class="reading-time">◷ 6 мин. чтения</span><button class="text-button" type="button" id="print-page">Печать</button></div>
+        <div class="article-tools"><span class="reading-time">◷ 8 мин. чтения</span><button class="text-button" type="button" id="print-page">Печать</button></div>
       </div>
-      <div class="article-heading-meta"><span class="article-category">О проекте</span><span class="meta-dot">·</span><span>Русский</span><span class="meta-dot">·</span><span>OzvyxScript 1.0.0</span></div>
+      <div class="article-heading-meta"><span class="article-category">О проекте</span><span class="meta-dot">·</span><span>Русский</span><span class="meta-dot">·</span><span>OzvyxScript 1.1.0</span></div>
       <div class="article-actions"><a class="download-button" href="./README.md" download>↓ <span>Скачать Markdown</span></a><span class="source-note">Исходный файл сохранён отдельно</span></div>
       <details class="mobile-toc" id="mobile-toc"><summary>На этой странице</summary><nav id="mobile-toc-list"></nav></details>
       <article class="prose" id="article"><h1 id="ozvyxscript">OzvyxScript</h1>
-<p><img src="https://img.shields.io/badge/version-1.0.0%20Release-blue" alt="Version" />
-<img src="https://img.shields.io/badge/license-MIT-green" alt="License" />
-<img src="https://img.shields.io/badge/Node.js-20%2B-339933" alt="Node.js" /></p>
-<p><strong>OzvyxScript</strong> is a compact, readable scripting language for automation, prototyping, and data processing. It is implemented in JavaScript, runs on Node.js, and can be embedded into JavaScript or TypeScript applications.</p>
-<p>The language deliberately favors clear statements and small reusable functions over ceremony. Its syntax is intentionally moderate: scripts can grow into modules without requiring classes, decorators, or a large object-oriented framework.</p>
-<h2 id="highlights">Highlights</h2>
+<h3 id="a-language-for-clear-code-practical-tools-and-creative-projects">A language for clear code, practical tools and creative projects.</h3>
+<p><strong>Readable by design. Embeddable by nature. Built to grow.</strong></p>
+<p><a href="https://github.com/mixailneAI/OzvyxScript/actions/workflows/ci.yml"><img src="https://github.com/mixailneAI/OzvyxScript/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI" /></a>
+<a href="https://github.com/mixailneAI/OzvyxScript/releases"><img src="https://img.shields.io/github/v/release/mixailneAI/OzvyxScript?display_name=tag&amp;label=latest%20release" alt="Latest release" /></a>
+<a href="LICENSE"><img src="https://img.shields.io/github/license/mixailneAI/OzvyxScript?label=license" alt="License" /></a>
+<a href="https://github.com/mixailneAI/OzvyxScript/stargazers"><img src="https://img.shields.io/github/stars/mixailneAI/OzvyxScript?style=flat&amp;label=stars" alt="Stars" /></a>
+<a href="https://github.com/mixailneAI/OzvyxScript/network/members"><img src="https://img.shields.io/github/forks/mixailneAI/OzvyxScript?style=flat&amp;label=forks" alt="Forks" /></a>
+<a href="https://nodejs.org/"><img src="https://img.shields.io/badge/Node.js-%E2%89%A520-brightgreen?logo=node.js&amp;logoColor=white" alt="Node.js" /></a>
+<a href="CHANGELOG.html"><img src="https://img.shields.io/badge/source%20candidate-1.1.0-7258e8" alt="Candidate" /></a></p>
+<p><strong>Русский:</strong> независимый язык программирования с понятным синтаксисом, собственным Runtime, стандартной библиотекой, CLI и возможностью встраивания в JavaScript-приложения.</p>
+<p><a href="https://mixailneai.github.io/OzvyxScript/">Documentation</a> · <a href="English-Docs/01-overview.html">English guide</a> · <a href="Russian-Docs/01-overview.html">Русская документация</a> · <a href="spec/README.html">Language specification</a> · <a href="#project-status">Roadmap &amp; status</a></p>
+<hr />
+<h2 id="what-is-ozvyxscript">What is OzvyxScript?</h2>
+<p>OzvyxScript is an independent, dynamically evaluated programming language designed for readable programs that can start as small scripts and grow into reusable modules. The reference implementation is written in JavaScript and runs on Node.js. Its public API also allows trusted host applications to execute OzvyxScript source and expose selected host capabilities.</p>
+<p>The project focuses on a practical balance:</p>
 <ul>
-<li>A complete lexer, parser, AST interpreter, and command-line interface.</li>
-<li>Variables, constants, functions, default parameters, conditionals, and loops.</li>
-<li>Lists and maps, shallowly immutable record fields, namespaced algebraic choices, and <code>switch</code> pattern matching.</li>
-<li>Module imports and explicit exports, with module caching and circular-import detection.</li>
-<li><code>Maybe</code> and <code>Outcome</code> result values.</li>
-<li>Built-in functions and standard-library modules for math, text, lists, maps, files, JSON, time, and environment variables.</li>
-<li>Source-aware errors, token columns/offsets for syntax diagnostics, validated function arity, and readable call stacks.</li>
-<li>A JavaScript API for running source text, checking syntax, and embedding host values.</li>
+<li><strong>A small, approachable language core</strong> — familiar control flow, functions, collections and explicit modules.</li>
+<li><strong>A real interpreter</strong> — a lexer, recursive-descent parser, AST and runtime with defined behavior.</li>
+<li><strong>Useful built-ins</strong> — data processing, text, files, JSON, time, environment access and path operations.</li>
+<li><strong>An embeddable runtime</strong> — use the interpreter from JavaScript and add trusted host modules.</li>
+<li><strong>Room to experiment</strong> — the optional OzvyxGame browser host demonstrates how games can be scripted in <code>.ozvx</code>.</li>
 </ul>
-<h2 id="100-release-contract">1.0.0 Release contract</h2>
-<p>The stable release rejects repeated declarations in the same scope while preserving shadowing in child scopes. <code>ChoiceName.Variant</code> is the canonical constructor form; the short <code>Variant</code> form remains available when its name is unambiguous. Unknown string escapes are errors. <code>len(text)</code> and <code>text.reverse(text)</code> operate on Unicode code points; <code>text.find</code> returns a JavaScript-compatible UTF-16 offset. Record fields cannot be rebound, but nested Lists and Maps remain mutable. See the <a href="spec/OzvyxScript-Language-Specification-1.0.0-RU.html">normative Russian specification</a>, <a href="spec/OzvyxScript-Language-Specification-1.0.0-EN.html">English specification</a>, and <a href="architecture/RELEASE-DECISIONS-1.0.0.html">release decisions</a>.</p>
-<p><strong>Security boundary:</strong> OzvyxScript 1.0.0 is not a sandbox. Its standard library can access the host filesystem and process environment. Run only trusted scripts, or isolate execution in a separately restricted process/container.</p>
-<h2 id="requirements">Requirements</h2>
+<p>OzvyxScript is not presented as a static language, native compiler, JIT, memory-safe runtime or security sandbox. Those capabilities are not part of this source candidate.</p>
+<h2 id="at-a-glance">At a glance</h2>
+<table>
+<thead>
+<tr>
+  <th>Area</th>
+  <th>Current implementation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Execution model</td>
+  <td>Dynamically evaluated, interpreted AST</td>
+</tr>
+<tr>
+  <td>Source files</td>
+  <td>UTF-8 <code>.ozvx</code></td>
+</tr>
+<tr>
+  <td>Runtime</td>
+  <td>Node.js 20+</td>
+</tr>
+<tr>
+  <td>Package format</td>
+  <td>ECMAScript modules (ESM)</td>
+</tr>
+<tr>
+  <td>Dependencies</td>
+  <td>No third-party runtime dependencies</td>
+</tr>
+<tr>
+  <td>CLI</td>
+  <td><code>run</code>, <code>check</code>, <code>--help</code>, <code>--version</code>, program arguments after <code>--</code></td>
+</tr>
+<tr>
+  <td>Embedding</td>
+  <td><code>run()</code>, <code>check()</code>, <code>Interpreter</code>, trusted host extensions</td>
+</tr>
+<tr>
+  <td>Game host</td>
+  <td>Optional browser Canvas 2D adapter</td>
+</tr>
+<tr>
+  <td>Editor support</td>
+  <td>VS Code TextMate syntax, comments and snippets; no LSP</td>
+</tr>
+<tr>
+  <td>License</td>
+  <td>MIT</td>
+</tr>
+</tbody>
+</table>
+<h2 id="quick-start">Quick start</h2>
+<h3 id="requirements">Requirements</h3>
 <ul>
-<li>Node.js 20 or newer.</li>
+<li>Node.js <strong>20 or newer</strong>.</li>
 <li>npm (included with Node.js).</li>
 </ul>
-<p>The interpreter has no third-party runtime dependencies.</p>
-<h2 id="quick-start">Quick start</h2>
-<p>Clone the repository and run its checks:</p>
+<h3 id="get-the-source">Get the source</h3>
 <pre><code class="language-bash">git clone https://github.com/mixailneAI/OzvyxScript.git
 cd OzvyxScript
-npm install
-npm run build
+npm ci
 npm test
 </code></pre>
+<p>To make the <code>ozvyx</code> command available from this checkout:</p>
+<pre><code class="language-bash">npm link
+</code></pre>
 <p>Create <code>hello.ozvx</code>:</p>
-<pre><code class="language-ozvx">let name = &quot;OzvyxScript&quot;
+<pre><code class="language-ozvx">let language = &quot;OzvyxScript&quot;
 
-fn greet(person = &quot;developer&quot;) {
-  return &quot;Hello, &quot; + person + &quot;! Welcome to &quot; + name + &quot;.&quot;
+fn greet(name = &quot;developer&quot;) {
+  return &quot;Hello, &quot; + name + &quot;. Welcome to &quot; + language + &quot;!&quot;
 }
 
 print(greet())
 print(greet(&quot;Mikhail&quot;))
 </code></pre>
-<p>Run it:</p>
-<pre><code class="language-bash">node dist/cli.js run hello.ozvx
+<p>Run the program and check its syntax:</p>
+<pre><code class="language-bash">ozvyx run hello.ozvx
+ozvyx check hello.ozvx
+ozvyx --version
 </code></pre>
-<p>Check syntax without executing the script:</p>
-<pre><code class="language-bash">node dist/cli.js check hello.ozvx
-</code></pre>
-<h2 id="a-small-language-example">A small language example</h2>
+<p>Without <code>npm link</code>, use <code>node dist/cli.js</code> instead of <code>ozvyx</code>.</p>
+<h2 id="a-look-at-the-language">A look at the language</h2>
 <pre><code class="language-ozvx">import list
 
 fn is_even(value) {
   return value % 2 == 0
 }
 
+fn square(value) {
+  return value * value
+}
+
 let numbers = list.range(1, 11)
 let even_numbers = list.filter(numbers, is_even)
-print(even_numbers)
+let squared = list.map(even_numbers, square)
+
+print(squared)
 </code></pre>
-<p>Named functions are first-class values and can be passed to standard-library functions such as <code>list.map</code> and <code>list.filter</code>. Anonymous function expressions are not part of the v1.0 syntax.</p>
-<h2 id="cli-reference">CLI reference</h2>
-<table>
-<thead>
-<tr>
-  <th>Command</th>
-  <th>Purpose</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-  <td><code>ozvyx --version</code></td>
-  <td>Print the installed version.</td>
-</tr>
-<tr>
-  <td><code>ozvyx --help</code></td>
-  <td>Show command help.</td>
-</tr>
-<tr>
-  <td><code>ozvyx run &lt;file&gt;</code></td>
-  <td>Execute an <code>.ozvx</code> file.</td>
-</tr>
-<tr>
-  <td><code>ozvyx check &lt;file&gt;</code></td>
-  <td>Parse a file without executing it.</td>
-</tr>
-</tbody>
-</table>
-<p>Run the CLI from a repository checkout with <code>node dist/cli.js ...</code>. To expose the <code>ozvyx</code> command globally from a local checkout, run <code>npm link</code>. The CLI currently accepts one file path per <code>run</code> or <code>check</code> command; passing script arguments is not supported.</p>
+<p>The example uses named functions as values. Anonymous function expressions are not part of the current syntax. The same program is available as <a href="examples/readme-language-tour.ozvx"><code>examples/readme-language-tour.ozvx</code></a>.</p>
+<h3 id="language-features">Language features</h3>
+<ul>
+<li><code>let</code> and <code>const</code> declarations with lexical scopes and same-scope redeclaration checks.</li>
+<li>Named functions, default arguments, return values and first-class function values.</li>
+<li><code>if</code> / <code>else</code>, <code>until</code>, <code>for</code>, <code>repeat</code>, <code>break</code> and <code>continue</code>.</li>
+<li>Lists, maps, Records, Choices and <code>switch</code> pattern matching.</li>
+<li><code>Maybe</code> (<code>some</code> / <code>none</code>) and <code>Outcome</code> (<code>ok</code> / <code>fail</code>) values.</li>
+<li>Explicit module imports and exports, module caching and cycle detection.</li>
+<li>Source-aware diagnostics, call-stack information and checked callable arity.</li>
+</ul>
+<h2 id="cli-and-program-arguments">CLI and program arguments</h2>
+<p>Arguments after <code>--</code> are delivered to the executed program. The separator itself is not included:</p>
+<pre><code class="language-bash">ozvyx run app.ozvx -- input.json output.json
+</code></pre>
+<p>Read them from OzvyxScript:</p>
+<pre><code class="language-ozvx">import env
+
+print(env.args)
+let input_file = env.arg(0, &quot;input.json&quot;)
+let output_file = env.arg(1, &quot;output.json&quot;)
+print(&quot;Input:&quot;, input_file)
+print(&quot;Output:&quot;, output_file)
+</code></pre>
+<p><code>env.args</code> is a List of strings. <code>env.arg(index, default = null)</code> returns an argument or its fallback. Script arguments are supported by <code>run</code>; <code>check</code> checks the source without executing it.</p>
+<h2 id="ozvyxgame--browser-based-2d-games">OzvyxGame — browser-based 2D games</h2>
+<p>OzvyxGame is an optional browser host extension. It connects the existing interpreter to a Canvas 2D renderer, browser input events, image assets and a small Web Audio tone interface. The game rules and callbacks are written in OzvyxScript; the JavaScript host supplies browser facilities.</p>
+<pre><code class="language-ozvx">fn update(delta) {
+  # delta is elapsed time in seconds.
+}
+
+fn draw() {
+  game.clear(&quot;#10182b&quot;)
+  game.rect(40, 40, 160, 24, &quot;#55d8ff&quot;)
+  game.text(&quot;Hello, OzvyxGame&quot;, 40, 110, 22, &quot;#ffffff&quot;)
+}
+
+fn on_key(key) {
+  print(&quot;Key pressed:&quot;, key)
+}
+
+game.create(&quot;My first Ozvyx game&quot;, 960, 540)
+game.on_update(update)
+game.on_draw(draw)
+game.on_key_down(on_key)
+game.start()
+</code></pre>
+<p>The repository includes a playable <strong>Breakout</strong> example with a title screen, paddle and ball movement, collisions, score, lives and end states.</p>
+<p><strong>Run the demo:</strong></p>
+<pre><code class="language-bash">python -m http.server 8000
+</code></pre>
+<p>Open <code>http://127.0.0.1:8000/examples/games/breakout/</code> in a browser. The demo fetches <code>.ozvx</code> source and uses ES modules, so it must be served over HTTP rather than opened directly as a <code>file://</code> page.</p>
+<p>See the <a href="libraries/ozvyx-game/README.md">OzvyxGame guide</a>, <a href="libraries/ozvyx-game/API.md">API reference</a> and <a href="examples/games/breakout/README.md">Breakout instructions</a>.</p>
+<blockquote>
+<p>OzvyxGame is a browser extension, not a native desktop-window backend or a feature of the Node CLI. It uses synchronous callbacks. It does not include a general physics solver, sprite-sheet animation framework, skeletal animation, tilemap editor, controller abstraction or audio-file playback.</p>
+</blockquote>
 <h2 id="embed-ozvyxscript-in-javascript">Embed OzvyxScript in JavaScript</h2>
-<p>The package exports <code>run</code>, <code>check</code>, <code>Lexer</code>, <code>Parser</code>, and <code>Interpreter</code>:</p>
+<p>Install the package in a Node.js application when it is available from the npm registry, or use the local checkout during development. The package entry point exports <code>run</code>, <code>check</code>, <code>Lexer</code>, <code>Parser</code> and <code>Interpreter</code>.</p>
 <pre><code class="language-js">import { Interpreter, run, check } from &quot;ozvyxscript&quot;;
 
 check('print(&quot;syntax is valid&quot;)');
@@ -147,95 +236,211 @@ const interpreter = new Interpreter({ file: &quot;host.ozvx&quot; });
 interpreter.setVariable(&quot;hostName&quot;, &quot;Node.js&quot;);
 interpreter.run('print(&quot;Hello from &quot; + hostName)');
 </code></pre>
-<p><code>Interpreter.setVariable(name, value)</code> defines a global value for a host application. <code>getVariable(name)</code> reads a global value. Host values should use JavaScript primitives supported by the language (<code>string</code>, <code>number</code>, <code>boolean</code>, or <code>null</code>); <code>undefined</code> is rejected in favor of the explicit OzvyxScript value <code>null</code>.</p>
-<p>The standard-library <code>io</code> and <code>env</code> modules perform real filesystem and process-environment operations. Do not run untrusted scripts with access to these modules. The interpreter is not a security sandbox; applications that execute user-authored scripts should expose only the capabilities they intend to allow.</p>
-<h2 id="release-manifest">Release manifest</h2>
-<p>See <a href="RELEASE-MANIFEST.html">RELEASE-MANIFEST.md</a> for provenance, verification results, and publication status.</p>
-<h2 id="changelog">Changelog</h2>
-<p>See <a href="CHANGELOG.html">CHANGELOG.md</a> for the Release history and compatibility notes in <a href="BREAKING-CHANGES.html">BREAKING-CHANGES.md</a>.</p>
+<p>Trusted applications can register a namespaced host module with <code>Interpreter.registerModule()</code> and create callable host values with <code>hostBuiltin()</code>. This is an extension boundary, not a sandbox: host functions run with the authority of the hosting process.</p>
+<p>See <a href="English-Docs/11-extending.html">Extending and embedding</a> for the value model and API contract.</p>
+<h2 id="standard-library-highlights">Standard library highlights</h2>
+<table>
+<thead>
+<tr>
+  <th>Module</th>
+  <th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>math</code></td>
+  <td><code>abs</code>, <code>sqrt</code>, <code>pow</code>, trigonometry, random values</td>
+</tr>
+<tr>
+  <td><code>text</code></td>
+  <td>casing, search, replace, split, join, Unicode-aware reverse</td>
+</tr>
+<tr>
+  <td><code>list</code></td>
+  <td><code>range</code>, <code>map</code>, <code>filter</code>, <code>reduce</code>, sort and aggregate helpers</td>
+</tr>
+<tr>
+  <td><code>map</code></td>
+  <td>keys, values, lookup, merge and immutable-copy helpers</td>
+</tr>
+<tr>
+  <td><code>io</code></td>
+  <td>read, write, append, list lines, check existence and remove files</td>
+</tr>
+<tr>
+  <td><code>json</code></td>
+  <td>parse and stringify Ozvyx values, with cyclic-reference detection</td>
+</tr>
+<tr>
+  <td><code>time</code></td>
+  <td>current timestamp, blocking sleep and local-time formatting</td>
+</tr>
+<tr>
+  <td><code>env</code></td>
+  <td>process environment and CLI arguments</td>
+</tr>
+<tr>
+  <td><code>path</code></td>
+  <td>join, resolve, normalize, basename, dirname, extension and relative paths</td>
+</tr>
+</tbody>
+</table>
+<p>Paths follow the host operating system's Node.js path rules. The runtime does not silently convert Windows paths into POSIX paths or vice versa.</p>
 <h2 id="documentation">Documentation</h2>
-<p>The full documentation set is available in both languages. Each language contains the same 14-document sequence.</p>
-<h3 id="english">English</h3>
-<ol>
-<li><a href="English-Docs/01-overview.html">Overview</a></li>
-<li><a href="English-Docs/02-installation.html">Installation and setup</a></li>
-<li><a href="English-Docs/03-quickstart.html">Quickstart</a></li>
-<li><a href="English-Docs/04-practices.html">Practical practices</a></li>
-<li><a href="English-Docs/05-language.html">Language and syntax</a></li>
-<li><a href="English-Docs/06-cli.html">CLI</a></li>
-<li><a href="English-Docs/07-syntax-reference.html">Syntax reference</a></li>
-<li><a href="English-Docs/08-standard-library.html">Standard library</a></li>
-<li><a href="English-Docs/09-errors.html">Errors</a></li>
-<li><a href="English-Docs/10-architecture.html">Architecture</a></li>
-<li><a href="English-Docs/11-extending.html">Extending and embedding</a></li>
-<li><a href="English-Docs/12-faq.html">FAQ</a></li>
-<li><a href="English-Docs/13-changelog.html">Changelog</a></li>
-<li><a href="English-Docs/14-migration.html">Migration guide</a></li>
-</ol>
-<h3 id="русский">Русский</h3>
-<ol>
-<li><a href="Russian-Docs/01-overview.html">Обзор</a></li>
-<li><a href="Russian-Docs/02-installation.html">Установка и настройка</a></li>
-<li><a href="Russian-Docs/03-quickstart.html">Быстрый старт</a></li>
-<li><a href="Russian-Docs/04-practices.html">Практические приёмы</a></li>
-<li><a href="Russian-Docs/05-language.html">Язык и синтаксис</a></li>
-<li><a href="Russian-Docs/06-cli.html">CLI</a></li>
-<li><a href="Russian-Docs/07-syntax-reference.html">Справочник по синтаксису</a></li>
-<li><a href="Russian-Docs/08-standard-library.html">Стандартная библиотека</a></li>
-<li><a href="Russian-Docs/09-errors.html">Руководство по ошибкам</a></li>
-<li><a href="Russian-Docs/10-architecture.html">Архитектура</a></li>
-<li><a href="Russian-Docs/11-extending.html">Расширение и встраивание</a></li>
-<li><a href="Russian-Docs/12-faq.html">Частые вопросы</a></li>
-<li><a href="Russian-Docs/13-changelog.html">История изменений</a></li>
-<li><a href="Russian-Docs/14-migration.html">Руководство по миграции</a></li>
-</ol>
-<p>The documentation website is published from the repository root through GitHub Pages: <a href="https://mixailneai.github.io/OzvyxScript/">Open the OzvyxScript documentation</a>. The site contains rendered, readable HTML pages with chapter navigation, a generated table of contents, full-text search, language switching, code-copy buttons, reading progress, and light/dark themes. The original Markdown files remain in the repository and each rendered chapter provides a direct Markdown download link.</p>
-<p>The rendered pages are committed beside their source files (<code>.html</code> next to <code>.md</code>) so GitHub Pages can serve them without a runtime Markdown CDN or Jekyll dependency. To rebuild the site after editing documentation, install the build-only Python dependency and run:</p>
+<p>The documentation is maintained in Russian and English. The language reference describes implemented behavior; roadmap ideas are not language guarantees.</p>
+<table>
+<thead>
+<tr>
+  <th style="text-align:left">Русский</th>
+  <th style="text-align:left">English</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:left"><a href="Russian-Docs/01-overview.html">Обзор</a></td>
+  <td style="text-align:left"><a href="English-Docs/01-overview.html">Overview</a></td>
+</tr>
+<tr>
+  <td style="text-align:left"><a href="Russian-Docs/02-installation.html">Установка</a></td>
+  <td style="text-align:left"><a href="English-Docs/02-installation.html">Installation</a></td>
+</tr>
+<tr>
+  <td style="text-align:left"><a href="Russian-Docs/03-quickstart.html">Быстрый старт</a></td>
+  <td style="text-align:left"><a href="English-Docs/03-quickstart.html">Quickstart</a></td>
+</tr>
+<tr>
+  <td style="text-align:left"><a href="Russian-Docs/05-language.html">Язык и синтаксис</a></td>
+  <td style="text-align:left"><a href="English-Docs/05-language.html">Language and syntax</a></td>
+</tr>
+<tr>
+  <td style="text-align:left"><a href="Russian-Docs/06-cli.html">CLI</a></td>
+  <td style="text-align:left"><a href="English-Docs/06-cli.html">CLI</a></td>
+</tr>
+<tr>
+  <td style="text-align:left"><a href="Russian-Docs/08-standard-library.html">Стандартная библиотека</a></td>
+  <td style="text-align:left"><a href="English-Docs/08-standard-library.html">Standard library</a></td>
+</tr>
+<tr>
+  <td style="text-align:left"><a href="Russian-Docs/09-errors.html">Ошибки</a></td>
+  <td style="text-align:left"><a href="English-Docs/09-errors.html">Errors</a></td>
+</tr>
+<tr>
+  <td style="text-align:left"><a href="Russian-Docs/10-architecture.html">Архитектура</a></td>
+  <td style="text-align:left"><a href="English-Docs/10-architecture.html">Architecture</a></td>
+</tr>
+<tr>
+  <td style="text-align:left"><a href="Russian-Docs/11-extending.html">Расширение и встраивание</a></td>
+  <td style="text-align:left"><a href="English-Docs/11-extending.html">Extending and embedding</a></td>
+</tr>
+<tr>
+  <td style="text-align:left"><a href="Russian-Docs/14-migration.html">Миграция</a></td>
+  <td style="text-align:left"><a href="English-Docs/14-migration.html">Migration guide</a></td>
+</tr>
+</tbody>
+</table>
+<p>Additional references:</p>
+<ul>
+<li><a href="spec/OzvyxScript-Language-Specification-1.1.0-RU.html">Russian language specification 1.1.0</a> · <a href="spec/OzvyxScript-Language-Specification-1.1.0-EN.html">English language specification 1.1.0</a></li>
+<li><a href="architecture/RELEASE-DECISIONS-1.1.0.html">Architecture decisions</a> · <a href="architecture/COMPATIBILITY-STRATEGY-1.0.0-RU.html">Compatibility strategy</a></li>
+<li><a href="editors/vscode/README.md">VS Code syntax support</a> — TextMate grammar, comments and snippets; no Language Server Protocol.</li>
+<li><a href="https://mixailneai.github.io/OzvyxScript/">Documentation website</a></li>
+</ul>
+<p>The website is built from Markdown and committed as static HTML. To rebuild after changing documentation:</p>
 <pre><code class="language-bash">python -m pip install -r requirements-site.txt
 npm run site:build
 npm run site:check
 </code></pre>
-<p><code>mistune</code> is only used to generate static documentation HTML. It is not a dependency of the OzvyxScript runtime or npm package execution.</p>
-<h2 id="development-and-tests">Development and tests</h2>
-<pre><code class="language-bash">npm run check          # Check JavaScript syntax and release metadata
-npm run build          # Run the project checks (no transpilation step is required)
-npm run test:cases     # Language-level fixtures
-npm run test:interpreter # Existing runtime regression tests
-npm run test:release # Release-specific regression tests
-npm run test:examples  # Execute every example
-npm test               # Run all checks and test suites
+<h2 id="architecture">Architecture</h2>
+<pre><code class="language-text">                 .ozvx source
+                      |
+                    Lexer
+                      |
+                    Parser
+                      |
+                     AST
+                      |
+                 Interpreter
+             _________|___________
+            |         |           |
+         Built-ins  Stdlib   Host extensions
+                       |           |
+                    Modules    OzvyxGame host
+                                  |
+                       Canvas 2D / browser input
 </code></pre>
-<p>The test runner is independent of the current working directory. All test fixtures and examples are stored in the repository and are run with the Node.js built-in test utilities; no external test framework is required.</p>
-<h2 id="project-layout">Project layout</h2>
-<pre><code class="language-text">OzvyxScript/
-├── compiler/          # Lexer, parser, interpreter, errors, built-ins, standard library
-├── dist/              # CLI entry point
-├── examples/          # Runnable .ozvx examples
-├── tests/             # Language fixtures and runtime regressions
-├── spec/              # Normative RU/EN language specifications
-├── architecture/      # Accepted decisions, compatibility, QA and audit records
-├── scripts/           # Project verification and static-site build scripts
-├── English-Docs/      # English documentation (14 chapters)
-├── Russian-Docs/      # Russian documentation (14 chapters)
-├── index.html         # GitHub Pages landing page and interactive documentation entry point
-├── 404.html           # Branded not-found page
-├── site/assets/       # Offline CSS, JavaScript reader and generated search index
-├── requirements-site.txt # Build-only Markdown renderer dependency
-├── sitemap.xml        # Search-engine sitemap for rendered pages
-├── robots.txt         # Search-engine crawl policy
-├── .nojekyll          # Serve repository files without Jekyll processing
-├── package.json       # Package metadata and npm scripts
-└── LICENSE            # MIT license
+<p>The interpreter remains the language runtime. The game adapter is separate JavaScript host code and does not change the core grammar or introduce asynchronous language semantics.</p>
+<h2 id="development-and-verification">Development and verification</h2>
+<pre><code class="language-bash">npm ci
+npm test
+npm run check
+npm run test:cases
+npm run test:interpreter
+npm run test:release
+npm run test:features
+npm run test:examples
+npm run site:check
+npm pack --dry-run
 </code></pre>
-<h2 id="versioning">Versioning</h2>
-<p>OzvyxScript follows Semantic Versioning. Version <code>1.0.0</code> freezes the language syntax described in the <a href="English-Docs/07-syntax-reference.html">syntax reference</a>. Compatible changes within the <code>1.x</code> line must preserve existing documented programs. Any future syntax-breaking change requires a new major version.</p>
-<h2 id="license">License</h2>
-<p>OzvyxScript is released under the <a href="LICENSE">MIT License</a>.</p>
+<p>The CI workflow is configured for Node.js 20, 22 and 24 and runs on pushes and pull requests. A locally verified Node.js 22 result does not by itself prove the other matrix versions passed; check the linked workflow for the actual status of each run.</p>
+<h2 id="security-model">Security model</h2>
+<p><strong>OzvyxScript is not a security sandbox.</strong> The standard library can access the host filesystem and process environment. <code>time.sleep()</code> blocks the JavaScript thread. Registered host functions execute with the permissions of the host process. There are no language-enforced filesystem/network permissions, CPU quotas, memory quotas or execution deadlines.</p>
+<p>Run only trusted <code>.ozvx</code> programs, or place execution in a separately restricted OS process/container. Do not rely on the interpreter, <code>node:vm</code> or the game host as an isolation boundary.</p>
+<p>Read the <a href="SECURITY.html">Security Policy</a> before reporting a vulnerability.</p>
+<h2 id="project-status">Project status</h2>
+<p><strong>Source candidate:</strong> <code>1.1.0</code> — prepared for owner review. This archive is not a published GitHub Release or npm package. The latest public GitHub release badge above reports the release currently published on GitHub.</p>
+<table>
+<thead>
+<tr>
+  <th>Implemented in this candidate</th>
+  <th>Not part of this candidate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Host extension API and synchronous callbacks</td>
+  <td>Static type checking or semantic analysis</td>
+</tr>
+<tr>
+  <td>Browser Canvas 2D host and Breakout example</td>
+  <td>Bytecode VM, JIT or native code generation</td>
+</tr>
+<tr>
+  <td>Path module and CLI argument forwarding</td>
+  <td>Async/await language semantics</td>
+</tr>
+<tr>
+  <td>Buffered input, safer ranges and JSON cycle detection</td>
+  <td>Sandbox or language-enforced memory safety</td>
+</tr>
+<tr>
+  <td>Bounded call depth and source excerpts</td>
+  <td>Native desktop game renderer or full physics engine</td>
+</tr>
+<tr>
+  <td>VS Code TextMate syntax support</td>
+  <td>Language Server Protocol or debugger</td>
+</tr>
+</tbody>
+</table>
+<p>The next steps are driven by compatibility, tests and documented architectural decisions—not by claims that an item exists before it is implemented.</p>
+<h2 id="contributing-policies-and-license">Contributing, policies and license</h2>
+<p>Contributions are welcome. Please read the project policies before opening a change:</p>
+<ul>
+<li><a href="CONTRIBUTING.html">Contributing Guide</a></li>
+<li><a href="CODE_OF_CONDUCT.html">Code of Conduct</a></li>
+<li><a href="SECURITY.html">Security Policy</a></li>
+<li><a href="SUPPORT.html">Support Policy</a></li>
+<li><a href="GOVERNANCE.html">Governance</a></li>
+</ul>
+<p>OzvyxScript is distributed under the <a href="LICENSE">MIT License</a>.</p>
+<hr />
+<p><strong>OzvyxScript</strong> · A language that stays readable as your ideas grow.</p>
+<p><a href="https://github.com/mixailneAI/OzvyxScript">GitHub repository</a> · <a href="https://mixailneai.github.io/OzvyxScript/">Documentation</a> · <a href="https://github.com/mixailneAI/OzvyxScript/issues">Issues</a></p>
 </article>
-      <nav class="article-pager" aria-label="Document navigation"><a class="pager-card" href="./CONTRIBUTING.html"><span>Предыдущий раздел</span><strong>← Contributing to OzvyxScript</strong></a><a class="pager-card next" href="./RELEASE-MANIFEST.html"><span>Следующий раздел</span><strong>OzvyxScript 1.0.0 Release — Build Manifest →</strong></a></nav>
+      <nav class="article-pager" aria-label="Document navigation"><a class="pager-card" href="./GOVERNANCE.html"><span>Предыдущий раздел</span><strong>← Project Governance</strong></a><a class="pager-card next" href="./RELEASE-MANIFEST.html"><span>Следующий раздел</span><strong>OzvyxScript 1.1.0 — Review Build Manifest →</strong></a></nav>
       <footer class="article-footer"><span>© 2026 OzvyxScript · MIT License</span><a href="https://github.com/mixailneAI/OzvyxScript" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a></footer>
     </main>
-    <aside class="toc-panel" aria-label="Table of contents"><div class="toc-sticky"><div class="toc-title">На этой странице</div><nav id="toc-list"><span class="toc-empty">Заголовки появятся здесь</span></nav><div class="toc-bottom"><span class="toc-line"></span><span>OZVYXSCRIPT / 1.0.0</span></div></div></aside>
+    <aside class="toc-panel" aria-label="Table of contents"><div class="toc-sticky"><div class="toc-title">На этой странице</div><nav id="toc-list"><span class="toc-empty">Заголовки появятся здесь</span></nav><div class="toc-bottom"><span class="toc-line"></span><span>OZVYXSCRIPT / 1.1.0</span></div></div></aside>
   </div>
   <script defer src="./site/assets/app.js"></script>
 </body>

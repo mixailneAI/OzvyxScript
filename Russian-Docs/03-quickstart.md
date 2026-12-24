@@ -681,3 +681,21 @@ node dist/cli.js run report.ozvx
 ## Связанные документы
 
 [Обзор языка](01-overview.md) · [Язык и синтаксис](05-language.md) · [Справочник по синтаксису](07-syntax-reference.md)
+
+## Передача аргументов командной строки
+
+В 1.1.0 используйте `--` для отделения аргументов интерпретатора от аргументов программы:
+
+```bash
+ozvyx run app.ozvx -- source.json result.json
+```
+
+```ozvx
+import env
+print(env.args)
+print(env.arg(0, "source.json"))
+```
+
+## Запуск демонстрационной игры Breakout
+
+Браузерный пример расположен в `examples/games/breakout/`. Инструкции находятся в [руководстве по запуску](../examples/games/breakout/README.md).

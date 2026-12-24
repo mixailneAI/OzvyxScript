@@ -1,12 +1,30 @@
-# OzvyxScript 1.0.0 Beta → Release compatibility notes
+# Compatibility and behavior changes
 
-These changes were made before the stable 1.0.0 contract was frozen. They are intentionally listed because they can affect programs that relied on Beta implementation quirks.
+## 1.1.0 review candidate
 
-1. **Same-scope redeclarations now fail.** Replace a repeated declaration with assignment (`value = newValue`). Child-scope shadowing is still allowed.
-2. **Choice namespace collisions are resolved.** Prefer `ChoiceName.Variant(...)` and qualified switch patterns. Unqualified aliases and patterns remain usable only when the alias is actually available and resolves to that Choice type; a colliding binding requires qualified constructor and pattern syntax. A Choice type can be called as `ChoiceName(...)` only if it has a payload variant named exactly like the Choice type.
-3. **Unknown escapes now fail.** Use `\\` for a literal backslash. Unknown forms such as `\q` no longer silently become `q`.
-4. **`len(Text)` counts Unicode code points.** For supplementary characters (for example emoji), results can differ from Beta's UTF-16 `.length` behavior.
-5. **`text.reverse` preserves surrogate pairs.** It reverses code points, not grapheme clusters.
-6. **Source locations are richer.** Token API objects have additive `column`, `start`, and `end` fields; `OzvyxError` has additive fields and formatted syntax errors may include a column.
+The candidate is intended as a MINOR release and retains the 1.0.0 language syntax, name-resolution rules, module format and public top-level commands. The following additions and safety limits need explicit owner review.
 
-No Beta compatibility mode is shipped. Review [`Russian-Docs/14-migration.md`](Russian-Docs/14-migration.md) and the normative [`spec/`](spec/).
+### Preserved defaults
+
+- `int(value)` and `float(value)` still use the 1.0.0 `parseInt` / `parseFloat` prefix conversion for strings. Their additive second argument `true` enables strict whole-string decimal conversion.
+- `input(prompt)` keeps 1.0.0 trailing whitespace trimming. `input(prompt, true)` preserves it.
+- `io.read_lines(path)` normalizes CRLF/CR to LF but keeps the prior `split("\n")` result shape, including an empty item after a final newline and `[""]` for an empty file. `io.read_lines(path, true)` removes exactly the final empty item, including the empty-file placeholder.
+- Existing CLI commands `--version`, `--help`, `run <file>` and `check <file>` remain available. Program arguments are additive and must follow `--`.
+
+### New protective limits — review carefully
+
+- `Interpreter.maxCallDepth` defaults to 256 (valid configured range 1..512). Recursive programs that previously reached the host stack limit may now fail earlier with a language-level error.
+- `Interpreter.maxRangeItems` defaults to 1,000,000. A range exceeding this cap fails rather than allocating unbounded memory. A host may set a different non-negative safe integer or `Infinity` when it deliberately accepts the resource risk.
+- `list.range()` throws if addition fails to advance the current JavaScript Number.
+
+These changes are motivated by deterministic failure and memory/stack protection. The owner should confirm whether these defaults are acceptable for a 1.1 MINOR release.
+
+### Grammar and diagnostics
+
+- Empty Record literals, e.g. `record Empty {}
+let value = Empty {}`, are now accepted. In `if`, `until` and `switch` conditions/values, wrap an empty Record literal in parentheses to distinguish it from the following control-flow block.
+- `OzvyxError.format()` can include a source excerpt and caret when source text is available. Syntax token offsets remain UTF-16 offsets.
+
+## 1.0.0 release policy
+
+No 1.0.0 public syntax or semantics are intentionally removed in this candidate. For the normative stable contract, see [the 1.0.0 specification](spec/OzvyxScript-Language-Specification-1.0.0-EN.md) and [the 1.1.0 delta specification](spec/OzvyxScript-Language-Specification-1.1.0-EN.md).

@@ -9,8 +9,8 @@ const BUILTIN_ARITIES = Object.freeze({
   len: [1, 1],
   type: [1, 1],
   str: [1, 1],
-  int: [1, 1],
-  float: [1, 1],
+  int: [1, 2],
+  float: [1, 2],
   bool: [1, 1],
   is_int: [1, 1],
   is_float: [1, 1],
@@ -19,7 +19,7 @@ const BUILTIN_ARITIES = Object.freeze({
   is_null: [1, 1],
   is_list: [1, 1],
   is_map: [1, 1],
-  input: [0, 1],
+  input: [0, 2],
   error: [1, 1],
   assert: [1, 2],
   some: [1, 1],
@@ -77,7 +77,7 @@ const BUILTIN_ARITIES = Object.freeze({
 
   // io
   'io.read_file': [1, 1],
-  'io.read_lines': [1, 1],
+  'io.read_lines': [1, 2],
   'io.write_file': [2, 2],
   'io.append_file': [2, 2],
   'io.exists': [1, 1],
@@ -94,8 +94,19 @@ const BUILTIN_ARITIES = Object.freeze({
 
   // env
   'env.get': [1, 1],
+  'env.arg': [1, 2],
   'env.set': [2, 2],
-  'env.has': [1, 1]
+  'env.has': [1, 1],
+
+  // path
+  'path.join': [0, Infinity],
+  'path.resolve': [0, Infinity],
+  'path.normalize': [1, 1],
+  'path.basename': [1, 2],
+  'path.dirname': [1, 1],
+  'path.extname': [1, 1],
+  'path.relative': [2, 2],
+  'path.is_absolute': [1, 1]
 });
 
 export function builtin(name, fn) {
@@ -104,5 +115,24 @@ export function builtin(name, fn) {
     throw new Error(`Missing argument-count metadata for built-in: ${name}`);
   }
   const [minArgs, maxArgs] = arity;
+  return { kind: 'builtin', name, fn, minArgs, maxArgs };
+}
+
+
+/** Create a synchronous host callable with an explicit argument contract.
+ * Host callables use the same tagged representation as built-ins so the
+ * interpreter can invoke OzvyxScript functions passed back by JavaScript.
+ */
+export function hostBuiltin(name, fn, minArgs = 0, maxArgs = minArgs) {
+  if (typeof name !== 'string' || name.trim() === '') {
+    throw new TypeError('Host callable name must be a non-empty string');
+  }
+  if (typeof fn !== 'function') {
+    throw new TypeError('Host callable implementation must be a function');
+  }
+  if (!Number.isInteger(minArgs) || minArgs < 0 ||
+      !(maxArgs === Infinity || (Number.isInteger(maxArgs) && maxArgs >= minArgs))) {
+    throw new TypeError('Host callable arity must be a valid non-negative range');
+  }
   return { kind: 'builtin', name, fn, minArgs, maxArgs };
 }

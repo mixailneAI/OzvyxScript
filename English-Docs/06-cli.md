@@ -249,3 +249,20 @@ This is the usual CLI workflow: create a source file, validate its syntax, execu
 ## Related documentation
 
 [Installation](02-installation.md) · [Errors and diagnostics](09-errors.md) · [Changelog](13-changelog.md)
+
+## Script arguments in 1.1.0
+
+Pass program arguments after `--`. The separator is consumed by the CLI and the remaining values are strings:
+
+```bash
+ozvyx run app.ozvx -- input.json output.json
+```
+
+```ozvx
+import env
+print(env.args)
+let input_file = env.arg(0, "input.json")
+let output_file = env.arg(1, "output.json")
+```
+
+`env.args` is a List. `env.arg(index, default = null)` requires a non-negative integer index and returns the selected string or the optional fallback. `check` does not accept script arguments. Existing `run` and `check` calls without `--` remain compatible.

@@ -419,3 +419,13 @@ Continue with the [Quickstart](03-quickstart.md), or consult the [CLI Guide](06-
 ## Related documentation
 
 [Quickstart](03-quickstart.md) · [CLI](06-cli.md) · [Migration](14-migration.md)
+
+## Optional browser game host (1.1.0)
+
+The core interpreter remains Node.js-based. To run the OzvyxGame demo, serve the repository root over HTTP rather than opening the page directly from `file://`:
+
+```bash
+python -m http.server 8000
+```
+
+Then visit `http://127.0.0.1:8000/examples/games/breakout/`. The demo uses browser ES modules and fetches `main.ozvx`; it is not launched by `ozvyx run`.

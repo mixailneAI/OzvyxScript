@@ -3,125 +3,235 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080d17">
-  <meta name="description" content="OzvyxScript 1.0.0 — компактный и читаемый язык программирования для скриптов, автоматизации и обработки данных. Официальная документация на русском и английском.">
-  <meta property="og:title" content="OzvyxScript — документация и язык программирования">
-  <meta property="og:description" content="Изучайте OzvyxScript: быстрый старт, синтаксис, CLI, стандартная библиотека и спецификация языка.">
+  <meta name="theme-color" content="#070b14">
+  <meta name="description" content="OzvyxScript — самостоятельный интерпретируемый язык программирования с лаконичным синтаксисом, CLI, стандартной библиотекой и API для встраивания в JavaScript.">
+  <meta name="keywords" content="OzvyxScript, programming language, interpreter, scripting language, Node.js, CLI, JavaScript embedding">
+  <meta property="og:title" content="OzvyxScript — код, который остаётся понятным">
+  <meta property="og:description" content="Язык программирования, собственный Runtime, CLI, стандартная библиотека и двуязычная документация.">
   <meta property="og:type" content="website">
-  <title>OzvyxScript — язык программирования и документация</title>
+  <meta property="og:url" content="https://mixailneai.github.io/OzvyxScript/">
+  <link rel="canonical" href="https://mixailneai.github.io/OzvyxScript/">
+  <title>OzvyxScript — язык программирования</title>
   <link rel="icon" href="site/assets/brand.svg" type="image/svg+xml">
   <link rel="stylesheet" href="site/assets/styles.css">
 </head>
 <body class="home-page" data-site-root="./" data-lang="ru">
   <header class="topbar home-topbar">
     <a class="brand" href="index.html" aria-label="OzvyxScript — главная">
-      <span class="brand-mark">O<span>.</span></span><span class="brand-word">Ozvyx<span>Script</span></span>
+      <span class="brand-mark" aria-hidden="true">O<span>.</span></span>
+      <span class="brand-word">Ozvyx<span>Script</span></span>
     </a>
-    <div class="topbar-center"><span class="release-pill">v1.0.0 <i></i> Release</span></div>
+    <nav class="home-nav" aria-label="Основная навигация">
+      <a href="#language">Язык</a>
+      <a href="#documentation">Документация</a>
+      <a href="#ecosystem">Экосистема</a>
+    </nav>
     <div class="topbar-actions">
-      <label class="global-search"><span class="search-icon">⌕</span><input type="search" id="doc-search" placeholder="Поиск по документации…" autocomplete="off"><kbd>Ctrl K</kbd></label>
+      <label class="global-search" for="doc-search">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input type="search" id="doc-search" placeholder="Поиск по документации…" autocomplete="off" aria-label="Поиск по документации">
+        <kbd>Ctrl K</kbd>
+      </label>
       <div id="search-results" class="search-results" hidden></div>
-      <a class="top-link" href="#documentation">Документация</a>
-      <a class="top-link" href="English-Docs/01-overview.html" lang="en">EN</a>
+      <a class="top-link home-language" href="English-Docs/01-overview.html" lang="en" aria-label="English documentation">EN</a>
+      <a class="top-link home-github" href="https://github.com/mixailneAI/OzvyxScript" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
       <button class="icon-button" id="theme-toggle" type="button" aria-label="Переключить тему" title="Переключить тему">◐</button>
     </div>
   </header>
 
   <main class="home-wrap">
-    <section class="hero-grid" aria-labelledby="hero-title">
+    <section class="hero-grid" id="language" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <div class="eyebrow">ЯЗЫК ПРОГРАММИРОВАНИЯ · СТАБИЛЬНЫЙ РЕЛИЗ</div>
-        <h1 class="hero-title" id="hero-title">Код, который<br><span class="gradient">говорит ясно.</span></h1>
-        <p class="hero-lead">OzvyxScript — компактный и читаемый скриптовый язык для автоматизации, CLI-инструментов, обработки данных и встраивания в JavaScript-приложения.</p>
+        <div class="hero-status-row">
+          <span class="eyebrow">A LANGUAGE BUILT TO STAY CLEAR</span>
+          <span class="candidate-badge"><i aria-hidden="true"></i> v1.1.0 · review candidate</span>
+        </div>
+        <h1 class="hero-title" id="hero-title">Пишите код.<br><span class="gradient">Сохраняйте ясность.</span></h1>
+        <p class="hero-lead">OzvyxScript — самостоятельный интерпретируемый язык программирования для скриптов, автоматизации, CLI-инструментов и встраивания в JavaScript-приложения.</p>
         <div class="hero-actions">
-          <a class="button-primary" href="Russian-Docs/03-quickstart.html">Начать изучение <span aria-hidden="true">→</span></a>
-          <a class="button-secondary" href="spec/OzvyxScript-Language-Specification-1.0.0-RU.html">Спецификация языка</a>
+          <a class="button-primary" href="Russian-Docs/03-quickstart.html">Начать с Quick Start <span aria-hidden="true">→</span></a>
+          <a class="button-secondary" href="spec/OzvyxScript-Language-Specification-1.1.0-RU.html">Спецификация 1.1.0</a>
         </div>
-        <div class="hero-meta">
-          <span class="meta-chip">Release 1.0.0</span>
-          <span class="meta-chip">Node.js 20+</span>
-          <span class="meta-chip">MIT License</span>
-          <span class="meta-chip">Без runtime-зависимостей</span>
+        <div class="hero-facts" aria-label="Ключевые характеристики">
+          <span><b>20+</b> Node.js</span>
+          <span><b>MIT</b> License</span>
+          <span><b>ESM</b> package</span>
+          <span><b>0</b> runtime dependencies</span>
         </div>
+        <p class="release-note"><span class="status-dot" aria-hidden="true"></span> 1.1.0 проходит owner review. Последний опубликованный релиз — <a href="https://github.com/mixailneAI/OzvyxScript/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">v1.0.0</a>.</p>
       </div>
-      <div class="hero-visual" aria-label="Абстрактный знак OzvyxScript">
-        <div class="orbit"></div>
-        <div class="hero-core"><div class="hero-core-mark">O<span>.</span></div></div>
-        <div class="float-chip one"><strong>Readable</strong> syntax</div>
-        <div class="float-chip two"><strong>Interpreter</strong> runtime</div>
-        <div class="float-chip three"><strong>Embedded</strong> in JS</div>
+
+      <div class="hero-stage" aria-label="Пример программы OzvyxScript и результат её выполнения">
+        <div class="stage-glow" aria-hidden="true"></div>
+        <div class="code-window">
+          <div class="window-bar">
+            <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+            <span class="window-title">hello.ozvx</span>
+            <span class="window-language">OZVYX</span>
+          </div>
+          <div class="code-content">
+            <div class="code-line"><span class="line-number">01</span><code><span class="token-keyword">let</span> prefix = <span class="token-string">"Hello, "</span></code></div>
+            <div class="code-line"><span class="line-number">02</span><code></code></div>
+            <div class="code-line"><span class="line-number">03</span><code><span class="token-keyword">fn</span> greet(name) {</code></div>
+            <div class="code-line"><span class="line-number">04</span><code>  <span class="token-keyword">return</span> prefix + name + <span class="token-string">"!"</span></code></div>
+            <div class="code-line"><span class="line-number">05</span><code>}</code></div>
+            <div class="code-line"><span class="line-number">06</span><code></code></div>
+            <div class="code-line"><span class="line-number">07</span><code>print(greet(<span class="token-string">"developer"</span>))</code></div>
+          </div>
+          <div class="terminal-output">
+            <div class="terminal-label"><span><i aria-hidden="true"></i> OUTPUT</span><span>node · ozvyx</span></div>
+            <code>Hello, developer!</code>
+          </div>
+          <div class="window-foot"><span>Readable syntax</span><span>·</span><span>Predictable runtime</span><span>·</span><span>Host extensions</span></div>
+        </div>
+        <div class="stage-orbit orbit-a" aria-hidden="true"></div>
+        <div class="stage-orbit orbit-b" aria-hidden="true"></div>
+        <div class="stage-tag stage-tag-top"><span>01</span> Lexer → Parser</div>
+        <div class="stage-tag stage-tag-bottom"><span>02</span> AST → Runtime</div>
       </div>
     </section>
 
-    <div class="section-divider"></div>
+    <section class="principles-strip" aria-label="Принципы проекта">
+      <div><span class="principle-index">01</span><span>Понятный язык</span></div>
+      <div><span class="principle-index">02</span><span>Собственный интерпретатор</span></div>
+      <div><span class="principle-index">03</span><span>Встраиваемый Runtime</span></div>
+      <div><span class="principle-index">04</span><span>Открытая спецификация</span></div>
+    </section>
 
-    <section id="documentation" aria-labelledby="docs-heading">
+    <section class="content-section" aria-labelledby="overview-heading">
       <div class="section-heading">
         <div>
-          <div class="section-kicker">ЦЕНТР ЗНАНИЙ</div>
-          <h2 id="docs-heading">Выберите документацию</h2>
+          <div class="section-kicker">THE LANGUAGE</div>
+          <h2 id="overview-heading">Небольшое ядро.<br><span>Большой простор для идей.</span></h2>
         </div>
-        <p>Все главы открываются как оформленные страницы прямо на сайте. Оригинальные Markdown-файлы также сохранены и доступны для скачивания.</p>
+        <p>Начните с небольшого файла `.ozvx`, а затем используйте те же языковые конструкции в автоматизации, утилитах и приложениях, которым нужен встроенный интерпретатор.</p>
       </div>
+      <div class="capability-grid">
+        <article class="capability-card capability-card-large">
+          <div class="capability-top"><span class="capability-icon">⌘</span><span class="capability-number">01 / LANGUAGE</span></div>
+          <h3>Синтаксис без лишнего шума</h3>
+          <p>Переменные, функции, условия, циклы, коллекции, Records, Choices и явные импорты — в компактном и последовательном стиле.</p>
+          <a href="Russian-Docs/05-language.html">Исследовать язык <span>↗</span></a>
+        </article>
+        <article class="capability-card">
+          <div class="capability-top"><span class="capability-icon">⌁</span><span class="capability-number">02 / RUNTIME</span></div>
+          <h3>Свой интерпретатор</h3>
+          <p>Лексер, parser, AST и Runtime с определённым поведением.</p>
+          <a href="Russian-Docs/10-architecture.html">Архитектура <span>↗</span></a>
+        </article>
+        <article class="capability-card">
+          <div class="capability-top"><span class="capability-icon">▦</span><span class="capability-number">03 / STANDARD LIBRARY</span></div>
+          <h3>Практичные инструменты</h3>
+          <p>Текст, списки, Map, JSON, файлы, даты, математика и пути.</p>
+          <a href="Russian-Docs/08-standard-library.html">Стандартная библиотека <span>↗</span></a>
+        </article>
+        <article class="capability-card">
+          <div class="capability-top"><span class="capability-icon">⇄</span><span class="capability-number">04 / EMBEDDING</span></div>
+          <h3>Встраивание в JavaScript</h3>
+          <p>Публичный API и host-модули для интеграции с Node.js.</p>
+          <a href="English-Docs/11-extending.html">Host API guide <span>↗</span></a>
+        </article>
+        <article class="capability-card capability-card-accent">
+          <div class="capability-top"><span class="capability-icon">◈</span><span class="capability-number">05 / OZVYXGAME</span></div>
+          <h3>Эксперименты с Canvas 2D</h3>
+          <p>Дополнительный браузерный host показывает, как писать игровые правила на `.ozvx`.</p>
+          <a href="examples/games/breakout/index.html">Открыть Breakout <span>↗</span></a>
+        </article>
+      </div>
+    </section>
 
+    <section class="content-section docs-section" id="documentation" aria-labelledby="docs-heading">
+      <div class="section-heading">
+        <div>
+          <div class="section-kicker">DOCUMENTATION</div>
+          <h2 id="docs-heading">Разберитесь в деталях.</h2>
+        </div>
+        <p>Документация на русском и английском языках. Читайте готовые HTML-страницы на сайте или используйте исходные Markdown-файлы в репозитории.</p>
+      </div>
       <div class="doc-choice-grid">
-        <article class="doc-choice">
-          <div class="doc-choice-head"><span class="doc-choice-icon">文</span><span class="doc-count">14 глав · RU</span></div>
-          <h3>Документация на русском</h3>
-          <p>От первого запуска до синтаксиса, стандартной библиотеки, архитектуры интерпретатора и миграции.</p>
+        <article class="doc-choice doc-choice-ru">
+          <div class="doc-choice-head"><span class="doc-choice-icon">RU</span><span class="doc-count">14 глав · ПОЛНАЯ ДОКУМЕНТАЦИЯ</span></div>
+          <h3>Русская документация</h3>
+          <p>От установки и первого скрипта до справочника синтаксиса, стандартной библиотеки, архитектуры и миграции.</p>
           <div class="doc-links">
             <a href="Russian-Docs/01-overview.html"><span>Обзор языка</span><span>↗</span></a>
             <a href="Russian-Docs/02-installation.html"><span>Установка</span><span>↗</span></a>
             <a href="Russian-Docs/03-quickstart.html"><span>Быстрый старт</span><span>↗</span></a>
-            <a href="Russian-Docs/05-language.html"><span>Язык и синтаксис</span><span>↗</span></a>
             <a href="Russian-Docs/07-syntax-reference.html"><span>Справочник синтаксиса</span><span>↗</span></a>
             <a href="Russian-Docs/08-standard-library.html"><span>Стандартная библиотека</span><span>↗</span></a>
+            <a href="Russian-Docs/14-migration.html"><span>Миграция</span><span>↗</span></a>
           </div>
-          <div class="project-resources"><a class="resource-link" href="Russian-Docs/01-overview.md" download>↓ Скачать Markdown</a><a class="resource-link" href="Russian-Docs/01-overview.html">Открыть все главы →</a></div>
+          <div class="doc-card-footer"><a href="Russian-Docs/01-overview.html">Открыть все главы <span>→</span></a><a href="Russian-Docs/01-overview.md" download>Markdown ↓</a></div>
         </article>
-
-        <article class="doc-choice">
-          <div class="doc-choice-head"><span class="doc-choice-icon">文</span><span class="doc-count">14 chapters · EN</span></div>
+        <article class="doc-choice doc-choice-en">
+          <div class="doc-choice-head"><span class="doc-choice-icon">EN</span><span class="doc-count">14 CHAPTERS · FULL DOCUMENTATION</span></div>
           <h3>English documentation</h3>
-          <p>Installation, quickstart, language reference, standard library, runtime architecture and migration guide.</p>
+          <p>Installation, quickstart, syntax reference, standard library, interpreter architecture and migration guide.</p>
           <div class="doc-links">
             <a href="English-Docs/01-overview.html"><span>Language overview</span><span>↗</span></a>
             <a href="English-Docs/02-installation.html"><span>Installation</span><span>↗</span></a>
             <a href="English-Docs/03-quickstart.html"><span>Quickstart</span><span>↗</span></a>
-            <a href="English-Docs/05-language.html"><span>Language & syntax</span><span>↗</span></a>
             <a href="English-Docs/07-syntax-reference.html"><span>Syntax reference</span><span>↗</span></a>
             <a href="English-Docs/08-standard-library.html"><span>Standard library</span><span>↗</span></a>
+            <a href="English-Docs/14-migration.html"><span>Migration guide</span><span>↗</span></a>
           </div>
-          <div class="project-resources"><a class="resource-link" href="English-Docs/01-overview.md" download>↓ Download Markdown</a><a class="resource-link" href="English-Docs/01-overview.html">Open all chapters →</a></div>
+          <div class="doc-card-footer"><a href="English-Docs/01-overview.html">Explore all chapters <span>→</span></a><a href="English-Docs/01-overview.md" download>Markdown ↓</a></div>
         </article>
       </div>
     </section>
 
-    <section class="feature-grid" aria-label="Основные возможности OzvyxScript">
-      <article class="feature-card"><span class="feature-icon">⌘</span><h3>Понятный синтаксис</h3><p>Собственный стиль языка с привычными конструкциями и читаемыми программами.</p></article>
-      <article class="feature-card"><span class="feature-icon">⚙</span><h3>Интерпретатор</h3><p>Небольшое ядро, AST-исполнение и предсказуемая среда запуска.</p></article>
-      <article class="feature-card"><span class="feature-icon">▦</span><h3>Стандартная библиотека</h3><p>Коллекции, текст, JSON, файлы, даты, математика и другие базовые инструменты.</p></article>
-      <article class="feature-card"><span class="feature-icon">⇄</span><h3>Встраивание в JavaScript</h3><p>Публичный API для запуска OzvyxScript из Node.js-приложений.</p></article>
+    <section class="content-section workflow-section" aria-labelledby="workflow-heading">
+      <div class="section-heading">
+        <div><div class="section-kicker">FROM SOURCE TO EXECUTION</div><h2 id="workflow-heading">Путь программы.</h2></div>
+        <p>Основной маршрут выполнения отделяет текст исходного файла от исполнения и позволяет расширять возможности через host API.</p>
+      </div>
+      <div class="pipeline-grid">
+        <div class="pipeline-step"><span>01</span><b>Source</b><code>app.ozvx</code><small>Исходный код</small></div>
+        <div class="pipeline-arrow" aria-hidden="true">→</div>
+        <div class="pipeline-step"><span>02</span><b>Lexer / Parser</b><code>tokens · AST</code><small>Разбор программы</small></div>
+        <div class="pipeline-arrow" aria-hidden="true">→</div>
+        <div class="pipeline-step"><span>03</span><b>Interpreter</b><code>runtime values</code><small>Выполнение AST</small></div>
+        <div class="pipeline-arrow" aria-hidden="true">→</div>
+        <div class="pipeline-step pipeline-step-output"><span>04</span><b>Host / Output</b><code>Node.js · Canvas</code><small>Внешние возможности</small></div>
+      </div>
     </section>
 
-    <section style="margin-top:58px" aria-labelledby="engineering-heading">
+    <section class="content-section" id="ecosystem" aria-labelledby="ecosystem-heading">
       <div class="section-heading">
-        <div><div class="section-kicker">ТЕХНИЧЕСКИЕ МАТЕРИАЛЫ</div><h2 id="engineering-heading">Спецификация и архитектура</h2></div>
-        <p>Нормативные правила версии 1.0.0, принятые архитектурные решения и документы контроля качества.</p>
+        <div><div class="section-kicker">PROJECT RESOURCES</div><h2 id="ecosystem-heading">Всё важное — рядом.</h2></div>
+        <p>Нормативные спецификации, архитектурные решения, правила проекта и демонстрации собраны в отдельных разделах.</p>
       </div>
-      <div class="project-resources">
-        <a class="resource-link" href="spec/OzvyxScript-Language-Specification-1.0.0-RU.html">Спецификация языка · RU ↗</a>
-        <a class="resource-link" href="spec/OzvyxScript-Language-Specification-1.0.0-EN.html">Language specification · EN ↗</a>
-        <a class="resource-link" href="architecture/RELEASE-DECISIONS-1.0.0.html">Архитектурные решения ↗</a>
-        <a class="resource-link" href="architecture/ADR-0001-0012-RU.html">ADR · 12 решений ↗</a>
-        <a class="resource-link" href="architecture/COMPATIBILITY-STRATEGY-1.0.0-RU.html">Стратегия совместимости ↗</a>
-        <a class="resource-link" href="architecture/REGRESSION-BASELINE-1.0.0-RU.html">План Regression QA ↗</a>
+      <div class="resource-grid">
+        <a class="resource-card" href="spec/OzvyxScript-Language-Specification-1.1.0-RU.html"><span class="resource-icon">§</span><span><b>Спецификация 1.1.0</b><small>Дополнения к языку · RU</small></span><i>↗</i></a>
+        <a class="resource-card" href="spec/OzvyxScript-Language-Specification-1.1.0-EN.html"><span class="resource-icon">§</span><span><b>Language specification</b><small>Version 1.1.0 · EN</small></span><i>↗</i></a>
+        <a class="resource-card" href="architecture/ADR-0013-HOST-EXTENSION-API-1.1.0.html"><span class="resource-icon">⌘</span><span><b>Architecture decisions</b><small>Host Extension API</small></span><i>↗</i></a>
+        <a class="resource-card" href="libraries/ozvyx-game/README.md"><span class="resource-icon">◈</span><span><b>OzvyxGame</b><small>Canvas 2D host guide</small></span><i>↗</i></a>
+        <a class="resource-card" href="CONTRIBUTING.html"><span class="resource-icon">＋</span><span><b>Участие в проекте</b><small>Contribution guidelines</small></span><i>↗</i></a>
+        <a class="resource-card" href="SECURITY.html"><span class="resource-icon">◇</span><span><b>Безопасность</b><small>Security policy</small></span><i>↗</i></a>
+      </div>
+    </section>
+
+    <section class="start-panel" aria-labelledby="start-heading">
+      <div class="start-panel-copy">
+        <div class="section-kicker">GET STARTED</div>
+        <h2 id="start-heading">Первый запуск —<br><span>несколько команд.</span></h2>
+        <p>Клонируйте репозиторий, установите зависимости разработки и выполните тестовый набор.</p>
+        <a class="start-doc-link" href="Russian-Docs/02-installation.html">Инструкция по установке <span>→</span></a>
+      </div>
+      <div class="command-card">
+        <div class="command-card-head"><span>TERMINAL</span><span>LOCAL SETUP</span></div>
+        <pre><code>git clone https://github.com/mixailneAI/OzvyxScript.git
+cd OzvyxScript
+npm ci
+npm test</code></pre>
+        <button type="button" class="copy-command" data-copy="git clone https://github.com/mixailneAI/OzvyxScript.git\ncd OzvyxScript\nnpm ci\nnpm test"><span aria-hidden="true">▣</span> Копировать команды</button>
       </div>
     </section>
 
     <footer class="home-footer">
-      <span>© 2026 OzvyxScript · MIT License · Release 1.0.0</span>
-      <span><a href="README.html">О проекте</a> · <a href="CHANGELOG.html">История изменений</a> · <a href="https://github.com/mixailneAI/OzvyxScript" target="_blank" rel="noopener noreferrer">GitHub ↗</a></span>
+      <div class="footer-brand"><span class="brand-mark" aria-hidden="true">O<span>.</span></span><span><b>OzvyxScript</b><small>Readable by design. Embeddable by nature.</small></span></div>
+      <div class="footer-links"><a href="README.html">О проекте</a><a href="CHANGELOG.html">История изменений</a><a href="GOVERNANCE.html">Управление</a><a href="https://github.com/mixailneAI/OzvyxScript" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+      <div class="footer-legal"><span>© 2026 OzvyxScript · MIT License</span><span>v1.1.0 · Review candidate</span></div>
     </footer>
   </main>
   <script defer src="site/assets/app.js"></script>

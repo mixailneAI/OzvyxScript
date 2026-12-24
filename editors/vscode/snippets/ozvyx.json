@@ -1,0 +1,52 @@
+{
+  "Function": {
+    "prefix": "fn",
+    "body": ["fn ${1:name}(${2:args}) {", "  $0", "}"],
+    "description": "Declare a named OzvyxScript function"
+  },
+  "Let binding": {
+    "prefix": "let",
+    "body": ["let ${1:name} = ${2:value}"],
+    "description": "Create a mutable binding"
+  },
+  "Const binding": {
+    "prefix": "const",
+    "body": ["const ${1:name} = ${2:value}"],
+    "description": "Create an immutable binding"
+  },
+  "If statement": {
+    "prefix": "if",
+    "body": ["if ${1:condition} {", "  $0", "}"],
+    "description": "Conditional block"
+  },
+  "For loop": {
+    "prefix": "for",
+    "body": ["for ${1:item} in ${2:items} {", "  $0", "}"],
+    "description": "Iterate over a List or Map"
+  },
+  "Until loop": {
+    "prefix": "until",
+    "body": ["until ${1:condition} {", "  $0", "}"],
+    "description": "Loop until a condition becomes true"
+  },
+  "Switch statement": {
+    "prefix": "switch",
+    "body": ["switch ${1:value} {", "  on ${2:Pattern} {", "    $3", "  }", "  else {", "    $0", "  }", "}"],
+    "description": "Pattern matching"
+  },
+  "Record declaration": {
+    "prefix": "record",
+    "body": ["record ${1:Name} {", "  ${2:field}: ${3:Int}", "}"],
+    "description": "Declare a Record type"
+  },
+  "Choice declaration": {
+    "prefix": "choice",
+    "body": ["choice ${1:Name} {", "  ${2:Ready},", "  ${3:Failed(Int)}", "}"],
+    "description": "Declare a Choice type"
+  },
+  "Import module": {
+    "prefix": "import",
+    "body": ["import ${1:module}"],
+    "description": "Import a standard or file module"
+  }
+}

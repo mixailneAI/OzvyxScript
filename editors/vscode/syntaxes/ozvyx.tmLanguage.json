@@ -1,0 +1,58 @@
+{
+  "scopeName": "source.ozvyx",
+  "name": "OzvyxScript",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#strings" },
+    { "include": "#numbers" },
+    { "include": "#keywords" },
+    { "include": "#constants" },
+    { "include": "#builtins" },
+    { "include": "#functions" },
+    { "include": "#operators" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        { "name": "comment.line.number-sign.ozvyx", "match": "#.*$" }
+      ]
+    },
+    "strings": {
+      "name": "string.quoted.double.ozvyx",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [
+        { "name": "constant.character.escape.ozvyx", "match": "\\\\(?:\\\\|\"|n|r|t|0)" },
+        { "name": "invalid.illegal.escape.ozvyx", "match": "\\\\." }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        { "name": "constant.numeric.float.ozvyx", "match": "\\b[0-9]+\\.[0-9]+\\b" },
+        { "name": "constant.numeric.integer.ozvyx", "match": "\\b[0-9]+\\b" }
+      ]
+    },
+    "keywords": {
+      "name": "keyword.control.ozvyx",
+      "match": "\\b(?:let|const|fn|if|else|switch|on|until|for|in|repeat|break|continue|return|import|export|from|record|choice)\\b"
+    },
+    "constants": {
+      "name": "constant.language.ozvyx",
+      "match": "\\b(?:true|false|null|none|some|ok|fail)\\b"
+    },
+    "builtins": {
+      "name": "support.function.builtin.ozvyx",
+      "match": "\\b(?:print|input|len|type|str|int|float|bool|is_int|is_float|is_text|is_bool|is_null|is_list|is_map|assert|error)\\b"
+    },
+    "functions": {
+      "patterns": [
+        { "name": "entity.name.function.ozvyx", "match": "(?<=\\bfn\\s)[A-Za-z_][A-Za-z0-9_]*" },
+        { "name": "variable.function.ozvyx", "match": "\\b[A-Za-z_][A-Za-z0-9_]*(?=\\s*\\()" }
+      ]
+    },
+    "operators": {
+      "name": "keyword.operator.ozvyx",
+      "match": "(?:\\+\\+|--|\\+=|-=|\\*=|/=|%=|==|!=|<=|>=|&&|\\|\\||[+*/%=<>!-])"
+    }
+  }
+}

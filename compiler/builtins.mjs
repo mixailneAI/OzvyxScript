@@ -28,10 +28,21 @@ export function createBuiltins(interpreter) {
 
   env.define('int', builtin('int', (args, interp) => {
     const val = args[0];
+    const strict = args.length > 1 ? args[1] : false;
+    if (typeof strict !== 'boolean') throw new OzvyxError('Второй аргумент int должен быть логическим значением strict');
     if (typeof val === 'number') return Math.trunc(val);
     if (typeof val === 'string') {
-      const n = parseInt(val, 10);
-      if (isNaN(n)) throw new OzvyxError(`Невозможно преобразовать "${val}" в число`);
+      if (!strict) {
+        const legacy = parseInt(val, 10);
+        if (Number.isNaN(legacy)) throw new OzvyxError(`Невозможно преобразовать "${val}" в число`);
+        return legacy;
+      }
+      const text = val.trim();
+      if (!/^[+-]?\d+$/.test(text)) {
+        throw new OzvyxError(`Невозможно строго преобразовать "${val}" в целое число`);
+      }
+      const n = Number(text);
+      if (!Number.isSafeInteger(n)) throw new OzvyxError(`Строгое преобразование "${val}" в целое число выходит за безопасный диапазон JavaScript Number`);
       return n;
     }
     if (typeof val === 'boolean') return val ? 1 : 0;
@@ -40,10 +51,20 @@ export function createBuiltins(interpreter) {
 
   env.define('float', builtin('float', (args, interp) => {
     const val = args[0];
+    const strict = args.length > 1 ? args[1] : false;
+    if (typeof strict !== 'boolean') throw new OzvyxError('Второй аргумент float должен быть логическим значением strict');
     if (typeof val === 'number') return val;
     if (typeof val === 'string') {
-      const n = parseFloat(val);
-      if (isNaN(n)) throw new OzvyxError(`Невозможно преобразовать "${val}" в число`);
+      if (!strict) {
+        const legacy = parseFloat(val);
+        if (Number.isNaN(legacy)) throw new OzvyxError(`Невозможно преобразовать "${val}" в число`);
+        return legacy;
+      }
+      const text = val.trim();
+      const decimal = /^[+-]?(?:(?:\d+(?:\.\d*)?)|(?:\.\d+))(?:[eE][+-]?\d+)?$/;
+      if (!decimal.test(text)) throw new OzvyxError(`Невозможно строго преобразовать "${val}" в число`);
+      const n = Number(text);
+      if (!Number.isFinite(n)) throw new OzvyxError(`Невозможно строго преобразовать "${val}" в конечное число`);
       return n;
     }
     if (typeof val === 'boolean') return val ? 1.0 : 0.0;
@@ -82,12 +103,80 @@ export function createBuiltins(interpreter) {
     return Boolean(args[0] && args[0].kind === 'map');
   }));
 
+  // Synchronous line reader with carry-over storage. A read may contain
+  // several lines or split a UTF-8 character across chunks; delimiters are
+  // located at the byte level and decoding happens only after a full line.
+  let inputBuffer = Buffer.alloc(4096);
+  let inputStart = 0;
+  let inputEnd = 0;
+  let inputEof = false;
+  function appendInput(chunk, length) {
+    const pending = inputEnd - inputStart;
+    if (inputBuffer.length - inputEnd < length) {
+      if (inputStart > 0 && inputBuffer.length - pending >= length) {
+        inputBuffer.copy(inputBuffer, 0, inputStart, inputEnd);
+        inputStart = 0;
+        inputEnd = pending;
+      } else {
+        const capacity = Math.max(inputBuffer.length * 2, pending + length);
+        const expanded = Buffer.allocUnsafe(capacity);
+        inputBuffer.copy(expanded, 0, inputStart, inputEnd);
+        inputBuffer = expanded;
+        inputStart = 0;
+        inputEnd = pending;
+      }
+    }
+    chunk.copy(inputBuffer, inputEnd, 0, length);
+    inputEnd += length;
+  }
+
+  function readInputLine() {
+    while (true) {
+      let delimiter = -1;
+      let delimiterLength = 0;
+      for (let index = inputStart; index < inputEnd; index++) {
+        const byte = inputBuffer[index];
+        if (byte === 0x0a) {
+          delimiter = index;
+          delimiterLength = 1;
+          break;
+        }
+        if (byte === 0x0d) {
+          if (index + 1 === inputEnd && !inputEof) break;
+          delimiter = index;
+          delimiterLength = inputBuffer[index + 1] === 0x0a ? 2 : 1;
+          break;
+        }
+      }
+      if (delimiter !== -1) {
+        const line = inputBuffer.toString('utf8', inputStart, delimiter);
+        inputStart = delimiter + delimiterLength;
+        if (inputStart === inputEnd) inputStart = inputEnd = 0;
+        return line;
+      }
+      if (inputEof) {
+        if (inputStart === inputEnd) return '';
+        const finalLine = inputBuffer.toString('utf8', inputStart, inputEnd);
+        inputStart = inputEnd = 0;
+        return finalLine;
+      }
+      const chunk = Buffer.allocUnsafe(4096);
+      const bytesRead = fs.readSync(0, chunk, 0, chunk.length, null);
+      if (bytesRead === 0) {
+        inputEof = true;
+      } else {
+        appendInput(chunk, bytesRead);
+      }
+    }
+  }
+
   env.define('input', builtin('input', (args, interp) => {
     const prompt = args.length > 0 ? interp.toString(args[0]) : '';
+    const preserveWhitespace = args.length > 1 ? args[1] : false;
+    if (typeof preserveWhitespace !== 'boolean') throw new OzvyxError('Второй аргумент input должен быть логическим');
     process.stdout.write(prompt);
-    const buf = Buffer.alloc(4096);
-    const n = fs.readSync(0, buf, 0, 4096);
-    return buf.toString('utf8', 0, n).trimEnd();
+    const line = readInputLine();
+    return preserveWhitespace ? line : line.trimEnd();
   }));
 
   env.define('error', builtin('error', (args, interp) => {

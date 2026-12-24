@@ -125,3 +125,11 @@ Yes, through the `io` and `env` standard-library modules. The interpreter is not
 ## Related documentation
 
 [Syntax reference](07-syntax-reference.md) · [Errors and diagnostics](09-errors.md) · [Extending and embedding](11-extending.md)
+
+## Does OzvyxScript 1.1.0 include a game engine?
+
+It includes an optional browser Canvas 2D host extension called OzvyxGame and a runnable Breakout example. Rendering and browser input are implemented in JavaScript; game state and callbacks are written in OzvyxScript. It is not a native desktop engine or a full physics engine.
+
+## Does the release add async callbacks or an LSP?
+
+No. Game callbacks are synchronous and VS Code support is syntax highlighting/snippets only.

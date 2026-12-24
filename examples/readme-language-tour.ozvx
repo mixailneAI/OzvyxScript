@@ -1,0 +1,14 @@
+import list
+
+fn is_even(value) {
+  return value % 2 == 0
+}
+
+fn square(value) {
+  return value * value
+}
+
+let numbers = list.range(1, 11)
+let even_numbers = list.filter(numbers, is_even)
+let squared = list.map(even_numbers, square)
+print(squared)

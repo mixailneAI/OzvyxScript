@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090f1d">
-  <meta name="description" content="Standard Library Russian version · Project README The standard library ships with OzvyxScript. Its functions are available without installing third-party packages. This chapter describes the runtime API provided by v1.0.">
+  <meta name="description" content="Standard Library Russian version · Project README The standard library ships with OzvyxScript. Its functions are available without installing third-party packages. This chapter describes the 1.0.0 runtime API and the com">
   <meta property="og:title" content="Standard Library — OzvyxScript">
-  <meta property="og:description" content="Standard Library Russian version · Project README The standard library ships with OzvyxScript. Its functions are available without installing third-party packages. This chapter describes the runtime API provided by v1.0.">
+  <meta property="og:description" content="Standard Library Russian version · Project README The standard library ships with OzvyxScript. Its functions are available without installing third-party packages. This chapter describes the 1.0.0 runtime API and the com">
   <meta property="og:type" content="article">
   <title>Standard Library — OzvyxScript Docs</title>
   <link rel="icon" href="../site/assets/brand.svg" type="image/svg+xml">
@@ -18,7 +18,7 @@
     <a class="brand" href="../index.html" aria-label="OzvyxScript home">
       <span class="brand-mark">O<span>.</span></span><span class="brand-word">Ozvyx<span>Script</span></span>
     </a>
-    <div class="topbar-center"><span class="topbar-context">Guides</span><span class="release-pill">v1.0.0 <i></i> Release</span></div>
+    <div class="topbar-center"><span class="topbar-context">Guides</span><span class="release-pill">v1.1.0 <i></i> Review candidate</span></div>
     <div class="topbar-actions">
       <label class="global-search"><span class="search-icon">⌕</span><input type="search" id="doc-search" placeholder="Search documentation…" autocomplete="off"><kbd>Ctrl K</kbd></label>
       <div id="search-results" class="search-results" hidden></div>
@@ -30,21 +30,21 @@
   <div class="mobile-scrim" id="mobile-scrim"></div>
   <div class="docs-layout">
     <aside class="sidebar" id="sidebar">
-      <div class="sidebar-heading"><span>NAVIGATION</span><span class="sidebar-version">01 / 1.0.0</span></div>
-      <nav class="side-nav" aria-label="Documentation navigation"><div class="nav-group"><div class="nav-group-title">Guides</div><div class="nav-items"><a class="nav-link" href="../English-Docs/01-overview.html" data-page-link="english-docs/01-overview"><span class="nav-link-text">OzvyxScript Overview</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/02-installation.html" data-page-link="english-docs/02-installation"><span class="nav-link-text">Installation and Setup</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/03-quickstart.html" data-page-link="english-docs/03-quickstart"><span class="nav-link-text">Quickstart</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/04-practices.html" data-page-link="english-docs/04-practices"><span class="nav-link-text">Practical Practices</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/05-language.html" data-page-link="english-docs/05-language"><span class="nav-link-text">Language and Syntax</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/06-cli.html" data-page-link="english-docs/06-cli"><span class="nav-link-text">CLI and Command Line</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/07-syntax-reference.html" data-page-link="english-docs/07-syntax-reference"><span class="nav-link-text">Syntax Reference</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link is-active" href="../English-Docs/08-standard-library.html" data-page-link="english-docs/08-standard-library"><span class="nav-link-text">Standard Library</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/09-errors.html" data-page-link="english-docs/09-errors"><span class="nav-link-text">Error Handling and Diagnostics</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/10-architecture.html" data-page-link="english-docs/10-architecture"><span class="nav-link-text">Interpreter Architecture</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/11-extending.html" data-page-link="english-docs/11-extending"><span class="nav-link-text">Extending and Embedding OzvyxScript</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/12-faq.html" data-page-link="english-docs/12-faq"><span class="nav-link-text">Frequently Asked Questions</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/13-changelog.html" data-page-link="english-docs/13-changelog"><span class="nav-link-text">Changelog</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/14-migration.html" data-page-link="english-docs/14-migration"><span class="nav-link-text">Migration Guide</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a></div></div><div class="nav-group"><div class="nav-group-title">Language specification</div><div class="nav-items"><a class="nav-link" href="../spec/OzvyxScript-Language-Specification-1.0.0-EN.html" data-page-link="spec/ozvyxscript-language-specification-1.0.0-en"><span class="nav-link-text">OzvyxScript Language Specification 1.0.0</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a></div></div><div class="nav-group"><div class="nav-group-title">Architecture &amp; engineering</div><div class="nav-items"><a class="nav-link" href="../architecture/RELEASE-DECISIONS-1.0.0-EN.html" data-page-link="architecture/release-decisions-1.0.0-en"><span class="nav-link-text">OzvyxScript 1.0.0 Release — Accepted Architecture Decisions</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../architecture/audit/SOURCE-EVIDENCE-INDEX.html" data-page-link="architecture/audit/source-evidence-index"><span class="nav-link-text">Source Evidence Index — OzvyxScript archive</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a></div></div><div class="nav-group"><div class="nav-group-title">Project</div><div class="nav-items"><a class="nav-link" href="../BREAKING-CHANGES.html" data-page-link="breaking-changes"><span class="nav-link-text">OzvyxScript 1.0.0 Beta → Release compatibility notes</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../CHANGELOG.html" data-page-link="changelog"><span class="nav-link-text">Changelog</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../CONTRIBUTING.html" data-page-link="contributing"><span class="nav-link-text">Contributing to OzvyxScript</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../README.html" data-page-link="readme"><span class="nav-link-text">OzvyxScript</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../RELEASE-MANIFEST.html" data-page-link="release-manifest"><span class="nav-link-text">OzvyxScript 1.0.0 Release — Build Manifest</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../SECURITY.html" data-page-link="security"><span class="nav-link-text">Security Policy</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a></div></div></nav>
+      <div class="sidebar-heading"><span>NAVIGATION</span><span class="sidebar-version">01 / 1.1.0</span></div>
+      <nav class="side-nav" aria-label="Documentation navigation"><div class="nav-group"><div class="nav-group-title">Guides</div><div class="nav-items"><a class="nav-link" href="../English-Docs/01-overview.html" data-page-link="english-docs/01-overview"><span class="nav-link-text">OzvyxScript Overview</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/02-installation.html" data-page-link="english-docs/02-installation"><span class="nav-link-text">Installation and Setup</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/03-quickstart.html" data-page-link="english-docs/03-quickstart"><span class="nav-link-text">Quickstart</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/04-practices.html" data-page-link="english-docs/04-practices"><span class="nav-link-text">Practical Practices</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/05-language.html" data-page-link="english-docs/05-language"><span class="nav-link-text">Language and Syntax</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/06-cli.html" data-page-link="english-docs/06-cli"><span class="nav-link-text">CLI and Command Line</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/07-syntax-reference.html" data-page-link="english-docs/07-syntax-reference"><span class="nav-link-text">Syntax Reference</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link is-active" href="../English-Docs/08-standard-library.html" data-page-link="english-docs/08-standard-library"><span class="nav-link-text">Standard Library</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/09-errors.html" data-page-link="english-docs/09-errors"><span class="nav-link-text">Error Handling and Diagnostics</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/10-architecture.html" data-page-link="english-docs/10-architecture"><span class="nav-link-text">Interpreter Architecture</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/11-extending.html" data-page-link="english-docs/11-extending"><span class="nav-link-text">Extending and Embedding OzvyxScript</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/12-faq.html" data-page-link="english-docs/12-faq"><span class="nav-link-text">Frequently Asked Questions</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/13-changelog.html" data-page-link="english-docs/13-changelog"><span class="nav-link-text">Changelog</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../English-Docs/14-migration.html" data-page-link="english-docs/14-migration"><span class="nav-link-text">Migration Guide</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a></div></div><div class="nav-group"><div class="nav-group-title">Language specification</div><div class="nav-items"><a class="nav-link" href="../spec/OzvyxScript-Language-Specification-1.0.0-EN.html" data-page-link="spec/ozvyxscript-language-specification-1.0.0-en"><span class="nav-link-text">OzvyxScript Language Specification 1.0.0</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../spec/OzvyxScript-Language-Specification-1.1.0-EN.html" data-page-link="spec/ozvyxscript-language-specification-1.1.0-en"><span class="nav-link-text">OzvyxScript Language Specification 1.1.0 — Delta Edition</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a></div></div><div class="nav-group"><div class="nav-group-title">Architecture &amp; engineering</div><div class="nav-items"><a class="nav-link" href="../architecture/RELEASE-DECISIONS-1.0.0-EN.html" data-page-link="architecture/release-decisions-1.0.0-en"><span class="nav-link-text">OzvyxScript 1.0.0 Release — Accepted Architecture Decisions</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../architecture/audit/SOURCE-EVIDENCE-INDEX.html" data-page-link="architecture/audit/source-evidence-index"><span class="nav-link-text">Source Evidence Index — OzvyxScript archive</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a></div></div><div class="nav-group"><div class="nav-group-title">Project</div><div class="nav-items"><a class="nav-link" href="../BREAKING-CHANGES.html" data-page-link="breaking-changes"><span class="nav-link-text">Compatibility and behavior changes</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../CHANGELOG.html" data-page-link="changelog"><span class="nav-link-text">Changelog</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../CODE_OF_CONDUCT.html" data-page-link="code_of_conduct"><span class="nav-link-text">Code of Conduct</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../CONTRIBUTING.html" data-page-link="contributing"><span class="nav-link-text">Contributing to OzvyxScript</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../GOVERNANCE.html" data-page-link="governance"><span class="nav-link-text">Project Governance</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../README.html" data-page-link="readme"><span class="nav-link-text">OzvyxScript</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../RELEASE-MANIFEST.html" data-page-link="release-manifest"><span class="nav-link-text">OzvyxScript 1.1.0 — Review Build Manifest</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../SECURITY.html" data-page-link="security"><span class="nav-link-text">Security Policy</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a><a class="nav-link" href="../SUPPORT.html" data-page-link="support"><span class="nav-link-text">Support Policy</span><span class="nav-link-arrow" aria-hidden="true">↗</span></a></div></div></nav>
       <div class="sidebar-bottom"><a href="../README.html">Project overview</a><a href="https://github.com/mixailneAI/OzvyxScript" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
     </aside>
     <main class="article-main" id="main-content">
       <div class="article-toolbar">
         <a class="back-home" href="../index.html">← Home</a>
-        <div class="article-tools"><span class="reading-time">◷ 10 min read</span><button class="text-button" type="button" id="print-page">Print</button></div>
+        <div class="article-tools"><span class="reading-time">◷ 15 min read</span><button class="text-button" type="button" id="print-page">Print</button></div>
       </div>
-      <div class="article-heading-meta"><span class="article-category">Guides</span><span class="meta-dot">·</span><span>English</span><span class="meta-dot">·</span><span>OzvyxScript 1.0.0</span></div>
+      <div class="article-heading-meta"><span class="article-category">Guides</span><span class="meta-dot">·</span><span>English</span><span class="meta-dot">·</span><span>OzvyxScript 1.1.0</span></div>
       <div class="article-actions"><a class="download-button" href="../English-Docs/08-standard-library.md" download>↓ <span>Download Markdown</span></a><span class="source-note">Original Markdown is preserved</span></div>
       <details class="mobile-toc" id="mobile-toc"><summary>On this page</summary><nav id="mobile-toc-list"></nav></details>
       <article class="prose" id="article"><h1 id="standard-library">Standard Library</h1>
 <p><a href="../Russian-Docs/08-standard-library.html">Russian version</a> · <a href="../README.html">Project README</a></p>
-<p>The standard library ships with OzvyxScript. Its functions are available without installing third-party packages. This chapter describes the runtime API provided by v1.0.</p>
+<p>The standard library ships with OzvyxScript. Its functions are available without installing third-party packages. This chapter describes the 1.0.0 runtime API and the compatible additions introduced by the 1.1.0 review candidate.</p>
 <h2 id="contents">Contents</h2>
 <ul>
 <li><a href="#using-the-library">Using the library</a></li>
@@ -57,6 +57,7 @@
 <li><a href="#the-json-module">The <code>json</code> module</a></li>
 <li><a href="#the-time-module">The <code>time</code> module</a></li>
 <li><a href="#the-env-module">The <code>env</code> module</a></li>
+<li><a href="#the-path-module">The <code>path</code> module</a></li>
 <li><a href="#module-summary">Module summary</a></li>
 </ul>
 <h2 id="using-the-library">Using the library</h2>
@@ -114,14 +115,14 @@ print(type(null))
   <td style="text-align:right">1</td>
 </tr>
 <tr>
-  <td><code>int(value)</code></td>
-  <td>Converts a number by truncating its fractional part, parses an integer string, or converts a Boolean to <code>1</code>/<code>0</code>.</td>
-  <td style="text-align:right">1</td>
+  <td><code>int(value, strict = false)</code></td>
+  <td>Converts a number by truncating its fractional part, parses an integer string, or converts a Boolean to <code>1</code>/<code>0</code>. Strict mode validates the complete string.</td>
+  <td style="text-align:right">1–2</td>
 </tr>
 <tr>
-  <td><code>float(value)</code></td>
-  <td>Converts a number or parses a numeric string; Boolean values become <code>1</code> or <code>0</code>.</td>
-  <td style="text-align:right">1</td>
+  <td><code>float(value, strict = false)</code></td>
+  <td>Converts a number or parses a numeric string; Boolean values become <code>1</code> or <code>0</code>. Strict mode validates the complete finite decimal/exponent string.</td>
+  <td style="text-align:right">1–2</td>
 </tr>
 <tr>
   <td><code>bool(value)</code></td>
@@ -138,7 +139,7 @@ print(int(true))
 print(float(&quot;3.14&quot;))
 print(bool(&quot;text&quot;))
 </code></pre>
-<p>An invalid numeric string causes a runtime error. <code>bool</code> returns <code>false</code> for <code>false</code>, <code>null</code>, numeric zero, an empty string, an empty list, and an empty map; other values are truthy.</p>
+<p>By default, <code>int</code>/<code>float</code> preserve 1.0.0 prefix parsing, so text such as <code>&quot;12px&quot;</code> is accepted as <code>12</code> by <code>int</code>. Pass <code>true</code> as the second argument to require the entire trimmed string to match a decimal number. An invalid conversion causes a runtime error. <code>bool</code> returns <code>false</code> for <code>false</code>, <code>null</code>, numeric zero, an empty string, an empty list, and an empty map; other values are truthy.</p>
 <h3 id="type-predicates">Type predicates</h3>
 <p>All predicates accept exactly one value:</p>
 <table>
@@ -192,7 +193,7 @@ print(is_map({&quot;a&quot;: 1}))
 <pre><code class="language-ozvx">let name = input(&quot;What is your name? &quot;)
 print(&quot;Hello, &quot; + name)
 </code></pre>
-<p>It accepts zero or one argument. Input is read synchronously from the process standard input.</p>
+<p>It accepts zero to two arguments. <code>input(prompt, true)</code> preserves trailing whitespace; the default keeps the 1.0.0 <code>trimEnd()</code> behavior. Input is read synchronously from process stdin. The 1.1.0 runtime buffers unread bytes between calls and supports long lines, UTF-8 boundaries, LF, CRLF, lone CR and a final line without a line terminator.</p>
 <h3 id="errors-and-assertions">Errors and assertions</h3>
 <p><code>error(message)</code> raises a runtime error with the supplied message:</p>
 <pre><code class="language-ozvx">fn divide(a, b) {
@@ -600,12 +601,12 @@ print(merged)
 <tr>
   <td><code>io.read_file(path)</code></td>
   <td style="text-align:right">1</td>
-  <td>Reads a UTF-8 file and returns its contents as text.</td>
+  <td>Reads a UTF-8 file and returns its contents as text. Node.js replaces malformed UTF-8 sequences with U+FFFD rather than rejecting the file.</td>
 </tr>
 <tr>
-  <td><code>io.read_lines(path)</code></td>
-  <td style="text-align:right">1</td>
-  <td>Reads a UTF-8 file and returns the result of splitting it on newline characters.</td>
+  <td><code>io.read_lines(path, removeTerminalEmpty = false)</code></td>
+  <td style="text-align:right">1–2</td>
+  <td>Reads UTF-8 text, normalizes LF/CRLF/CR and returns a List of lines. The optional Boolean removes one final empty element.</td>
 </tr>
 <tr>
   <td><code>io.write_file(path, content)</code></td>
@@ -701,6 +702,16 @@ print(time.format(currentTime, &quot;YYYY-MM-DD HH:mm:ss&quot;))
 </thead>
 <tbody>
 <tr>
+  <td><code>env.args</code></td>
+  <td style="text-align:right">—</td>
+  <td>List of strings passed to the program after the CLI <code>--</code> separator.</td>
+</tr>
+<tr>
+  <td><code>env.arg(index[, default])</code></td>
+  <td style="text-align:right">1–2</td>
+  <td>Returns one CLI argument or the optional fallback; an out-of-range index without a fallback returns <code>null</code>.</td>
+</tr>
+<tr>
   <td><code>env.get(name)</code></td>
   <td style="text-align:right">1</td>
   <td>Returns the environment-variable value or <code>null</code> if it is unset.</td>
@@ -726,6 +737,73 @@ if env.has(&quot;PATH&quot;) {
 env.set(&quot;OZVYX_MODE&quot;, &quot;development&quot;)
 </code></pre>
 <p>Environment changes affect the current process and its child processes; they do not modify the parent shell's environment.</p>
+<h2 id="the-path-module">The <code>path</code> module</h2>
+<p>Import <code>path</code> to use the current Node.js host operating system's native path rules:</p>
+<table>
+<thead>
+<tr>
+  <th>Function</th>
+  <th style="text-align:right">Arguments</th>
+  <th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>path.join(...parts)</code></td>
+  <td style="text-align:right">0+</td>
+  <td>Joins path segments and normalizes separators.</td>
+</tr>
+<tr>
+  <td><code>path.resolve(...parts)</code></td>
+  <td style="text-align:right">0+</td>
+  <td>Resolves an absolute path using the process working directory when needed.</td>
+</tr>
+<tr>
+  <td><code>path.normalize(path)</code></td>
+  <td style="text-align:right">1</td>
+  <td>Normalizes separators and <code>.</code> / <code>..</code> segments.</td>
+</tr>
+<tr>
+  <td><code>path.basename(path[, suffix])</code></td>
+  <td style="text-align:right">1–2</td>
+  <td>Returns the final component, optionally removing a suffix.</td>
+</tr>
+<tr>
+  <td><code>path.dirname(path)</code></td>
+  <td style="text-align:right">1</td>
+  <td>Returns the parent directory component.</td>
+</tr>
+<tr>
+  <td><code>path.extname(path)</code></td>
+  <td style="text-align:right">1</td>
+  <td>Returns the extension including its leading dot.</td>
+</tr>
+<tr>
+  <td><code>path.relative(from, to)</code></td>
+  <td style="text-align:right">2</td>
+  <td>Returns a relative path from one location to another.</td>
+</tr>
+<tr>
+  <td><code>path.is_absolute(path)</code></td>
+  <td style="text-align:right">1</td>
+  <td>Checks whether a path is absolute under the host OS rules.</td>
+</tr>
+</tbody>
+</table>
+<p>These operations do not translate paths between operating systems. Linux and Termux use POSIX semantics; Windows uses Windows semantics.</p>
+<pre><code class="language-ozvx">import path
+
+let filename = path.join(&quot;data&quot;, &quot;users&quot;, &quot;users.json&quot;)
+print(path.basename(filename))
+print(path.dirname(filename))
+print(path.extname(filename))
+</code></pre>
+<h2 id="cli-arguments-in-env">CLI arguments in <code>env</code></h2>
+<p>Arguments after <code>--</code> in <code>ozvyx run app.ozvx -- input.json output.json</code> are available through <code>env.args</code> and <code>env.arg(index[, default])</code>. All values are strings; <code>ozvyx check</code> does not accept script arguments.</p>
+<pre><code class="language-ozvx">import env
+print(env.args)
+print(env.arg(0, &quot;input.json&quot;))
+</code></pre>
 <h2 id="module-summary">Module summary</h2>
 <table>
 <thead>
@@ -765,18 +843,82 @@ env.set(&quot;OZVYX_MODE&quot;, &quot;development&quot;)
 </tr>
 <tr>
   <td><code>env</code></td>
-  <td>Process environment variables.</td>
+  <td>Process environment variables and CLI arguments.</td>
+</tr>
+<tr>
+  <td><code>path</code></td>
+  <td>Platform-native path operations.</td>
 </tr>
 </tbody>
 </table>
 <p>All modules are shipped with OzvyxScript and require no additional installation. The <code>io</code> and <code>env</code> modules expose host capabilities; applications should not make them available to untrusted scripts without an explicit policy. See <a href="11-extending.html">Extending and Embedding</a> and the <a href="01-overview.html#security-considerations">Security Considerations</a> section.</p>
 <h2 id="related-documentation">Related documentation</h2>
 <p><a href="07-syntax-reference.html">Syntax reference</a> · <a href="09-errors.html">Errors and diagnostics</a> · <a href="11-extending.html">Extending and embedding</a></p>
+<h2 id="additions-in-110">Additions in 1.1.0</h2>
+<h3 id="input-buffering">Input buffering</h3>
+<p><code>input(prompt = &quot;&quot;, preserveWhitespace = false)</code> reads one line at a time from stdin and keeps unread bytes for subsequent calls. It supports lines longer than the 4096-byte read chunk, UTF-8 sequences split across chunks, LF, CRLF, lone CR and a final line without a line terminator. By default trailing whitespace is trimmed to preserve 1.0.0 behavior. Pass <code>true</code> as the second argument to preserve it. EOF returns an empty string on subsequent reads.</p>
+<h3 id="numeric-conversions">Numeric conversions</h3>
+<p><code>int(value, strict = false)</code> and <code>float(value, strict = false)</code> retain 1.0.0 prefix parsing by default. When <code>strict</code> is <code>true</code>, the complete trimmed string must be a decimal integer or finite decimal/scientific number respectively; suffixes and non-decimal separators are rejected. Boolean and numeric inputs keep their existing conversions.</p>
+<h3 id="listrangestart-end-step--1-safeguards"><code>list.range(start, end, step = 1)</code> safeguards</h3>
+<p>Ranges keep their inclusive-start/exclusive-end behavior and reject zero steps. They now fail if <code>value + step</code> equals <code>value</code> due to Number precision, and enforce <code>Interpreter</code>'s <code>maxRangeItems</code> limit (default 1,000,000). JavaScript embedders may configure <code>new Interpreter({ maxRangeItems: 250000 })</code> or deliberately set <code>Infinity</code>. Large result Lists still consume memory proportional to their length.</p>
+<h3 id="io-line-endings">I/O line endings</h3>
+<p><code>io.read_lines(path, removeTerminalEmpty = false)</code> normalizes LF, CRLF and CR to LF. The default retains the 1.0.0 split result, including a final empty element for a terminated file and <code>[&quot;&quot;]</code> for an empty file. Passing <code>true</code> removes the final empty element; an empty file then returns an empty List. File-system errors are surfaced as language errors.</p>
+<h3 id="json-cycles">JSON cycles</h3>
+<p><code>json.stringify(value, indent)</code> detects recursive cycles in Ozvyx List/Map/Record/Choice/Maybe/Outcome values and throws <code>OzvyxError</code> instead of overflowing the JavaScript stack. Repeated references that do not form a cycle are serialized as repeated JSON values. The serializer does not preserve object identity in JSON.</p>
+<h3 id="time-formats">Time formats</h3>
+<p><code>time.format(timestamp, format)</code> uses the host's local time zone and the tokens <code>YYYY</code>, <code>MM</code>, <code>DD</code>, <code>HH</code>, <code>mm</code> and <code>ss</code>. Every occurrence is replaced. Use <code>[text]</code> for literal alphabetic text, e.g. <code>YYYY-[at]-HH:mm</code>; an unknown alphabetic token or an unterminated bracketed literal is an error. Invalid dates are rejected.</p>
+<h3 id="path"><code>path</code></h3>
+<p><code>import path</code> exposes the host platform's native Node.js path implementation:</p>
+<table>
+<thead>
+<tr>
+  <th>Function</th>
+  <th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>path.join(...parts)</code></td>
+  <td>Join path segments and normalize separators.</td>
+</tr>
+<tr>
+  <td><code>path.resolve(...parts)</code></td>
+  <td>Resolve to an absolute path using the host working directory.</td>
+</tr>
+<tr>
+  <td><code>path.normalize(path)</code></td>
+  <td>Normalize separators and dot segments.</td>
+</tr>
+<tr>
+  <td><code>path.basename(path[, suffix])</code></td>
+  <td>Return the final path component, optionally removing a suffix.</td>
+</tr>
+<tr>
+  <td><code>path.dirname(path)</code></td>
+  <td>Return the parent directory component.</td>
+</tr>
+<tr>
+  <td><code>path.extname(path)</code></td>
+  <td>Return the extension including its leading dot.</td>
+</tr>
+<tr>
+  <td><code>path.relative(from, to)</code></td>
+  <td>Return a relative path from one location to another.</td>
+</tr>
+<tr>
+  <td><code>path.is_absolute(path)</code></td>
+  <td>Test whether the path is absolute on the host OS.</td>
+</tr>
+</tbody>
+</table>
+<p>On Windows this follows <code>node:path</code> Windows semantics; on Linux and Termux it follows POSIX semantics. It does not convert paths between operating systems.</p>
+<h3 id="env-cli-access"><code>env</code> CLI access</h3>
+<p><code>env.args</code> is the List of CLI arguments supplied after <code>--</code>. <code>env.arg(index[, default])</code> returns one value or a default.</p>
 </article>
       <nav class="article-pager" aria-label="Document navigation"><a class="pager-card" href="../English-Docs/07-syntax-reference.html"><span>Previous section</span><strong>← Syntax Reference</strong></a><a class="pager-card next" href="../English-Docs/09-errors.html"><span>Next section</span><strong>Error Handling and Diagnostics →</strong></a></nav>
       <footer class="article-footer"><span>© 2026 OzvyxScript · MIT License</span><a href="https://github.com/mixailneAI/OzvyxScript" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a></footer>
     </main>
-    <aside class="toc-panel" aria-label="Table of contents"><div class="toc-sticky"><div class="toc-title">On this page</div><nav id="toc-list"><span class="toc-empty">Page headings will appear here</span></nav><div class="toc-bottom"><span class="toc-line"></span><span>OZVYXSCRIPT / 1.0.0</span></div></div></aside>
+    <aside class="toc-panel" aria-label="Table of contents"><div class="toc-sticky"><div class="toc-title">On this page</div><nav id="toc-list"><span class="toc-empty">Page headings will appear here</span></nav><div class="toc-bottom"><span class="toc-line"></span><span>OZVYXSCRIPT / 1.1.0</span></div></div></aside>
   </div>
   <script defer src="../site/assets/app.js"></script>
 </body>

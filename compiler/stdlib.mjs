@@ -1,4 +1,5 @@
-import fs from 'fs';
+import fs from 'node:fs';
+import nodePath from 'node:path';
 import { OzvyxError } from './errors.mjs';
 import { builtin } from './callables.mjs';
 
@@ -65,12 +66,19 @@ function createListModule(interpreter) {
       }
 
       const items = [];
-      // Select the comparison from the step sign so negative ranges terminate
-      // naturally instead of entering an infinite loop.
-      if (step > 0) {
-        for (let value = start; value < end; value += step) items.push(value);
-      } else {
-        for (let value = start; value > end; value += step) items.push(value);
+      const ascending = step > 0;
+      let value = start;
+      const maxItems = interpreter?.maxRangeItems ?? 1_000_000;
+      while (ascending ? value < end : value > end) {
+        if (items.length >= maxItems) {
+          throw new OzvyxError(`list.range ограничивает результат ${maxItems} элементами; настройте Interpreter.maxRangeItems`);
+        }
+        items.push(value);
+        const next = value + step;
+        if (next === value) {
+          throw new OzvyxError('Шаг list.range не изменяет текущее значение из-за точности чисел');
+        }
+        value = next;
       }
       return { kind: 'list', items };
     }),
@@ -149,10 +157,15 @@ function createMapModule() {
 function createIoModule() {
   return toMap({
     read_file: builtin('io.read_file', (args) => fs.readFileSync(args[0], 'utf-8')),
-    read_lines: builtin('io.read_lines', (args) => ({
-      kind: 'list',
-      items: fs.readFileSync(args[0], 'utf-8').split('\n')
-    })),
+    read_lines: builtin('io.read_lines', (args) => {
+      const content = fs.readFileSync(args[0], 'utf-8').replace(/\r\n?/g, '\n');
+      const lines = content.split('\n');
+      if (args.length > 1) {
+        if (typeof args[1] !== 'boolean') throw new OzvyxError('Второй аргумент io.read_lines должен быть логическим');
+        if (args[1] && lines[lines.length - 1] === '') lines.pop();
+      }
+      return { kind: 'list', items: lines };
+    }),
     write_file: builtin('io.write_file', (args) => {
       fs.writeFileSync(args[0], args[1], 'utf-8');
       return null;
@@ -179,21 +192,82 @@ function createJsonModule(interpreter) {
     return { kind: 'map', data: Object.assign(Object.create(null), data) };
   }
 
-  function ozvyxToJson(val, interp) {
-    if (val === null) return null;
-    if (typeof val === 'number' || typeof val === 'string' || typeof val === 'boolean') return val;
-    if (val.kind === 'list') return val.items.map(v => ozvyxToJson(v, interp));
-    if (val.kind === 'map') {
-      const obj = Object.create(null);
-      for (const [k, v] of Object.entries(val.data)) obj[k] = ozvyxToJson(v, interp);
-      return obj;
+  function childrenOf(value) {
+    if (Array.isArray(value)) return value;
+    if (value.kind === 'list' && Array.isArray(value.items)) return value.items;
+    if (value.kind === 'map' && value.data && typeof value.data === 'object') return Object.values(value.data);
+    if (value.kind === 'record' && value.fields && typeof value.fields === 'object') return Object.values(value.fields);
+    if (value.kind === 'some' || value.kind === 'ok') return [value.value];
+    if (value.kind === 'fail') return [value.error];
+    if (value.kind === 'choice' && Array.isArray(value.values)) return value.values;
+    return [];
+  }
+
+  function assertAcyclic(value) {
+    // Iterative depth-first traversal avoids consuming the JavaScript call
+    // stack while walking deeply nested language Lists and Maps.
+    const active = new Set();
+    const complete = new Set();
+    const stack = [{ value, exit: false }];
+    while (stack.length > 0) {
+      const frame = stack.pop();
+      const current = frame.value;
+      if (current === null || typeof current !== 'object') continue;
+      if (frame.exit) {
+        active.delete(current);
+        complete.add(current);
+        continue;
+      }
+      if (active.has(current)) {
+        throw new OzvyxError('json.stringify не может сериализовать циклическую структуру');
+      }
+      if (complete.has(current)) continue;
+      active.add(current);
+      stack.push({ value: current, exit: true });
+      const children = childrenOf(current);
+      for (let index = children.length - 1; index >= 0; index--) {
+        stack.push({ value: children[index], exit: false });
+      }
     }
-    return interp.toString(val);
+  }
+
+  function ozvyxToJson(value, interp) {
+    const root = { value: null };
+    const stack = [{ source: value, parent: root, key: 'value' }];
+    while (stack.length > 0) {
+      const frame = stack.pop();
+      const current = frame.source;
+      if (current === null || typeof current === 'number' || typeof current === 'string' || typeof current === 'boolean') {
+        frame.parent[frame.key] = current;
+        continue;
+      }
+      if (current && current.kind === 'list' && Array.isArray(current.items)) {
+        const array = new Array(current.items.length);
+        frame.parent[frame.key] = array;
+        for (let index = current.items.length - 1; index >= 0; index--) {
+          stack.push({ source: current.items[index], parent: array, key: index });
+        }
+        continue;
+      }
+      if (current && current.kind === 'map' && current.data && typeof current.data === 'object') {
+        const object = Object.create(null);
+        frame.parent[frame.key] = object;
+        const entries = Object.entries(current.data);
+        for (let index = entries.length - 1; index >= 0; index--) {
+          const [key, child] = entries[index];
+          stack.push({ source: child, parent: object, key });
+        }
+        continue;
+      }
+      frame.parent[frame.key] = interp.toString(current);
+    }
+    return root.value;
   }
 
   return toMap({
     parse: builtin('json.parse', (args) => jsonToOzvyx(JSON.parse(args[0]))),
     stringify: builtin('json.stringify', (args, interp) => {
+      assertAcyclic(args[0]);
       const obj = ozvyxToJson(args[0], interp);
       const indent = args.length > 1 ? args[1] : undefined;
       return JSON.stringify(obj, null, indent);
@@ -222,20 +296,73 @@ function createTimeModule() {
     }),
     format: builtin('time.format', (args) => {
       const d = new Date(args[0]);
-      let fmt = args[1];
-      fmt = fmt.replace('YYYY', d.getFullYear());
-      fmt = fmt.replace('MM', pad(d.getMonth() + 1));
-      fmt = fmt.replace('DD', pad(d.getDate()));
-      fmt = fmt.replace('HH', pad(d.getHours()));
-      fmt = fmt.replace('mm', pad(d.getMinutes()));
-      fmt = fmt.replace('ss', pad(d.getSeconds()));
-      return fmt;
+      if (Number.isNaN(d.getTime())) throw new OzvyxError('time.format получил некорректную дату');
+      if (typeof args[1] !== 'string') throw new OzvyxError('time.format ожидает строковый шаблон');
+      const fmt = args[1];
+      const replacements = {
+        YYYY: String(d.getFullYear()).padStart(4, '0'),
+        MM: pad(d.getMonth() + 1),
+        DD: pad(d.getDate()),
+        HH: pad(d.getHours()),
+        mm: pad(d.getMinutes()),
+        ss: pad(d.getSeconds())
+      };
+      let rendered = '';
+      for (let index = 0; index < fmt.length;) {
+        if (fmt[index] === '[') {
+          const closing = fmt.indexOf(']', index + 1);
+          if (closing === -1) throw new OzvyxError('time.format: незакрытый литерал в квадратных скобках');
+          rendered += fmt.slice(index + 1, closing);
+          index = closing + 1;
+          continue;
+        }
+        if (/[A-Za-z]/.test(fmt[index])) {
+          let end = index + 1;
+          while (end < fmt.length && /[A-Za-z]/.test(fmt[end])) end++;
+          const token = fmt.slice(index, end);
+          if (Object.hasOwn(replacements, token)) {
+            rendered += replacements[token];
+          } else {
+            throw new OzvyxError(`Неизвестный токен time.format: ${token}; используйте [текст] для литералов`);
+          }
+          index = end;
+          continue;
+        }
+        rendered += fmt[index];
+        index++;
+      }
+      return rendered;
     })
   });
 }
 
-function createEnvModule() {
+
+function createPathModule() {
+  function stringArg(value, name) {
+    if (typeof value !== 'string') throw new OzvyxError(`${name} ожидает строковые аргументы`);
+    return value;
+  }
   return toMap({
+    join: builtin('path.join', args => nodePath.join(...args.map(value => stringArg(value, 'path.join')))),
+    resolve: builtin('path.resolve', args => nodePath.resolve(...args.map(value => stringArg(value, 'path.resolve')))),
+    normalize: builtin('path.normalize', args => nodePath.normalize(stringArg(args[0], 'path.normalize'))),
+    basename: builtin('path.basename', args => nodePath.basename(stringArg(args[0], 'path.basename'), args[1] === undefined ? undefined : stringArg(args[1], 'path.basename'))),
+    dirname: builtin('path.dirname', args => nodePath.dirname(stringArg(args[0], 'path.dirname'))),
+    extname: builtin('path.extname', args => nodePath.extname(stringArg(args[0], 'path.extname'))),
+    relative: builtin('path.relative', args => nodePath.relative(stringArg(args[0], 'path.relative'), stringArg(args[1], 'path.relative'))),
+    is_absolute: builtin('path.is_absolute', args => nodePath.isAbsolute(stringArg(args[0], 'path.is_absolute')))
+  });
+}
+
+function createEnvModule(interpreter) {
+  return toMap({
+    args: { kind: 'list', items: [...interpreter.args] },
+    arg: builtin('env.arg', (args, interp) => {
+      const index = args[0];
+      if (!Number.isInteger(index) || index < 0) throw new OzvyxError('env.arg ожидает неотрицательный целый индекс');
+      const values = interpreter.args;
+      return index < values.length ? values[index] : (args.length > 1 ? args[1] : null);
+    }),
     get: builtin('env.get', (args) => {
       return process.env[args[0]] !== undefined ? process.env[args[0]] : null;
     }),
@@ -258,7 +385,8 @@ export function getStdlibModule(name, interpreter) {
     case 'io': return createIoModule();
     case 'json': return createJsonModule(interpreter);
     case 'time': return createTimeModule();
-    case 'env': return createEnvModule();
+    case 'env': return createEnvModule(interpreter);
+    case 'path': return createPathModule();
     default: return null;
   }
 }

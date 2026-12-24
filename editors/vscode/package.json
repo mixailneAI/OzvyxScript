@@ -1,0 +1,29 @@
+{
+  "name": "ozvyxscript-language",
+  "displayName": "OzvyxScript Language Basics",
+  "description": "Syntax highlighting and snippets for OzvyxScript .ozvx files.",
+  "version": "1.1.0",
+  "publisher": "mixailneAI",
+  "engines": { "vscode": "^1.75.0" },
+  "categories": ["Programming Languages"],
+  "contributes": {
+    "languages": [
+      {
+        "id": "ozvyx",
+        "aliases": ["OzvyxScript", "ozvyx"],
+        "extensions": [".ozvx"],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "ozvyx",
+        "scopeName": "source.ozvyx",
+        "path": "./syntaxes/ozvyx.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      { "language": "ozvyx", "path": "./snippets/ozvyx.json" }
+    ]
+  }
+}

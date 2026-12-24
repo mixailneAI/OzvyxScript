@@ -18,7 +18,9 @@ export class Lexer {
 
   error(msg, location = null) {
     const loc = location || { line: this.line, column: this.column, start: this.pos, end: this.pos };
-    throw new OzvyxError(msg, loc.line, this.file, loc.column, loc.start, loc.end);
+    const error = new OzvyxError(msg, loc.line, this.file, loc.column, loc.start, loc.end);
+    error.source = this.source;
+    throw error;
   }
 
   peek() {

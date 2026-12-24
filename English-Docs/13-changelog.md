@@ -66,3 +66,7 @@ The repository's release check is `npm test`. It runs project metadata and JavaS
 ## Related documentation
 
 [Language overview](01-overview.md) · [Installation](02-installation.md) · [Migration](14-migration.md)
+
+## 1.1.0 review candidate — 2026-12-23
+
+This unreleased review candidate adds the host extension API, browser Canvas 2D OzvyxGame host and Breakout sample, `path`, CLI arguments through `env`, safer input buffering, JSON cycle detection, range and recursion guards, additional diagnostics, opt-in strict numeric conversions, VS Code syntax support and bilingual 1.1.0 delta specifications. It has not been published.

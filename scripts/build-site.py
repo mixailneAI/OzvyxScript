@@ -24,6 +24,7 @@ except ImportError as exc:  # pragma: no cover - instructional error path
     raise SystemExit(2) from exc
 
 ROOT = Path(__file__).resolve().parents[1]
+PACKAGE_VERSION = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))["version"]
 SITE = ROOT / "site"
 ASSETS = SITE / "assets"
 
@@ -43,6 +44,9 @@ ROOT_DOCS = [
     "RELEASE-MANIFEST.md",
     "SECURITY.md",
     "CONTRIBUTING.md",
+    "CODE_OF_CONDUCT.md",
+    "GOVERNANCE.md",
+    "SUPPORT.md",
 ]
 
 
@@ -287,7 +291,7 @@ def make_page(record: dict, records: list[dict], markdown_html: str, root_prefix
     <a class="brand" href="{root_prefix}index.html" aria-label="OzvyxScript home">
       <span class="brand-mark">O<span>.</span></span><span class="brand-word">Ozvyx<span>Script</span></span>
     </a>
-    <div class="topbar-center"><span class="topbar-context">{doc_group}</span><span class="release-pill">v1.0.0 <i></i> Release</span></div>
+    <div class="topbar-center"><span class="topbar-context">{doc_group}</span><span class="release-pill">v{PACKAGE_VERSION} <i></i> Review candidate</span></div>
     <div class="topbar-actions">
       <label class="global-search"><span class="search-icon">⌕</span><input type="search" id="doc-search" placeholder="{html.escape(labels['search'], quote=True)}" autocomplete="off"><kbd>Ctrl K</kbd></label>
       <div id="search-results" class="search-results" hidden></div>
@@ -299,7 +303,7 @@ def make_page(record: dict, records: list[dict], markdown_html: str, root_prefix
   <div class="mobile-scrim" id="mobile-scrim"></div>
   <div class="docs-layout">
     <aside class="sidebar" id="sidebar">
-      <div class="sidebar-heading"><span>{'НАВИГАЦИЯ' if is_ru else 'NAVIGATION'}</span><span class="sidebar-version">01 / 1.0.0</span></div>
+      <div class="sidebar-heading"><span>{'НАВИГАЦИЯ' if is_ru else 'NAVIGATION'}</span><span class="sidebar-version">01 / {PACKAGE_VERSION}</span></div>
       {sidebar}
       <div class="sidebar-bottom"><a href="{root_prefix}README.html">{'О проекте' if is_ru else 'Project overview'}</a><a href="https://github.com/mixailneAI/OzvyxScript" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
     </aside>
@@ -308,14 +312,14 @@ def make_page(record: dict, records: list[dict], markdown_html: str, root_prefix
         <a class="back-home" href="{root_prefix}index.html">← {labels['home']}</a>
         <div class="article-tools"><span class="reading-time">◷ {read_minutes} {labels['read']}</span><button class="text-button" type="button" id="print-page">{labels['print']}</button></div>
       </div>
-      <div class="article-heading-meta"><span class="article-category">{doc_group}</span><span class="meta-dot">·</span><span>{language_label(lang)}</span><span class="meta-dot">·</span><span>OzvyxScript 1.0.0</span></div>
+      <div class="article-heading-meta"><span class="article-category">{doc_group}</span><span class="meta-dot">·</span><span>{language_label(lang)}</span><span class="meta-dot">·</span><span>OzvyxScript {PACKAGE_VERSION}</span></div>
       <div class="article-actions"><a class="download-button" href="{html.escape(download_href, quote=True)}" download>↓ <span>{labels['download']}</span></a><span class="source-note">{labels['source']}</span></div>
       <details class="mobile-toc" id="mobile-toc"><summary>{labels['toc']}</summary><nav id="mobile-toc-list"></nav></details>
       <article class="prose" id="article">{markdown_html}</article>
       <nav class="article-pager" aria-label="Document navigation">{prev_html}{next_html}</nav>
       <footer class="article-footer"><span>© 2026 OzvyxScript · MIT License</span><a href="https://github.com/mixailneAI/OzvyxScript" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a></footer>
     </main>
-    <aside class="toc-panel" aria-label="Table of contents"><div class="toc-sticky"><div class="toc-title">{labels['toc']}</div><nav id="toc-list"><span class="toc-empty">{labels['empty_toc']}</span></nav><div class="toc-bottom"><span class="toc-line"></span><span>OZVYXSCRIPT / 1.0.0</span></div></div></aside>
+    <aside class="toc-panel" aria-label="Table of contents"><div class="toc-sticky"><div class="toc-title">{labels['toc']}</div><nav id="toc-list"><span class="toc-empty">{labels['empty_toc']}</span></nav><div class="toc-bottom"><span class="toc-line"></span><span>OZVYXSCRIPT / {PACKAGE_VERSION}</span></div></div></aside>
   </div>
   <script defer src="{root_prefix}site/assets/app.js"></script>
 </body>

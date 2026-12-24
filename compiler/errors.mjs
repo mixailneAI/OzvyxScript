@@ -8,6 +8,7 @@ export class OzvyxError extends Error {
     this.start = start;
     this.end = end;
     this.callStack = [];
+    this.source = null;
   }
 
   format() {
@@ -23,6 +24,20 @@ export class OzvyxError extends Error {
       output = `Ошибка: ${this.message}`;
     }
 
+    if (this.source !== null && this.line !== null) {
+      const lines = String(this.source).split(/\r\n|\n|\r/);
+      const sourceLine = lines[this.line - 1];
+      if (sourceLine !== undefined) {
+        const column = Math.max(1, this.column ?? 1);
+        const available = Math.max(1, sourceLine.length - column + 1);
+        const span = this.start !== null && this.end !== null && this.end > this.start
+          ? Math.min(available, this.end - this.start)
+          : 1;
+        const gutter = String(this.line).length;
+        output += `\n${String(this.line).padStart(gutter)} | ${sourceLine}`;
+        output += `\n${' '.repeat(gutter)} | ${' '.repeat(Math.max(0, column - 1))}${'^'.repeat(span)}`;
+      }
+    }
     if (this.callStack.length > 0) {
       output += `\nСтек вызовов:\n${this.callStack.map(name => `  в ${name}`).join('\n')}`;
     }

@@ -1,5 +1,15 @@
-# OzvyxScript 1.0.0 Language Specification
+# OzvyxScript Language Specifications
 
-The Russian and English specifications define the implemented 1.0.0 Release language. The accepted architecture decisions are in [`../architecture/RELEASE-DECISIONS-1.0.0.md`](../architecture/RELEASE-DECISIONS-1.0.0.md) and the English mirror.
+The normative 1.0.0 specification describes the first public language release. The 1.1.0 documents are a delta specification for the current review candidate; they supplement 1.0.0 and explicitly document the additions and compatibility behavior.
 
-The specification is intentionally scoped to the shipped interpreter. Features such as a Bytecode VM, JIT, sandbox, async/await, native FFI, semantic analyzer, Debugger, and Profiler are not claimed as implemented.
+## Russian
+
+- [OzvyxScript 1.0.0 — full specification](OzvyxScript-Language-Specification-1.0.0-RU.md)
+- [OzvyxScript 1.1.0 — additions and runtime contract](OzvyxScript-Language-Specification-1.1.0-RU.md)
+
+## English
+
+- [OzvyxScript 1.0.0 — full specification](OzvyxScript-Language-Specification-1.0.0-EN.md)
+- [OzvyxScript 1.1.0 — additions and runtime contract](OzvyxScript-Language-Specification-1.1.0-EN.md)
+
+The 1.1.0 documents describe a review candidate, not an already published release.

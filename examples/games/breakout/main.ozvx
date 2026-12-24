@@ -1,0 +1,171 @@
+import game
+import list
+import math
+
+let screen_width = 800
+let screen_height = 600
+let paddle_x = 350
+let paddle_y = 548
+let paddle_width = 100
+let paddle_height = 14
+let ball_x = 400
+let ball_y = 500
+let ball_radius = 8
+let ball_vx = 210
+let ball_vy = -270
+let score = 0
+let lives = 3
+let bricks = []
+
+fn reset_game() {
+  paddle_x = 350
+  ball_x = 400
+  ball_y = 500
+  ball_vx = 210
+  ball_vy = -270
+  score = 0
+  lives = 3
+  bricks = []
+  for row in list.range(0, 5) {
+    for col in list.range(0, 8) {
+      let palette = ["#fb7185", "#f59e0b", "#a3e635", "#38bdf8", "#a78bfa"]
+      bricks.push({
+        "x": 54 + col * 88,
+        "y": 92 + row * 30,
+        "width": 76,
+        "height": 18,
+        "alive": true,
+        "color": palette[row]
+      })
+    }
+  }
+}
+
+fn menu_update(delta) {
+  # The title scene waits for the Enter key event.
+}
+
+fn menu_draw() {
+  game.clear("#0b1220")
+  game.text("OZVYX BREAKOUT", 400, 190, 38, "#e2e8f0", "center")
+  game.text("A small arcade built with OzvyxScript", 400, 235, 17, "#94a3b8", "center")
+  game.rect(292, 300, 216, 3, "#38bdf8")
+  game.text("PRESS ENTER OR SPACE TO PLAY", 400, 365, 20, "#f8fafc", "center")
+  game.text("Move: A / D or arrow keys", 400, 405, 15, "#94a3b8", "center")
+  game.text("Break every block. Keep the ball alive.", 400, 438, 15, "#64748b", "center")
+}
+
+fn play_update(delta) {
+  let paddle_speed = 430 * delta
+  if game.key_down("ArrowLeft") || game.key_down("a") || game.key_down("A") {
+    paddle_x -= paddle_speed
+  }
+  if game.key_down("ArrowRight") || game.key_down("d") || game.key_down("D") {
+    paddle_x += paddle_speed
+  }
+  if paddle_x < 18 { paddle_x = 18 }
+  if paddle_x + paddle_width > screen_width - 18 { paddle_x = screen_width - paddle_width - 18 }
+
+  ball_x += ball_vx * delta
+  ball_y += ball_vy * delta
+
+  if ball_x - ball_radius < 12 {
+    ball_x = 12 + ball_radius
+    ball_vx = math.abs(ball_vx)
+  }
+  if ball_x + ball_radius > screen_width - 12 {
+    ball_x = screen_width - 12 - ball_radius
+    ball_vx = -math.abs(ball_vx)
+  }
+  if ball_y - ball_radius < 56 {
+    ball_y = 56 + ball_radius
+    ball_vy = math.abs(ball_vy)
+  }
+
+  if ball_vy > 0 && game.intersects(ball_x - ball_radius, ball_y - ball_radius, ball_radius * 2, ball_radius * 2, paddle_x, paddle_y, paddle_width, paddle_height) {
+    ball_y = paddle_y - ball_radius
+    ball_vy = -math.abs(ball_vy)
+    ball_vx = ((ball_x - (paddle_x + paddle_width / 2)) / (paddle_width / 2)) * 300
+  }
+
+  let hit_brick = false
+  for brick in bricks {
+    if brick.alive && !hit_brick && game.intersects(ball_x - ball_radius, ball_y - ball_radius, ball_radius * 2, ball_radius * 2, brick.x, brick.y, brick.width, brick.height) {
+      brick.alive = false
+      score += 10
+      ball_vy = -ball_vy
+      hit_brick = true
+    }
+  }
+
+  let remaining = 0
+  for brick in bricks {
+    if brick.alive { remaining += 1 }
+  }
+  if remaining == 0 {
+    game.switch_scene("won")
+  }
+
+  if ball_y - ball_radius > screen_height {
+    lives -= 1
+    if lives <= 0 {
+      game.switch_scene("over")
+    } else {
+      ball_x = 400
+      ball_y = 500
+      ball_vx = 190
+      ball_vy = -250
+      paddle_x = 350
+    }
+  }
+}
+
+fn play_draw() {
+  game.clear("#0b1220")
+  game.text("SCORE  " + str(score), 24, 34, 17, "#e2e8f0")
+  game.text("LIVES  " + str(lives), 776, 34, 17, "#e2e8f0", "right")
+  game.rect(12, 55, 776, 2, "#334155")
+
+  for brick in bricks {
+    if brick.alive {
+      game.rect(brick.x, brick.y, brick.width, brick.height, brick.color)
+      game.rect(brick.x, brick.y + brick.height - 3, brick.width, 3, "#ffffff")
+    }
+  }
+
+  game.rect(paddle_x, paddle_y, paddle_width, paddle_height, "#38bdf8")
+  game.circle(ball_x, ball_y, ball_radius, "#f8fafc")
+  game.text("ESC  MENU", 24, 584, 12, "#64748b")
+}
+
+fn result_draw(title, subtitle, color) {
+  game.clear("#0b1220")
+  game.text(title, 400, 250, 42, color, "center")
+  game.text("FINAL SCORE  " + str(score), 400, 305, 20, "#e2e8f0", "center")
+  game.text(subtitle, 400, 365, 17, "#94a3b8", "center")
+  game.text("PRESS ENTER OR SPACE TO PLAY AGAIN", 400, 420, 16, "#f8fafc", "center")
+}
+
+fn won_update(delta) {}
+fn won_draw() { result_draw("YOU WIN", "Every block cleared. Nice work.", "#a3e635") }
+fn over_update(delta) {}
+fn over_draw() { result_draw("GAME OVER", "The ball got away this time.", "#fb7185") }
+
+fn on_key(key) {
+  if key == "Enter" || key == " " {
+    reset_game()
+    game.switch_scene("play")
+  }
+  if key == "Escape" {
+    game.switch_scene("menu")
+  }
+}
+
+game.create("OzvyxScript — Breakout", screen_width, screen_height)
+game.add_scene("menu", menu_update, menu_draw)
+game.add_scene("play", play_update, play_draw)
+game.add_scene("won", won_update, won_draw)
+game.add_scene("over", over_update, over_draw)
+game.on_key_down(on_key)
+game.switch_scene("menu")
+game.start()
