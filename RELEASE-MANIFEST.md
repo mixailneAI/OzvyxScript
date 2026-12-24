@@ -1,8 +1,8 @@
 # OzvyxScript 1.1.0 — Review Build Manifest
 
-**Package:** `ozvyxscript`  
-**Candidate version:** `1.1.0`  
-**Build date:** 2026-12-24  
+**Package:** `ozvyxscript`
+**Candidate version:** `1.1.0`
+**Build date:** 2026-12-24
 **Status:** source archive for owner review; not published to GitHub Releases or npm.
 
 ## Source baseline
