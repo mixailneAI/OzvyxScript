@@ -18,7 +18,7 @@
     <a class="brand" href="./index.html" aria-label="OzvyxScript home">
       <span class="brand-mark">O<span>.</span></span><span class="brand-word">Ozvyx<span>Script</span></span>
     </a>
-    <div class="topbar-center"><span class="topbar-context">О проекте</span><span class="release-pill">v1.1.0 <i></i> Review candidate</span></div>
+    <div class="topbar-center"><span class="topbar-context">О проекте</span><span class="release-pill">v1.1.0 <i></i> Current release</span></div>
     <div class="topbar-actions">
       <label class="global-search"><span class="search-icon">⌕</span><input type="search" id="doc-search" placeholder="Поиск по документации…" autocomplete="off"><kbd>Ctrl K</kbd></label>
       <div id="search-results" class="search-results" hidden></div>
@@ -51,7 +51,7 @@
 <a href="https://github.com/mixailneAI/OzvyxScript/stargazers"><img src="https://img.shields.io/github/stars/mixailneAI/OzvyxScript?style=flat&amp;label=stars" alt="Stars" /></a>
 <a href="https://github.com/mixailneAI/OzvyxScript/network/members"><img src="https://img.shields.io/github/forks/mixailneAI/OzvyxScript?style=flat&amp;label=forks" alt="Forks" /></a>
 <a href="https://nodejs.org/"><img src="https://img.shields.io/badge/Node.js-%E2%89%A520-brightgreen?logo=node.js&amp;logoColor=white" alt="Node.js" /></a>
-<a href="CHANGELOG.html"><img src="https://img.shields.io/badge/source%20candidate-1.1.0-7258e8" alt="Candidate" /></a></p>
+<a href="CHANGELOG.html"><img src="https://img.shields.io/badge/next%20target-1.2.0-7258e8" alt="Next target" /></a></p>
 <p><strong>Русский:</strong> независимый язык программирования с понятным синтаксисом, собственным Runtime, стандартной библиотекой, CLI и возможностью встраивания в JavaScript-приложения.</p>
 <p><a href="https://mixailneai.github.io/OzvyxScript/">Documentation</a> · <a href="English-Docs/01-overview.html">English guide</a> · <a href="Russian-Docs/01-overview.html">Русская документация</a> · <a href="spec/README.html">Language specification</a> · <a href="#project-status">Roadmap &amp; status</a></p>
 <hr />
@@ -65,7 +65,7 @@
 <li><strong>An embeddable runtime</strong> — use the interpreter from JavaScript and add trusted host modules.</li>
 <li><strong>Room to experiment</strong> — the optional OzvyxGame browser host demonstrates how games can be scripted in <code>.ozvx</code>.</li>
 </ul>
-<p>OzvyxScript is not presented as a static language, native compiler, JIT, memory-safe runtime or security sandbox. Those capabilities are not part of this source candidate.</p>
+<p>OzvyxScript is not presented as a static language, native compiler, JIT, memory-safe runtime or security sandbox. Those capabilities are not part of the current implementation.</p>
 <h2 id="at-a-glance">At a glance</h2>
 <table>
 <thead>
@@ -387,12 +387,12 @@ npm pack --dry-run
 <p>Run only trusted <code>.ozvx</code> programs, or place execution in a separately restricted OS process/container. Do not rely on the interpreter, <code>node:vm</code> or the game host as an isolation boundary.</p>
 <p>Read the <a href="SECURITY.html">Security Policy</a> before reporting a vulnerability.</p>
 <h2 id="project-status">Project status</h2>
-<p><strong>Source candidate:</strong> <code>1.1.0</code> — prepared for owner review. This archive is not a published GitHub Release or npm package. The latest public GitHub release badge above reports the release currently published on GitHub.</p>
+<p><strong>Current release:</strong> <code>1.1.0</code> — officially published on GitHub. <strong>Next target:</strong> <code>1.2.0</code> — planned development target; its features and release date are not yet guaranteed.</p>
 <table>
 <thead>
 <tr>
-  <th>Implemented in this candidate</th>
-  <th>Not part of this candidate</th>
+  <th>Implemented in 1.1.0</th>
+  <th>Not included in the current implementation</th>
 </tr>
 </thead>
 <tbody>

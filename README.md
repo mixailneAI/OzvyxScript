@@ -10,7 +10,7 @@
 [![Stars](https://img.shields.io/github/stars/mixailneAI/OzvyxScript?style=flat&label=stars)](https://github.com/mixailneAI/OzvyxScript/stargazers)
 [![Forks](https://img.shields.io/github/forks/mixailneAI/OzvyxScript?style=flat&label=forks)](https://github.com/mixailneAI/OzvyxScript/network/members)
 [![Node.js](https://img.shields.io/badge/Node.js-%E2%89%A520-brightgreen?logo=node.js&logoColor=white)](https://nodejs.org/)
-[![Candidate](https://img.shields.io/badge/source%20candidate-1.1.0-7258e8)](CHANGELOG.md)
+[![Next target](https://img.shields.io/badge/next%20target-1.2.0-7258e8)](CHANGELOG.md)
 
 **Русский:** независимый язык программирования с понятным синтаксисом, собственным Runtime, стандартной библиотекой, CLI и возможностью встраивания в JavaScript-приложения.
 
@@ -30,7 +30,7 @@ The project focuses on a practical balance:
 - **An embeddable runtime** — use the interpreter from JavaScript and add trusted host modules.
 - **Room to experiment** — the optional OzvyxGame browser host demonstrates how games can be scripted in `.ozvx`.
 
-OzvyxScript is not presented as a static language, native compiler, JIT, memory-safe runtime or security sandbox. Those capabilities are not part of this source candidate.
+OzvyxScript is not presented as a static language, native compiler, JIT, memory-safe runtime or security sandbox. Those capabilities are not part of the current implementation.
 
 ## At a glance
 
@@ -307,9 +307,9 @@ Read the [Security Policy](SECURITY.md) before reporting a vulnerability.
 
 ## Project status
 
-**Source candidate:** `1.1.0` — prepared for owner review. This archive is not a published GitHub Release or npm package. The latest public GitHub release badge above reports the release currently published on GitHub.
+**Current release:** `1.1.0` — officially published on GitHub. **Next target:** `1.2.0` — planned development target; its features and release date are not yet guaranteed.
 
-| Implemented in this candidate | Not part of this candidate |
+| Implemented in 1.1.0 | Not included in the current implementation |
 |---|---|
 | Host extension API and synchronous callbacks | Static type checking or semantic analysis |
 | Browser Canvas 2D host and Breakout example | Bytecode VM, JIT or native code generation |

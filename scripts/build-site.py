@@ -291,7 +291,7 @@ def make_page(record: dict, records: list[dict], markdown_html: str, root_prefix
     <a class="brand" href="{root_prefix}index.html" aria-label="OzvyxScript home">
       <span class="brand-mark">O<span>.</span></span><span class="brand-word">Ozvyx<span>Script</span></span>
     </a>
-    <div class="topbar-center"><span class="topbar-context">{doc_group}</span><span class="release-pill">v{PACKAGE_VERSION} <i></i> Review candidate</span></div>
+    <div class="topbar-center"><span class="topbar-context">{doc_group}</span><span class="release-pill">v{PACKAGE_VERSION} <i></i> Current release</span></div>
     <div class="topbar-actions">
       <label class="global-search"><span class="search-icon">⌕</span><input type="search" id="doc-search" placeholder="{html.escape(labels['search'], quote=True)}" autocomplete="off"><kbd>Ctrl K</kbd></label>
       <div id="search-results" class="search-results" hidden></div>

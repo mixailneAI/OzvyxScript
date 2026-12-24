@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090f1d">
-  <meta name="description" content="Changelog All notable changes are recorded here. This file describes the source review candidate and does not announce a published release. [1.1.0] — review candidate, 2026-12-24 Added Host Extension API: Interpreter.reg">
+  <meta name="description" content="Changelog All notable changes are recorded here. Published releases are listed below in reverse chronological order. [1.1.0] — 2026-12-24 Added Host Extension API: Interpreter.registerModule() and hostBuiltin() for trust">
   <meta property="og:title" content="Changelog — OzvyxScript">
-  <meta property="og:description" content="Changelog All notable changes are recorded here. This file describes the source review candidate and does not announce a published release. [1.1.0] — review candidate, 2026-12-24 Added Host Extension API: Interpreter.reg">
+  <meta property="og:description" content="Changelog All notable changes are recorded here. Published releases are listed below in reverse chronological order. [1.1.0] — 2026-12-24 Added Host Extension API: Interpreter.registerModule() and hostBuiltin() for trust">
   <meta property="og:type" content="article">
   <title>Changelog — OzvyxScript Docs</title>
   <link rel="icon" href="./site/assets/brand.svg" type="image/svg+xml">
@@ -18,7 +18,7 @@
     <a class="brand" href="./index.html" aria-label="OzvyxScript home">
       <span class="brand-mark">O<span>.</span></span><span class="brand-word">Ozvyx<span>Script</span></span>
     </a>
-    <div class="topbar-center"><span class="topbar-context">О проекте</span><span class="release-pill">v1.1.0 <i></i> Review candidate</span></div>
+    <div class="topbar-center"><span class="topbar-context">О проекте</span><span class="release-pill">v1.1.0 <i></i> Current release</span></div>
     <div class="topbar-actions">
       <label class="global-search"><span class="search-icon">⌕</span><input type="search" id="doc-search" placeholder="Поиск по документации…" autocomplete="off"><kbd>Ctrl K</kbd></label>
       <div id="search-results" class="search-results" hidden></div>
@@ -43,8 +43,8 @@
       <div class="article-actions"><a class="download-button" href="./CHANGELOG.md" download>↓ <span>Скачать Markdown</span></a><span class="source-note">Исходный файл сохранён отдельно</span></div>
       <details class="mobile-toc" id="mobile-toc"><summary>На этой странице</summary><nav id="mobile-toc-list"></nav></details>
       <article class="prose" id="article"><h1 id="changelog">Changelog</h1>
-<p>All notable changes are recorded here. This file describes the source review candidate and does not announce a published release.</p>
-<h2 id="110--review-candidate-2026-12-24">[1.1.0] — review candidate, 2026-12-24</h2>
+<p>All notable changes are recorded here. Published releases are listed below in reverse chronological order.</p>
+<h2 id="110--2026-12-24">[1.1.0] — 2026-12-24</h2>
 <h3 id="added">Added</h3>
 <ul>
 <li>Host Extension API: <code>Interpreter.registerModule()</code> and <code>hostBuiltin()</code> for trusted host modules.</li>
@@ -79,7 +79,7 @@
 <li><code>list.range()</code> is now capped at 1,000,000 items by default, and interpreter call depth at 256. Both limits are configurable through JavaScript <code>Interpreter</code> options; review these defaults before a stable release.</li>
 </ul>
 <h3 id="not-included">Not included</h3>
-<p>Static typing, a semantic analyzer, bytecode/JIT, async language semantics, sandboxing, a native desktop game renderer, full physics, LSP and a package registry are not part of this candidate.</p>
+<p>Static typing, a semantic analyzer, bytecode/JIT, async language semantics, sandboxing, a native desktop game renderer, full physics, LSP and a package registry are not included in version 1.1.0.</p>
 <h2 id="100--2026-12-02">[1.0.0] — 2026-12-02</h2>
 <ul>
 <li>First public release of the lexer, recursive-descent parser, AST interpreter, standard library, CLI, regression suite and bilingual documentation site.</li>

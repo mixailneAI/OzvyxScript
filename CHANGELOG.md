@@ -1,8 +1,8 @@
 # Changelog
 
-All notable changes are recorded here. This file describes the source review candidate and does not announce a published release.
+All notable changes are recorded here. Published releases are listed below in reverse chronological order.
 
-## [1.1.0] — review candidate, 2026-12-24
+## [1.1.0] — 2026-12-24
 
 ### Added
 - Host Extension API: `Interpreter.registerModule()` and `hostBuiltin()` for trusted host modules.
@@ -35,7 +35,7 @@ All notable changes are recorded here. This file describes the source review can
 - `list.range()` is now capped at 1,000,000 items by default, and interpreter call depth at 256. Both limits are configurable through JavaScript `Interpreter` options; review these defaults before a stable release.
 
 ### Not included
-Static typing, a semantic analyzer, bytecode/JIT, async language semantics, sandboxing, a native desktop game renderer, full physics, LSP and a package registry are not part of this candidate.
+Static typing, a semantic analyzer, bytecode/JIT, async language semantics, sandboxing, a native desktop game renderer, full physics, LSP and a package registry are not included in version 1.1.0.
 
 ## [1.0.0] — 2026-12-02
 
