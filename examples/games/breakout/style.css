@@ -1,0 +1,17 @@
+:root { color-scheme: dark; font-family: Inter, ui-sans-serif, system-ui, sans-serif; background: #070d18; color: #e2e8f0; }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: radial-gradient(ellipse at 50% 0, #15243b 0, #070d18 65%); }
+.page { width: min(100% - 32px, 1040px); margin: 0 auto; padding: 28px 0 42px; }
+.top { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #253247; padding-bottom: 18px; }
+.brand { color: #f8fafc; font-weight: 900; letter-spacing: .14em; font-size: 13px; text-decoration: none; }
+.brand span { color: #38bdf8; margin-left: 5px; }
+.release, .eyebrow { color: #7dd3fc; font-size: 11px; letter-spacing: .16em; font-weight: 700; }
+.intro { padding: 30px 0 20px; }
+h1 { margin: 8px 0; font-size: clamp(32px, 6vw, 52px); letter-spacing: -.05em; }
+.intro p:last-child { color: #94a3b8; max-width: 700px; line-height: 1.65; }
+.game-frame { display: flex; justify-content: center; border: 1px solid #334155; border-radius: 20px; overflow: hidden; background: #0b1220; box-shadow: 0 24px 80px #0008; padding: 12px; }
+.ozvyx-game-canvas { border-radius: 10px; height: auto; }
+.status { white-space: pre-wrap; color: #fecaca; background: #3b1119; padding: 16px; border-radius: 10px; overflow: auto; }
+footer { color: #94a3b8; text-align: center; padding: 22px 0 0; font-size: 13px; }
+kbd { display: inline-block; padding: 2px 6px; background: #1e293b; border: 1px solid #475569; border-radius: 5px; color: #e2e8f0; }
+code { color: #bae6fd; }

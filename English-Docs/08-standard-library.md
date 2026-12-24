@@ -2,7 +2,7 @@
 
 [Russian version](../Russian-Docs/08-standard-library.md) · [Project README](../README.md)
 
-The standard library ships with OzvyxScript. Its functions are available without installing third-party packages. This chapter describes the runtime API provided by v1.0.
+The standard library ships with OzvyxScript. Its functions are available without installing third-party packages. This chapter describes the 1.0.0 runtime API and the compatible additions introduced by the 1.1.0 review candidate.
 
 ## Contents
 
@@ -16,6 +16,7 @@ The standard library ships with OzvyxScript. Its functions are available without
 - [The `json` module](#the-json-module)
 - [The `time` module](#the-time-module)
 - [The `env` module](#the-env-module)
+- [The `path` module](#the-path-module)
 - [Module summary](#module-summary)
 
 ## Using the library
@@ -85,8 +86,8 @@ The common results are `Int`, `Float`, `Text`, `Bool`, `List`, `Map`, and `Null`
 | Function | Behavior | Accepted arguments |
 |---|---|---:|
 | `str(value)` | Converts a value to its string representation. | 1 |
-| `int(value)` | Converts a number by truncating its fractional part, parses an integer string, or converts a Boolean to `1`/`0`. | 1 |
-| `float(value)` | Converts a number or parses a numeric string; Boolean values become `1` or `0`. | 1 |
+| `int(value, strict = false)` | Converts a number by truncating its fractional part, parses an integer string, or converts a Boolean to `1`/`0`. Strict mode validates the complete string. | 1–2 |
+| `float(value, strict = false)` | Converts a number or parses a numeric string; Boolean values become `1` or `0`. Strict mode validates the complete finite decimal/exponent string. | 1–2 |
 | `bool(value)` | Converts using OzvyxScript truthiness rules. | 1 |
 
 Examples:
@@ -100,7 +101,7 @@ print(float("3.14"))
 print(bool("text"))
 ```
 
-An invalid numeric string causes a runtime error. `bool` returns `false` for `false`, `null`, numeric zero, an empty string, an empty list, and an empty map; other values are truthy.
+By default, `int`/`float` preserve 1.0.0 prefix parsing, so text such as `"12px"` is accepted as `12` by `int`. Pass `true` as the second argument to require the entire trimmed string to match a decimal number. An invalid conversion causes a runtime error. `bool` returns `false` for `false`, `null`, numeric zero, an empty string, an empty list, and an empty map; other values are truthy.
 
 ### Type predicates
 
@@ -137,7 +138,7 @@ let name = input("What is your name? ")
 print("Hello, " + name)
 ```
 
-It accepts zero or one argument. Input is read synchronously from the process standard input.
+It accepts zero to two arguments. `input(prompt, true)` preserves trailing whitespace; the default keeps the 1.0.0 `trimEnd()` behavior. Input is read synchronously from process stdin. The 1.1.0 runtime buffers unread bytes between calls and supports long lines, UTF-8 boundaries, LF, CRLF, lone CR and a final line without a line terminator.
 
 ### Errors and assertions
 
@@ -363,8 +364,8 @@ Importing `io` exposes synchronous filesystem operations. File paths are resolve
 
 | Function | Arguments | Description |
 |---|---:|---|
-| `io.read_file(path)` | 1 | Reads a UTF-8 file and returns its contents as text. |
-| `io.read_lines(path)` | 1 | Reads a UTF-8 file and returns the result of splitting it on newline characters. |
+| `io.read_file(path)` | 1 | Reads a UTF-8 file and returns its contents as text. Node.js replaces malformed UTF-8 sequences with U+FFFD rather than rejecting the file. |
+| `io.read_lines(path, removeTerminalEmpty = false)` | 1–2 | Reads UTF-8 text, normalizes LF/CRLF/CR and returns a List of lines. The optional Boolean removes one final empty element. |
 | `io.write_file(path, content)` | 2 | Writes UTF-8 text, replacing an existing file. |
 | `io.append_file(path, content)` | 2 | Appends the content followed by a newline. |
 | `io.exists(path)` | 1 | Checks whether a path exists. |
@@ -437,6 +438,8 @@ Import it with `import env`.
 
 | Function | Arguments | Description |
 |---|---:|---|
+| `env.args` | — | List of strings passed to the program after the CLI `--` separator. |
+| `env.arg(index[, default])` | 1–2 | Returns one CLI argument or the optional fallback; an out-of-range index without a fallback returns `null`. |
 | `env.get(name)` | 1 | Returns the environment-variable value or `null` if it is unset. |
 | `env.set(name, value)` | 2 | Sets a variable in the current Node.js process environment. |
 | `env.has(name)` | 1 | Checks whether the variable is present. |
@@ -453,6 +456,42 @@ env.set("OZVYX_MODE", "development")
 
 Environment changes affect the current process and its child processes; they do not modify the parent shell's environment.
 
+## The `path` module
+
+Import `path` to use the current Node.js host operating system's native path rules:
+
+| Function | Arguments | Description |
+|---|---:|---|
+| `path.join(...parts)` | 0+ | Joins path segments and normalizes separators. |
+| `path.resolve(...parts)` | 0+ | Resolves an absolute path using the process working directory when needed. |
+| `path.normalize(path)` | 1 | Normalizes separators and `.` / `..` segments. |
+| `path.basename(path[, suffix])` | 1–2 | Returns the final component, optionally removing a suffix. |
+| `path.dirname(path)` | 1 | Returns the parent directory component. |
+| `path.extname(path)` | 1 | Returns the extension including its leading dot. |
+| `path.relative(from, to)` | 2 | Returns a relative path from one location to another. |
+| `path.is_absolute(path)` | 1 | Checks whether a path is absolute under the host OS rules. |
+
+These operations do not translate paths between operating systems. Linux and Termux use POSIX semantics; Windows uses Windows semantics.
+
+```ozvx
+import path
+
+let filename = path.join("data", "users", "users.json")
+print(path.basename(filename))
+print(path.dirname(filename))
+print(path.extname(filename))
+```
+
+## CLI arguments in `env`
+
+Arguments after `--` in `ozvyx run app.ozvx -- input.json output.json` are available through `env.args` and `env.arg(index[, default])`. All values are strings; `ozvyx check` does not accept script arguments.
+
+```ozvx
+import env
+print(env.args)
+print(env.arg(0, "input.json"))
+```
+
 ## Module summary
 
 | Module | Purpose |
@@ -464,10 +503,58 @@ Environment changes affect the current process and its child processes; they do 
 | `io` | Synchronous file access. |
 | `json` | JSON parsing and serialization. |
 | `time` | Timestamps, blocking sleep, and formatting. |
-| `env` | Process environment variables. |
+| `env` | Process environment variables and CLI arguments. |
+| `path` | Platform-native path operations. |
 
 All modules are shipped with OzvyxScript and require no additional installation. The `io` and `env` modules expose host capabilities; applications should not make them available to untrusted scripts without an explicit policy. See [Extending and Embedding](11-extending.md) and the [Security Considerations](01-overview.md#security-considerations) section.
 
 ## Related documentation
 
 [Syntax reference](07-syntax-reference.md) · [Errors and diagnostics](09-errors.md) · [Extending and embedding](11-extending.md)
+
+## Additions in 1.1.0
+
+### Input buffering
+
+`input(prompt = "", preserveWhitespace = false)` reads one line at a time from stdin and keeps unread bytes for subsequent calls. It supports lines longer than the 4096-byte read chunk, UTF-8 sequences split across chunks, LF, CRLF, lone CR and a final line without a line terminator. By default trailing whitespace is trimmed to preserve 1.0.0 behavior. Pass `true` as the second argument to preserve it. EOF returns an empty string on subsequent reads.
+
+### Numeric conversions
+
+`int(value, strict = false)` and `float(value, strict = false)` retain 1.0.0 prefix parsing by default. When `strict` is `true`, the complete trimmed string must be a decimal integer or finite decimal/scientific number respectively; suffixes and non-decimal separators are rejected. Boolean and numeric inputs keep their existing conversions.
+
+### `list.range(start, end, step = 1)` safeguards
+
+Ranges keep their inclusive-start/exclusive-end behavior and reject zero steps. They now fail if `value + step` equals `value` due to Number precision, and enforce `Interpreter`'s `maxRangeItems` limit (default 1,000,000). JavaScript embedders may configure `new Interpreter({ maxRangeItems: 250000 })` or deliberately set `Infinity`. Large result Lists still consume memory proportional to their length.
+
+### I/O line endings
+
+`io.read_lines(path, removeTerminalEmpty = false)` normalizes LF, CRLF and CR to LF. The default retains the 1.0.0 split result, including a final empty element for a terminated file and `[""]` for an empty file. Passing `true` removes the final empty element; an empty file then returns an empty List. File-system errors are surfaced as language errors.
+
+### JSON cycles
+
+`json.stringify(value, indent)` detects recursive cycles in Ozvyx List/Map/Record/Choice/Maybe/Outcome values and throws `OzvyxError` instead of overflowing the JavaScript stack. Repeated references that do not form a cycle are serialized as repeated JSON values. The serializer does not preserve object identity in JSON.
+
+### Time formats
+
+`time.format(timestamp, format)` uses the host's local time zone and the tokens `YYYY`, `MM`, `DD`, `HH`, `mm` and `ss`. Every occurrence is replaced. Use `[text]` for literal alphabetic text, e.g. `YYYY-[at]-HH:mm`; an unknown alphabetic token or an unterminated bracketed literal is an error. Invalid dates are rejected.
+
+### `path`
+
+`import path` exposes the host platform's native Node.js path implementation:
+
+| Function | Description |
+|---|---|
+| `path.join(...parts)` | Join path segments and normalize separators. |
+| `path.resolve(...parts)` | Resolve to an absolute path using the host working directory. |
+| `path.normalize(path)` | Normalize separators and dot segments. |
+| `path.basename(path[, suffix])` | Return the final path component, optionally removing a suffix. |
+| `path.dirname(path)` | Return the parent directory component. |
+| `path.extname(path)` | Return the extension including its leading dot. |
+| `path.relative(from, to)` | Return a relative path from one location to another. |
+| `path.is_absolute(path)` | Test whether the path is absolute on the host OS. |
+
+On Windows this follows `node:path` Windows semantics; on Linux and Termux it follows POSIX semantics. It does not convert paths between operating systems.
+
+### `env` CLI access
+
+`env.args` is the List of CLI arguments supplied after `--`. `env.arg(index[, default])` returns one value or a default.

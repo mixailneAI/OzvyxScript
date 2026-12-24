@@ -54,6 +54,16 @@ export class Interpreter {
     this.exports = new Map();
     this.moduleCache = new Map();
     this.moduleLoading = new Set();
+    this.hostModules = new Map();
+    this.args = Array.isArray(options.args) ? options.args.map(value => String(value)) : [];
+    this.maxCallDepth = options.maxCallDepth ?? 256;
+    if (!Number.isInteger(this.maxCallDepth) || this.maxCallDepth < 1 || this.maxCallDepth > 512) {
+      throw new TypeError('maxCallDepth must be an integer from 1 to 512');
+    }
+    this.maxRangeItems = options.maxRangeItems ?? 1_000_000;
+    if (!(this.maxRangeItems === Infinity || (Number.isSafeInteger(this.maxRangeItems) && this.maxRangeItems >= 0))) {
+      throw new TypeError('maxRangeItems must be a non-negative safe integer or Infinity');
+    }
     this.callStack = [];
     createBuiltins(this);
   }
@@ -75,12 +85,31 @@ export class Interpreter {
     return this.globalEnv.get(name, null, this.file);
   }
 
+  /** Register a host-provided standard-style module for `import name`. */
+  registerModule(name, moduleValue) {
+    if (typeof name !== 'string' || !/^[A-Za-z_][A-Za-z0-9_]*$/.test(name)) {
+      throw new TypeError('Module names must be valid OzvyxScript identifiers');
+    }
+    if (getStdlibModule(name, this) !== null) {
+      throw new TypeError(`Cannot replace standard-library module: ${name}`);
+    }
+    if (!moduleValue || moduleValue.kind !== 'map' || !moduleValue.data || typeof moduleValue.data !== 'object') {
+      throw new TypeError('Host modules must use the OzvyxScript map representation');
+    }
+    if (this.hostModules.has(name)) {
+      throw new TypeError(`Host module already registered: ${name}`);
+    }
+    this.hostModules.set(name, moduleValue);
+    return this;
+  }
+
   run(program) {
     // Accept source text as a convenience for embedders while keeping the AST
     // entry point used internally and by advanced integrations.
-    if (typeof program === 'string') {
-      const lexer = new Lexer(program, this.file);
-      const parser = new Parser(lexer.tokenize(), this.file);
+    const sourceText = typeof program === 'string' ? program : null;
+    if (sourceText !== null) {
+      const lexer = new Lexer(sourceText, this.file);
+      const parser = new Parser(lexer.tokenize(), this.file, sourceText);
       program = parser.parse();
     }
     if (!program || program.type !== 'Program' || !Array.isArray(program.body)) {
@@ -93,16 +122,19 @@ export class Interpreter {
         result = this.execute(stmt, this.globalEnv);
       }
     } catch (error) {
+      let languageError = error;
       if (error instanceof ReturnSignal) {
-        throw new OzvyxError('Оператор return можно использовать только внутри функции', error.line, this.file);
+        languageError = new OzvyxError('Оператор return можно использовать только внутри функции', error.line, this.file);
+      } else if (error instanceof BreakSignal) {
+        languageError = new OzvyxError('Оператор break можно использовать только внутри цикла или switch', error.line, this.file);
+      } else if (error instanceof ContinueSignal) {
+        languageError = new OzvyxError('Оператор continue можно использовать только внутри цикла', error.line, this.file);
       }
-      if (error instanceof BreakSignal) {
-        throw new OzvyxError('Оператор break можно использовать только внутри цикла или switch', error.line, this.file);
+      if (sourceText !== null && languageError instanceof OzvyxError && languageError.source === null &&
+          (languageError.file === null || languageError.file === this.file)) {
+        languageError.source = sourceText;
       }
-      if (error instanceof ContinueSignal) {
-        throw new OzvyxError('Оператор continue можно использовать только внутри цикла', error.line, this.file);
-      }
-      throw error;
+      throw languageError;
     }
     return result;
   }
@@ -265,6 +297,10 @@ export class Interpreter {
         env.define(node.moduleName, mod);
         return;
       }
+      if (this.hostModules.has(node.moduleName)) {
+        env.define(node.moduleName, this.hostModules.get(node.moduleName));
+        return;
+      }
       const filePath = node.moduleName + '.ozvx';
       const fullPath = path.resolve(this.basePath, filePath);
       if (fs.existsSync(fullPath)) {
@@ -304,7 +340,7 @@ export class Interpreter {
     const source = fs.readFileSync(cacheKey, 'utf-8');
     const lexer = new Lexer(source, displayPath);
     const tokens = lexer.tokenize();
-    const parser = new Parser(tokens, displayPath);
+    const parser = new Parser(tokens, displayPath, source);
     const ast = parser.parse();
 
     const moduleEnv = new Environment(this.globalEnv);
@@ -323,16 +359,16 @@ export class Interpreter {
           this.execute(stmt, moduleEnv);
         }
       } catch (error) {
+        let languageError = error;
         if (error instanceof ReturnSignal) {
-          throw new OzvyxError('Оператор return можно использовать только внутри функции', error.line, displayPath);
+          languageError = new OzvyxError('Оператор return можно использовать только внутри функции', error.line, displayPath);
+        } else if (error instanceof BreakSignal) {
+          languageError = new OzvyxError('Оператор break можно использовать только внутри цикла или switch', error.line, displayPath);
+        } else if (error instanceof ContinueSignal) {
+          languageError = new OzvyxError('Оператор continue можно использовать только внутри цикла', error.line, displayPath);
         }
-        if (error instanceof BreakSignal) {
-          throw new OzvyxError('Оператор break можно использовать только внутри цикла или switch', error.line, displayPath);
-        }
-        if (error instanceof ContinueSignal) {
-          throw new OzvyxError('Оператор continue можно использовать только внутри цикла', error.line, displayPath);
-        }
-        throw error;
+        if (languageError instanceof OzvyxError && languageError.source === null) languageError.source = source;
+        throw languageError;
       }
       const moduleExports = this.exports;
       this.moduleCache.set(cacheKey, moduleExports);
@@ -880,6 +916,11 @@ export class Interpreter {
       throw new OzvyxError('Значение не является функцией', line, this.file);
     }
     this.validateCallArity(fn, args.length, line);
+    if (this.callStack.length >= this.maxCallDepth) {
+      const error = new OzvyxError(`Превышена максимальная глубина вызовов (${this.maxCallDepth})`, line, this.file);
+      this.attachCallStack(error, line);
+      throw error;
+    }
     if (fn.kind === 'choiceType') {
       return this.callValue(fn.members[fn.name], args, line);
     }

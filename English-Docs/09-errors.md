@@ -157,3 +157,9 @@ The current release does not include a static analyzer that emits unused-variabl
 ## Related documentation
 
 [CLI](06-cli.md) · [Architecture](10-architecture.md) · [FAQ](12-faq.md)
+
+## Diagnostics in 1.1.0
+
+When the source text is available through `run()` or `Interpreter.run(source)`, `OzvyxError.format()` includes the source line and a caret marker at the recorded token column. Lexer/parser errors retain UTF-16 offsets and ranges. Runtime locations are still incomplete for expressions whose AST nodes do not carry a complete source span; do not treat the caret as a complete source map.
+
+Recursive user-function calls are limited by `Interpreter.maxCallDepth` (default 256). Exceeding the configured limit raises `OzvyxError` with the available call stack rather than exposing a raw JavaScript stack overflow.

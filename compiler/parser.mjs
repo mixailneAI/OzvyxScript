@@ -1,15 +1,19 @@
 import { OzvyxError } from './errors.mjs';
 
 export class Parser {
-  constructor(tokens, file = '<unknown>') {
+  constructor(tokens, file = '<unknown>', source = null) {
     this.tokens = tokens;
     this.file = file;
+    this.source = source;
+    this.allowEmptyRecordLiteral = true;
     this.pos = 0;
   }
 
   error(msg) {
     const token = this.current();
-    throw new OzvyxError(msg, token.line, this.file, token.column ?? null, token.start ?? null, token.end ?? null);
+    const error = new OzvyxError(msg, token.line, this.file, token.column ?? null, token.start ?? null, token.end ?? null);
+    error.source = this.source;
+    throw error;
   }
 
   current() { return this.tokens[this.pos]; }
@@ -116,7 +120,7 @@ export class Parser {
 
   parseIfStatement() {
     this.expect('IF');
-    const condition = this.parseExpression();
+    const condition = this.parseExpression({ allowEmptyRecordLiteral: false });
     const consequent = this.parseBlock();
     let alternate = null;
     const saved = this.pos;
@@ -137,7 +141,7 @@ export class Parser {
 
   parseUntilStatement() {
     this.expect('UNTIL');
-    const condition = this.parseExpression();
+    const condition = this.parseExpression({ allowEmptyRecordLiteral: false });
     const body = this.parseBlock();
     return { type: 'UntilStatement', condition, body };
   }
@@ -286,7 +290,7 @@ export class Parser {
 
   parseSwitchStatement() {
     this.expect('SWITCH');
-    const value = this.parseExpression();
+    const value = this.parseExpression({ allowEmptyRecordLiteral: false });
     this.expect('LBRACE');
     this.skipNewlines();
     const cases = [];
@@ -392,11 +396,19 @@ export class Parser {
     return { type: 'ExpressionStatement', expression: expr };
   }
 
-  parseExpression() {
-    const line = this.current().line;
-    const expression = this.parseAssignment();
-    if (expression && expression.line == null) expression.line = line;
-    return expression;
+  parseExpression(options = null) {
+    const previousEmptyRecordPolicy = this.allowEmptyRecordLiteral;
+    if (options && Object.hasOwn(options, 'allowEmptyRecordLiteral')) {
+      this.allowEmptyRecordLiteral = options.allowEmptyRecordLiteral;
+    }
+    try {
+      const line = this.current().line;
+      const expression = this.parseAssignment();
+      if (expression && expression.line == null) expression.line = line;
+      return expression;
+    } finally {
+      this.allowEmptyRecordLiteral = previousEmptyRecordPolicy;
+    }
   }
 
   parseAssignment() {
@@ -516,6 +528,11 @@ export class Parser {
         const saved = this.pos;
         this.advance();
         this.skipNewlines();
+        if (this.peek() === 'RBRACE' && this.allowEmptyRecordLiteral) {
+          this.advance();
+          expr = { type: 'RecordLiteral', name: expr.name, fields: [] };
+          continue;
+        }
         if (this.peek() === 'IDENT' && this.pos + 1 < this.tokens.length && this.tokens[this.pos + 1].type === 'COLON') {
           const fields = [];
           const fieldName = this.expect('IDENT').value;
@@ -579,7 +596,7 @@ export class Parser {
         return { type: 'Identifier', name: t.value };
       case 'LPAREN': {
         this.advance();
-        const expr = this.parseExpression();
+        const expr = this.parseExpression({ allowEmptyRecordLiteral: true });
         this.expect('RPAREN');
         return expr;
       }

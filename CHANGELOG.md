@@ -1,32 +1,42 @@
 # Changelog
 
-All notable changes to OzvyxScript are documented here. This project follows Semantic Versioning; see [the compatibility policy](architecture/COMPATIBILITY-STRATEGY-1.0.0-RU.md).
+All notable changes are recorded here. This file describes the source review candidate and does not announce a published release.
+
+## [1.1.0] — review candidate, 2026-12-24
+
+### Added
+- Host Extension API: `Interpreter.registerModule()` and `hostBuiltin()` for trusted host modules.
+- `OzvyxGame`, a separate browser Canvas 2D host with a requestAnimationFrame loop, delta time, named callbacks, scene switching, canvas shapes/text/images, keyboard/pointer input, AABB helper, camera offset and Web Audio tones.
+- A playable Breakout example written in `.ozvx`, including menu/play/win/loss scenes, paddle and ball movement, collision handling, score and lives.
+- Standard `path` module with platform-native path operations.
+- CLI argument forwarding after `--`, exposed through `env.args` and `env.arg()`.
+- Buffered multi-call stdin input, source-line runtime diagnostics, configurable interpreter call-depth and range-item limits.
+- Cycle detection for JSON serialization and improved date formatting and line-ending normalization.
+- An opt-in strict flag for numeric string conversions, preserving 1.0.0 prefix parsing by default.
+- Basic VS Code syntax support (TextMate grammar, comments, brackets and snippets; no LSP).
+- Bilingual 1.1.0 language delta specifications, architecture notes and regression tests.
+- Separate Code of Conduct, Governance, Support and Security policy documents; an updated contribution guide and pull-request template.
+- A redesigned README with live GitHub CI, release, license, stars and forks badges; no generated avatar or logo artwork is included.
+
+### Fixed
+- `input()` no longer loses extra lines from a single stdin read, truncates long input at the fixed 4096-byte read chunk, or splits UTF-8 characters at a chunk boundary.
+- `list.range()` detects non-progress caused by JavaScript Number precision and bounds memory growth.
+- `json.stringify()` reports cyclic Ozvyx Lists/Maps as a language error rather than overflowing the JavaScript stack.
+- `time.format()` replaces repeated tokens and validates invalid dates and unsupported token sequences.
+- `io.read_lines()` normalizes LF, CRLF and CR.
+- Empty Record declarations can now be instantiated with an empty literal.
+- Recursive function calls stop at the configured maximum depth with an `OzvyxError`.
+
+### Compatibility
+- `int(value)` and `float(value)` preserve their 1.0.0 prefix-parsing behavior; pass `true` as the second argument for full-string validation.
+- `input(prompt)` retains default trailing-whitespace trimming; pass `true` as the second argument to preserve whitespace.
+- `io.read_lines(path)` retains its legacy terminal-empty-line shape; pass `true` as the second argument to remove the terminal empty element.
+- Existing `.ozvx` syntax and old CLI commands remain supported.
+- `list.range()` is now capped at 1,000,000 items by default, and interpreter call depth at 256. Both limits are configurable through JavaScript `Interpreter` options; review these defaults before a stable release.
+
+### Not included
+Static typing, a semantic analyzer, bytecode/JIT, async language semantics, sandboxing, a native desktop game renderer, full physics, LSP and a package registry are not part of this candidate.
 
 ## [1.0.0] — 2026-12-02
 
-### Stable release
-
-- Frozen the implemented language contract in Russian and English specifications.
-- Reject same-scope redeclarations of `let`, `const`, `fn`, `record`, and `choice`; preserve shadowing in child scopes.
-- Added Choice namespace access through `ChoiceName.Variant`; retained unqualified aliases only when unambiguous and made unqualified pattern matching validate the alias's Choice type.
-- Reject unknown and unfinished string escapes instead of silently discarding backslashes.
-- Make `len(Text)` and `text.reverse(Text)` operate on Unicode code points; document that `text.find` returns UTF-16 code-unit offsets.
-- Add token `column`, `start`, and `end` source positions and include columns in parser syntax diagnostics.
-- Preserve the AST Interpreter and JavaScript embedding API; no Bytecode VM, JIT, sandbox, native FFI, or async runtime is claimed.
-- Add Release regression coverage, a Node.js CI workflow, security guidance, contribution instructions, and issue templates.
-- Add Beta-to-Release migration notes and explicit compatibility policy.
-- Replace the documentation landing page with a responsive bilingual reader that provides full-text search, per-page navigation, an automatic table of contents, language switching, light/dark themes, reading progress, print support, and one-click code copying.
-- Generate 43 static documentation HTML pages from the Markdown sources; keep every original Markdown file available for download and offline use.
-- Add a build-time-only pinned Markdown renderer, a deterministic site check, GitHub Actions validation, a sitemap, robots.txt, and a branded 404 page. The website has no browser CDN dependency and the language runtime gains no external dependency.
-
-### Compatibility notes
-
-The intentional behavior changes are listed in [`BREAKING-CHANGES.md`](BREAKING-CHANGES.md). No Beta compatibility mode is shipped.
-
-### Verification
-
-The Release tree was verified locally with Node.js 22.16.0 and npm 10.9.2. Run `npm test` for the reproducible test suite. The Node.js 20/22/24 CI matrix is configured but must be executed by GitHub Actions before claiming cross-version CI verification.
-
-## [1.0.0-beta] — source baseline
-
-The Beta baseline is preserved separately and identified by the SHA-256 digest documented in `architecture/REGRESSION-BASELINE-1.0.0-RU.md`.
+- First public release of the lexer, recursive-descent parser, AST interpreter, standard library, CLI, regression suite and bilingual documentation site.

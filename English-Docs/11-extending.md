@@ -135,3 +135,26 @@ The interpreter is not a sandbox. The `io` module accesses the filesystem and th
 ## Related documentation
 
 [Standard library](08-standard-library.md) · [Errors and diagnostics](09-errors.md) · [Architecture](10-architecture.md)
+
+## Registering a host module (1.1.0)
+
+A host application can register a module before running the script:
+
+```js
+import { Interpreter, hostBuiltin } from "ozvyxscript";
+
+const interpreter = new Interpreter();
+interpreter.registerModule("host", {
+  kind: "map",
+  data: Object.assign(Object.create(null), {
+    add: hostBuiltin("host.add", args => args[0] + args[1], 2, 2)
+  })
+});
+interpreter.run('import host\nprint(host.add(20, 22))');
+```
+
+Host modules use the current runtime tagged-value representation. The host is responsible for input validation, side effects, resource limits and exception mapping. Do not register untrusted functions or treat module registration as a sandbox. Standard-library module names are reserved.
+
+## OzvyxGame
+
+See [`libraries/ozvyx-game/README.md`](../libraries/ozvyx-game/README.md) and [API reference](../libraries/ozvyx-game/API.md). It is a browser-only Canvas 2D adapter with synchronous OzvyxScript callbacks.

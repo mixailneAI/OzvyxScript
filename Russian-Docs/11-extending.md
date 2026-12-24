@@ -135,3 +135,26 @@ try {
 ## Связанные документы
 
 [Стандартная библиотека](08-standard-library.md) · [Ошибки и диагностика](09-errors.md) · [Архитектура](10-architecture.md)
+
+## Регистрация Host-модуля (1.1.0)
+
+Host-приложение может зарегистрировать модуль до запуска скрипта:
+
+```js
+import { Interpreter, hostBuiltin } from "ozvyxscript";
+
+const interpreter = new Interpreter();
+interpreter.registerModule("host", {
+  kind: "map",
+  data: Object.assign(Object.create(null), {
+    add: hostBuiltin("host.add", args => args[0] + args[1], 2, 2)
+  })
+});
+interpreter.run('import host\nprint(host.add(20, 22))');
+```
+
+Host-модули используют текущее tagged-представление значений Runtime. Host отвечает за валидацию входных данных, побочные эффекты, ограничения ресурсов и преобразование исключений. Не регистрируйте недоверенные функции и не считайте регистрацию модулей песочницей. Имена стандартных модулей зарезервированы.
+
+## OzvyxGame
+
+См. [`libraries/ozvyx-game/README.md`](../libraries/ozvyx-game/README.md) и [справочник API](../libraries/ozvyx-game/API.md). Это браузерный Canvas 2D адаптер с синхронными callbacks OzvyxScript.

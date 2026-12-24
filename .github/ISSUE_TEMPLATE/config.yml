@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentation and language guides
+    url: https://mixailneai.github.io/OzvyxScript/
+    about: Check the published documentation before opening a usage question.
+  - name: Security policy
+    url: https://github.com/mixailneAI/OzvyxScript/security/policy
+    about: Read the private vulnerability reporting instructions. Do not post exploit details publicly.

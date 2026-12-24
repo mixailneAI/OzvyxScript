@@ -2,13 +2,16 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://mixailneai.github.io/OzvyxScript/</loc></url>
   <url><loc>https://mixailneai.github.io/OzvyxScript/architecture/ADR-0001-0012-RU.html</loc></url>
+  <url><loc>https://mixailneai.github.io/OzvyxScript/architecture/ADR-0013-HOST-EXTENSION-API-1.1.0.html</loc></url>
   <url><loc>https://mixailneai.github.io/OzvyxScript/architecture/COMPATIBILITY-STRATEGY-1.0.0-RU.html</loc></url>
   <url><loc>https://mixailneai.github.io/OzvyxScript/architecture/REGRESSION-BASELINE-1.0.0-RU.html</loc></url>
   <url><loc>https://mixailneai.github.io/OzvyxScript/architecture/RELEASE-DECISIONS-1.0.0-EN.html</loc></url>
   <url><loc>https://mixailneai.github.io/OzvyxScript/architecture/RELEASE-DECISIONS-1.0.0.html</loc></url>
+  <url><loc>https://mixailneai.github.io/OzvyxScript/architecture/RELEASE-DECISIONS-1.1.0.html</loc></url>
   <url><loc>https://mixailneai.github.io/OzvyxScript/architecture/audit/SOURCE-EVIDENCE-INDEX.html</loc></url>
   <url><loc>https://mixailneai.github.io/OzvyxScript/BREAKING-CHANGES.html</loc></url>
   <url><loc>https://mixailneai.github.io/OzvyxScript/CHANGELOG.html</loc></url>
+  <url><loc>https://mixailneai.github.io/OzvyxScript/CODE_OF_CONDUCT.html</loc></url>
   <url><loc>https://mixailneai.github.io/OzvyxScript/CONTRIBUTING.html</loc></url>
   <url><loc>https://mixailneai.github.io/OzvyxScript/English-Docs/01-overview.html</loc></url>
   <url><loc>https://mixailneai.github.io/OzvyxScript/English-Docs/02-installation.html</loc></url>
@@ -24,6 +27,7 @@
   <url><loc>https://mixailneai.github.io/OzvyxScript/English-Docs/12-faq.html</loc></url>
   <url><loc>https://mixailneai.github.io/OzvyxScript/English-Docs/13-changelog.html</loc></url>
   <url><loc>https://mixailneai.github.io/OzvyxScript/English-Docs/14-migration.html</loc></url>
+  <url><loc>https://mixailneai.github.io/OzvyxScript/GOVERNANCE.html</loc></url>
   <url><loc>https://mixailneai.github.io/OzvyxScript/README.html</loc></url>
   <url><loc>https://mixailneai.github.io/OzvyxScript/RELEASE-MANIFEST.html</loc></url>
   <url><loc>https://mixailneai.github.io/OzvyxScript/Russian-Docs/01-overview.html</loc></url>
@@ -43,5 +47,8 @@
   <url><loc>https://mixailneai.github.io/OzvyxScript/SECURITY.html</loc></url>
   <url><loc>https://mixailneai.github.io/OzvyxScript/spec/OzvyxScript-Language-Specification-1.0.0-EN.html</loc></url>
   <url><loc>https://mixailneai.github.io/OzvyxScript/spec/OzvyxScript-Language-Specification-1.0.0-RU.html</loc></url>
+  <url><loc>https://mixailneai.github.io/OzvyxScript/spec/OzvyxScript-Language-Specification-1.1.0-EN.html</loc></url>
+  <url><loc>https://mixailneai.github.io/OzvyxScript/spec/OzvyxScript-Language-Specification-1.1.0-RU.html</loc></url>
   <url><loc>https://mixailneai.github.io/OzvyxScript/spec/README.html</loc></url>
+  <url><loc>https://mixailneai.github.io/OzvyxScript/SUPPORT.html</loc></url>
 </urlset>

@@ -123,3 +123,17 @@ Use version control to restore both source files and package metadata to the las
 ## Related documentation
 
 [Syntax reference](07-syntax-reference.md) · [Errors and diagnostics](09-errors.md) · [Changelog](13-changelog.md)
+
+## Migrating from 1.0.0 to the 1.1.0 candidate
+
+Existing source programs are intended to remain valid. Review these runtime limits before adoption:
+
+- `Interpreter.maxCallDepth` defaults to 256.
+- `Interpreter.maxRangeItems` defaults to 1,000,000.
+- `input(prompt)` keeps trimming trailing whitespace; use `input(prompt, true)` to retain it.
+- `io.read_lines(path)` keeps the historical final-empty-line shape; use `io.read_lines(path, true)` to remove the terminal empty item.
+- `int(value)` and `float(value)` retain prefix parsing; pass `true` as the second argument for strict whole-string validation.
+- CLI program arguments are available only after `--` through `env.args` / `env.arg()`.
+- Host extension registration is additive and intended for trusted code.
+
+The 1.1.0 normative delta is in [`spec/OzvyxScript-Language-Specification-1.1.0-EN.md`](../spec/OzvyxScript-Language-Specification-1.1.0-EN.md).

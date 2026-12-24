@@ -7,10 +7,18 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const requiredFiles = [
   'README.md', 'CHANGELOG.md', 'RELEASE-MANIFEST.md', 'BREAKING-CHANGES.md', 'LICENSE', '.nojekyll', 'index.html', '404.html', 'package.json',
   'package-lock.json', 'dist/cli.js', 'compiler/index.mjs', 'SECURITY.md',
-  'CONTRIBUTING.md', 'SECURITY.md', 'site/assets/styles.css', 'site/assets/app.js', 'site/assets/brand.svg', 'site/assets/search-index.json',
+  'CONTRIBUTING.md', 'CODE_OF_CONDUCT.md', 'GOVERNANCE.md', 'SUPPORT.md', 'site/assets/styles.css', 'site/assets/app.js', 'site/assets/brand.svg', 'site/assets/search-index.json',
   'requirements-site.txt', 'scripts/build-site.py', 'spec/OzvyxScript-Language-Specification-1.0.0-RU.md',
   'spec/OzvyxScript-Language-Specification-1.0.0-EN.md',
-  'architecture/RELEASE-DECISIONS-1.0.0.md', 'architecture/RELEASE-DECISIONS-1.0.0-EN.md'
+  'spec/OzvyxScript-Language-Specification-1.1.0-RU.md', 'spec/OzvyxScript-Language-Specification-1.1.0-EN.md',
+  'architecture/RELEASE-DECISIONS-1.0.0.md', 'architecture/RELEASE-DECISIONS-1.0.0-EN.md',
+  'architecture/RELEASE-DECISIONS-1.1.0.md', 'architecture/ADR-0013-HOST-EXTENSION-API-1.1.0.md',
+  'libraries/ozvyx-game/README.md', 'libraries/ozvyx-game/API.md',
+  'libraries/ozvyx-game/runtime/host.mjs', 'libraries/ozvyx-game/renderer/canvas-renderer.mjs',
+  'libraries/ozvyx-game/input/input-system.mjs', 'libraries/ozvyx-game/assets/asset-manager.mjs',
+  'examples/games/breakout/index.html', 'examples/games/breakout/main.js', 'examples/games/breakout/main.ozvx',
+  'editors/vscode/package.json', 'editors/vscode/language-configuration.json',
+  'editors/vscode/syntaxes/ozvyx.tmLanguage.json', 'editors/vscode/snippets/ozvyx.json',
 ];
 const documentSlugs = [
   'overview', 'installation', 'quickstart', 'practices', 'language', 'cli',
@@ -33,7 +41,7 @@ if (missing.length > 0) {
 // Every published Markdown guide has a pre-rendered sibling HTML page. The
 // Markdown source remains available for direct download from the website.
 const renderedMarkdownRoots = ['Russian-Docs', 'English-Docs', 'spec', 'architecture'];
-for (const source of ['README.md', 'CHANGELOG.md', 'BREAKING-CHANGES.md', 'RELEASE-MANIFEST.md', 'SECURITY.md', 'CONTRIBUTING.md']) {
+for (const source of ['README.md', 'CHANGELOG.md', 'BREAKING-CHANGES.md', 'RELEASE-MANIFEST.md', 'SECURITY.md', 'CONTRIBUTING.md', 'CODE_OF_CONDUCT.md', 'GOVERNANCE.md', 'SUPPORT.md']) {
   if (!fs.existsSync(path.join(root, source.replace(/\.md$/, '.html')))) missing.push(`${source.replace(/\.md$/, '.html')} (rendered project document)`);
 }
 for (const directory of renderedMarkdownRoots) {
@@ -62,7 +70,7 @@ function collect(directory) {
     else if (/\.(?:mjs|js)$/.test(entry.name)) sourceFiles.push(fullPath);
   }
 }
-for (const directory of ['compiler', 'dist', 'scripts', 'tests', 'site/assets']) collect(path.join(root, directory));
+for (const directory of ['compiler', 'dist', 'scripts', 'tests', 'site/assets', 'libraries', 'examples', 'editors']) collect(path.join(root, directory));
 for (const file of sourceFiles) {
   const result = spawnSync(process.execPath, ['--check', file], { cwd: root, encoding: 'utf8' });
   if (result.status !== 0) {
@@ -85,6 +93,14 @@ if (pkg.bin?.ozvyx !== './dist/cli.js') {
 if (pkg.name !== 'ozvyxscript' || pkg.type !== 'module' || !pkg.description || pkg.engines?.node !== '>=20') {
   console.error('Package identity, ESM mode, description, or Node.js engine metadata is invalid.');
   process.exit(1);
+}
+if (pkg.version !== '1.1.0' || pkg.exports?.['./ozvyx-game'] !== './libraries/ozvyx-game/runtime/host.mjs') {
+  console.error('The 1.1.0 candidate version or OzvyxGame package subpath export is missing.');
+  process.exit(1);
+}
+for (const jsonFile of ['editors/vscode/package.json', 'editors/vscode/language-configuration.json', 'editors/vscode/syntaxes/ozvyx.tmLanguage.json', 'editors/vscode/snippets/ozvyx.json']) {
+  try { JSON.parse(fs.readFileSync(path.join(root, jsonFile), 'utf8')); }
+  catch (error) { console.error(`Invalid JSON in ${jsonFile}: ${error.message}`); process.exit(1); }
 }
 
 // Validate relative Markdown and GitHub Pages links so documentation cannot
@@ -168,7 +184,7 @@ if (brokenLinks.length > 0) {
 }
 // Verify the generated static reader too: rendered document links, raw Markdown
 // download links, stylesheets, scripts, and in-page anchors must all exist.
-const htmlFiles = [path.join(root, 'index.html')];
+const htmlFiles = [path.join(root, 'index.html'), path.join(root, 'examples/games/breakout/index.html')];
 for (const directory of renderedMarkdownRoots) {
   const walk = (current) => {
     for (const entry of fs.readdirSync(current, { withFileTypes: true })) {

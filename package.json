@@ -1,11 +1,12 @@
 {
   "name": "ozvyxscript",
-  "version": "1.0.0",
-  "description": "A readable, embeddable scripting language for automation and data processing.",
+  "version": "1.1.0",
+  "description": "A readable, embeddable programming language with a browser Canvas 2D game host extension.",
   "type": "module",
   "main": "./compiler/index.mjs",
   "exports": {
-    ".": "./compiler/index.mjs"
+    ".": "./compiler/index.mjs",
+    "./ozvyx-game": "./libraries/ozvyx-game/runtime/host.mjs"
   },
   "bin": {
     "ozvyx": "./dist/cli.js"
@@ -14,6 +15,8 @@
     "compiler/",
     "dist/",
     "examples/",
+    "libraries/",
+    "editors/",
     "English-Docs/",
     "Russian-Docs/",
     "spec/",
@@ -31,7 +34,10 @@
     "robots.txt",
     "sitemap.xml",
     "requirements-site.txt",
-    "scripts/build-site.py"
+    "scripts/build-site.py",
+    "CODE_OF_CONDUCT.md",
+    "GOVERNANCE.md",
+    "SUPPORT.md"
   ],
   "scripts": {
     "check": "node scripts/check-project.mjs",
@@ -39,11 +45,12 @@
     "test:cases": "node tests/run-tests.mjs",
     "test:interpreter": "node tests/interpreter.test.mjs",
     "test:examples": "node tests/run-examples.mjs",
-    "test": "npm run check && npm run test:cases && npm run test:interpreter && npm run test:release && npm run test:examples",
+    "test": "npm run check && npm run test:cases && npm run test:interpreter && npm run test:release && npm run test:features && npm run test:examples",
     "prepublishOnly": "npm test",
     "test:release": "node tests/release-regression.test.mjs",
     "site:build": "python scripts/build-site.py",
-    "site:check": "python scripts/build-site.py --check"
+    "site:check": "python scripts/build-site.py --check",
+    "test:features": "node tests/v1.1.0-regression.test.mjs"
   },
   "keywords": [
     "ozvyxscript",

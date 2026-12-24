@@ -205,6 +205,40 @@
     searchResults.hidden = false;
   };
 
+  // Copy the repository setup command without adding a third-party dependency.
+  document.querySelectorAll('[data-copy]').forEach((button) => {
+    button.addEventListener('click', async () => {
+      const value = button.dataset.copy || '';
+      const original = button.dataset.originalLabel || button.textContent;
+      button.dataset.originalLabel = original;
+      let copied = false;
+      try {
+        if (navigator.clipboard?.writeText) {
+          await navigator.clipboard.writeText(value);
+          copied = true;
+        }
+      } catch {
+        copied = false;
+      }
+      if (!copied) {
+        const field = document.createElement('textarea');
+        field.value = value;
+        field.setAttribute('readonly', '');
+        field.style.position = 'fixed';
+        field.style.opacity = '0';
+        document.body.append(field);
+        field.select();
+        try { copied = document.execCommand('copy'); } catch { copied = false; }
+        field.remove();
+      }
+      button.textContent = copied
+        ? (currentLang === 'ru' ? '✓ Команды скопированы' : '✓ Commands copied')
+        : (currentLang === 'ru' ? 'Не удалось скопировать' : 'Copy unavailable');
+      button.setAttribute('aria-live', 'polite');
+      window.setTimeout(() => { button.textContent = original; }, 1800);
+    });
+  });
+
   if (searchInput && searchResults) {
     searchInput.addEventListener('input', () => {
       window.clearTimeout(searchTimer);

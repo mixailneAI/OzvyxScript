@@ -335,3 +335,21 @@ The quickstart is complete when Node.js and the repository checks work, the CLI 
 ## Related documentation
 
 [Language overview](01-overview.md) · [Language and syntax](05-language.md) · [Syntax reference](07-syntax-reference.md)
+
+## Passing command-line arguments
+
+In 1.1.0, use `--` to separate interpreter arguments from program arguments:
+
+```bash
+ozvyx run app.ozvx -- source.json result.json
+```
+
+```ozvx
+import env
+print(env.args)
+print(env.arg(0, "source.json"))
+```
+
+## Running the Breakout game sample
+
+The browser-only sample is in `examples/games/breakout/`. Follow its [run instructions](../examples/games/breakout/README.md).
