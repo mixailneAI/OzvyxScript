@@ -1,0 +1,79 @@
+<!doctype html><html lang="ru" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#080d17"><meta name="description" content="Подключение Canvas 2D host, минимальный игровой скрипт и запуск Snake в браузере."><title>Быстрое подключение — OzvyxGame</title><link rel="icon" href="../assets/brand.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/styles.css"></head><body data-site-root="../" data-lang="ru" data-page-id="ozvyx-game/quickstart"><div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div><header class="topbar"><a class="brand" href="../index.html" aria-label="OzvyxScript home"><span class="brand-mark" aria-hidden="true">O<span>.</span></span><span class="brand-word">Ozvyx<span>Script</span></span></a><div class="topbar-center"><span class="topbar-context">OzvyxGame · Быстрое подключение</span></div><div class="topbar-actions"><a class="top-link" href="../ozvyx-game/index.html">OzvyxGame</a><a class="top-link" href="../examples/games/snake/index.html">Snake</a><div class="lang-switch-group" role="group" aria-label="Language"><a class="top-link language-switch is-active" data-language="ru" href="quickstart.html" lang="ru" aria-current="true">RU</a><a class="top-link language-switch" data-language="en" href="quickstart.en.html" lang="en">EN</a></div><button class="icon-button" id="theme-toggle" type="button" aria-label="Toggle theme" title="Toggle theme">◐</button></div></header><main class="game-doc-shell"><nav class="game-doc-nav"><strong>OzvyxGame</strong><a href="quickstart.html" aria-current="page">Быстрое подключение</a><a href="snake-walkthrough.html">Разбор Snake</a><a href="api-reference.html">Справочник API</a><a href="index.html">Обзор модуля</a><a href="../examples/games/snake/index.html">Snake demo →</a></nav><article id="article" class="game-doc-article"><h1>Быстрое подключение</h1><h1>OzvyxGame — быстрое подключение</h1>
+<h2>Назначение и границы</h2>
+<p>OzvyxGame — host-расширение OzvyxScript для HTML5 Canvas 2D. Интерпретатор выполняет игровую логику из <code>.ozvx</code>, а JavaScript-адаптер отвечает за Canvas, события ввода, загрузку изображений и цикл кадров. Расширение не добавляет Canvas API в синтаксис языка и не является частью Node.js CLI.</p>
+<p>Вызовы host-функций синхронны. Обработчики должны завершаться быстро: длительный цикл или тяжёлое вычисление блокирует основной поток браузера и может привести к пропуску кадров.</p>
+<h2>Требования</h2>
+<ul>
+<li>Современный браузер с ES modules, Canvas 2D, <code>requestAnimationFrame</code>, клавиатурными и pointer-событиями.</li>
+<li>Запуск по HTTP или HTTPS. <code>file://</code> не подходит: браузер должен загрузить <code>.ozvx</code> через <code>fetch()</code>.</li>
+<li>Экземпляр <code>Interpreter</code> из OzvyxScript 1.1.0 и DOM-узел для монтирования canvas.</li>
+<li>Для звукового сигнала — Web Audio API; браузер может разрешить звук только после действия пользователя.</li>
+</ul>
+<h2>Структура интеграции</h2>
+<p><code>OzvyxGameHost.install(interpreter)</code> регистрирует зарезервированный модуль <code>game</code>. Поэтому устанавливайте host до <code>interpreter.run()</code>. Модуль использует стандартное tagged-представление <code>Map</code> интерпретатора; вручную собирать <code>game</code> из обычного JavaScript-объекта не нужно.</p>
+<pre><code class="language-js">import { Interpreter } from &quot;ozvyxscript&quot;;
+import { OzvyxGameHost } from &quot;ozvyxscript/ozvyx-game&quot;;
+
+const mount = document.querySelector(&quot;#game&quot;);
+const interpreter = new Interpreter({ file: &quot;game.ozvx&quot; });
+const host = new OzvyxGameHost({
+  mount,
+  eventTarget: document,
+  onError(error) {
+    console.error(error?.format?.() ?? error);
+  }
+});
+
+host.install(interpreter);
+const response = await fetch(&quot;./game.ozvx&quot;);
+if (!response.ok) throw new Error(`Game source: HTTP ${response.status}`);
+interpreter.run(await response.text());
+
+window.addEventListener(&quot;pagehide&quot;, () =&gt; host.dispose(), { once: true });
+</code></pre>
+<p><code>game.create()</code> создаёт Canvas внутри <code>mount</code>. Переданный <code>eventTarget</code> получает события <code>keydown</code> и <code>keyup</code>; по умолчанию host использует <code>document</code>. События указателя привязываются непосредственно к Canvas.</p>
+<h2>Минимальный скрипт</h2>
+<p>Сохраните следующий текст как <code>game.ozvx</code>:</p>
+<pre><code class="language-ozvx">import game
+
+fn update(delta) {
+  // delta задан в секундах.
+}
+
+fn draw() {
+  game.clear(&quot;#101827&quot;)
+  game.text(&quot;Hello from OzvyxGame&quot;, 20, 42, 22, &quot;#e2e8f0&quot;)
+}
+
+game.create(&quot;OzvyxGame demo&quot;, 640, 360)
+game.on_update(update)
+game.on_draw(draw)
+game.start()
+</code></pre>
+<p>В <code>main.js</code> должны находиться только интеграция браузера: создание <code>Interpreter</code>, установка <code>OzvyxGameHost</code>, загрузка исходника <code>.ozvx</code>, отображение ошибок и адаптация ввода. Правила игры, состояние и отрисовка остаются в <code>.ozvx</code>.</p>
+<h2>Запуск демонстрации Snake</h2>
+<p>Из корня репозитория запустите:</p>
+<pre><code class="language-bash">cd website
+python3 -m http.server 8000
+</code></pre>
+<p>Откройте <code>http://127.0.0.1:8000/examples/games/snake/</code>. На клавиатуре используются стрелки или WASD; Enter/Space запускают и перезапускают игру. На сенсорном экране доступны D-pad и свайп по игровому полю.</p>
+<h2>Browser runtime демонстрации</h2>
+<p>Статический сайт поставляет отдельный браузерный runtime в <code>website/runtime/</code>. Он содержит парсер и интерпретатор, необходимые host-модули и ограниченный набор встроенных возможностей для Snake. В нём доступны базовые функции и модуль <code>math</code>; Node-only модули файловой системы, окружения и путей не предоставляются. Это не замена полному Node.js runtime и не меняет <code>compiler/</code> или <code>dist/</code> в корне.</p>
+<h2>Жизненный цикл</h2>
+<ol>
+<li>Создать <code>Interpreter</code>.</li>
+<li>Создать host и вызвать <code>host.install(interpreter)</code>.</li>
+<li>Загрузить и выполнить <code>.ozvx</code>.</li>
+<li>Скрипт вызывает <code>game.create</code>, регистрирует callbacks/scenes и вызывает <code>game.start</code>.</li>
+<li>При размонтировании страницы вызвать <code>host.dispose()</code>.</li>
+</ol>
+<p><code>dispose()</code> останавливает цикл кадров, удаляет обработчики клавиатуры и указателя, очищает cache изображений, закрывает Web Audio context и освобождает ссылки на callbacks.</p>
+<h2>Ограничения</h2>
+<ul>
+<li>Callbacks — именованные функции OzvyxScript; функции вызываются синхронно.</li>
+<li>Асинхронный синтаксис, физический движок, sprite/tilemap framework и аудиофайловый проигрыватель не входят в API.</li>
+<li><code>game.intersects</code> — только AABB-проверка; физику, движение и обработку столкновений реализует игровой скрипт.</li>
+<li>Загрузка изображения асинхронна; готовность проверяется через поле <code>loaded</code> у handle. Callback готовности не предусмотрен.</li>
+<li>Host предоставляет доверенные JavaScript-возможности и не является песочницей для недоверенного кода.</li>
+</ul>
+</article></main><div class="game-doc-footer"><a href="https://github.com/mixailneAI/OzvyxScript/blob/main/libraries/ozvyx-game/QUICKSTART.ru.md">Открыть Markdown-исходник</a> <a href="../examples/games/snake/index.html">Открыть демо Snake →</a></div><script defer src="../assets/app.js"></script></body></html>

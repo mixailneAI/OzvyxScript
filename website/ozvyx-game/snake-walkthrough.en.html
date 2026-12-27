@@ -1,0 +1,65 @@
+<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#080d17"><meta name="description" content="Scenes, update/draw, grid, input, collisions and timing in the Snake demo."><title>Snake walkthrough — OzvyxGame</title><link rel="icon" href="../assets/brand.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/styles.css"></head><body data-site-root="../" data-lang="en" data-page-id="ozvyx-game/snake-walkthrough"><div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div><header class="topbar"><a class="brand" href="../index.html" aria-label="OzvyxScript home"><span class="brand-mark" aria-hidden="true">O<span>.</span></span><span class="brand-word">Ozvyx<span>Script</span></span></a><div class="topbar-center"><span class="topbar-context">OzvyxGame · Snake walkthrough</span></div><div class="topbar-actions"><a class="top-link" href="../ozvyx-game/index.en.html">OzvyxGame</a><a class="top-link" href="../examples/games/snake/index.en.html">Snake</a><div class="lang-switch-group" role="group" aria-label="Language"><a class="top-link language-switch" data-language="ru" href="snake-walkthrough.html" lang="ru">RU</a><a class="top-link language-switch is-active" data-language="en" href="snake-walkthrough.en.html" lang="en" aria-current="true">EN</a></div><button class="icon-button" id="theme-toggle" type="button" aria-label="Toggle theme" title="Toggle theme">◐</button></div></header><main class="game-doc-shell"><nav class="game-doc-nav"><strong>OzvyxGame</strong><a href="quickstart.en.html">Quickstart</a><a href="snake-walkthrough.en.html" aria-current="page">Snake walkthrough</a><a href="api-reference.en.html">API reference</a><a href="index.en.html">Module overview</a><a href="../examples/games/snake/index.en.html">Snake demo →</a></nav><article id="article" class="game-doc-article"><h1>Snake walkthrough</h1><h1>Snake walkthrough in OzvyxScript</h1>
+<h2>Purpose of the example</h2>
+<p>Snake demonstrates separation of responsibilities: <code>main.ozvx</code> owns state, rules, scenes, input and drawing, while <code>main.js</code> only starts the browser runtime and connects it to the DOM. There is no separate game engine or JavaScript implementation of the game rules.</p>
+<p>Source file: <code>website/examples/games/snake/main.ozvx</code>.</p>
+<h2>Playfield dimensions</h2>
+<p>The opening declarations define the board:</p>
+<pre><code class="language-ozvx">let W = 20
+let H = 15
+let CELL = 24
+let screen_w = W * CELL
+let screen_h = H * CELL + 40
+</code></pre>
+<p>The grid has 20 × 15 cells. Each cell is 24 logical pixels; a 40-pixel header strip is reserved for the score. The Canvas size is 480 × 400.</p>
+<h2>Game state</h2>
+<ul>
+<li><code>snake</code> is a list of segments; each segment is a Map with <code>x</code> and <code>y</code> coordinates.</li>
+<li><code>dir_x</code>, <code>dir_y</code> hold the direction used for the current step.</li>
+<li><code>next_dx</code>, <code>next_dy</code> hold the last valid direction selected by the player.</li>
+<li><code>food_x</code>, <code>food_y</code> store the food cell.</li>
+<li><code>score</code> increases by 10 when food is eaten.</li>
+<li><code>alive</code> indicates whether the run is active.</li>
+<li><code>tick</code> accumulates time since the previous movement.</li>
+<li><code>speed</code> is the snake movement rate in cells per second.</li>
+</ul>
+<p><code>reset()</code> creates a three-segment snake and restores the direction, score, speed and timer. <code>place_food()</code> selects a random cell with <code>math.random()</code> and <code>math.floor()</code>, retrying when the selected cell is occupied by the snake.</p>
+<h2>The menu and play scenes</h2>
+<p>The menu and game scene are registered independently:</p>
+<pre><code class="language-ozvx">game.add_scene(&quot;menu&quot;, menu_update, menu_draw)
+game.add_scene(&quot;play&quot;, play_update, play_draw)
+game.switch_scene(&quot;menu&quot;)
+</code></pre>
+<p><code>menu_update</code> does not currently change state. <code>menu_draw</code> clears the background and shows the game title, controls and start prompt. <code>play_update</code> advances the game state; <code>play_draw</code> renders the score, grid boundary, snake segments and food.</p>
+<p>Switching scenes does not create another interpreter. State remains in the <code>.ozvx</code> global environment, so values prepared by <code>reset()</code> are still available after switching to <code>play</code>.</p>
+<h2>Update: input, tick and speed</h2>
+<p><code>play_update(delta)</code> is called once per host frame. <code>delta</code> is the frame duration in seconds; the host clamps it to at most 0.1. Snake uses a time accumulator:</p>
+<pre><code class="language-ozvx">tick = tick + delta
+if tick &lt; (1 / speed) {
+  return
+}
+tick = 0
+</code></pre>
+<p><code>speed</code> sets the movement frequency in cells per second. It starts at 8 and increases after food, up to 16. The rate is therefore not directly tied to whether the display runs at 30, 60 or 120 FPS. This teaching implementation performs at most one movement step per update call; it does not process a backlog of catch-up steps after a long pause.</p>
+<p>Input is read before movement. The opposite direction is rejected by comparing the requested direction with <code>dir_x</code> / <code>dir_y</code>, preventing the snake from turning directly into itself.</p>
+<h2>Collision and growth</h2>
+<p>The next head position is calculated from the current head and direction. If either coordinate falls outside <code>[0, W)</code> or <code>[0, H)</code>, <code>alive</code> becomes false. The script determines whether the move will eat food before checking the body. When the snake does not grow, the last segment is excluded: the tail leaves that cell during the same step, so the head may move into it. When food is eaten, the tail stays in place and every segment is checked.</p>
+<p>After a successful check, a new list is built with the new head first and the previous segments after it. When the head reaches the food, the score increases by 10, speed increases and new food is placed. Otherwise the final segment is removed with <code>snake.pop()</code>, keeping the length unchanged.</p>
+<p>This is an exact grid-cell coordinate check, not AABB or a physics simulation. The script intentionally operates in grid space.</p>
+<h2>Drawing and GAME OVER</h2>
+<p><code>play_draw()</code> runs each frame after <code>play_update()</code>. It clears the background, draws the score and separator, then draws the snake segments, food and — when <code>alive == false</code> — a <code>GAME OVER</code> message with a restart prompt.</p>
+<p><code>game.rect()</code> and <code>game.text()</code> use logical Canvas coordinates. The renderer handles backing-store scaling for HiDPI displays.</p>
+<h2>Input and restart</h2>
+<p><code>game.key_down(key)</code> polls whether a key is held during <code>play_update()</code>. This is useful for directions that should remain active while a key is pressed.</p>
+<p><code>game.on_key_down(on_key)</code> separately registers a key-press callback. <code>on_key(key)</code> applies direction changes immediately, so even a short D-pad tap or swipe updates <code>next_dx</code> / <code>next_dy</code> without waiting for another frame. Enter and Space call <code>reset()</code>, place new food and switch to <code>play</code>; Escape returns to <code>menu</code>.</p>
+<p>The browser page adds a D-pad and swipe input. <code>main.js</code> converts those gestures into synthetic <code>KeyboardEvent</code> objects and dispatches them to <code>document</code>, the event target used by <code>InputSystem</code>. A swipe emits a <code>keydown</code> / <code>keyup</code> pair: the callback receives the direction immediately, without leaving the key pressed. Touch controls therefore use the same input path as a physical keyboard.</p>
+<h2>Lifecycle</h2>
+<ol>
+<li><code>main.js</code> creates the <code>Interpreter</code> and <code>OzvyxGameHost</code>.</li>
+<li><code>host.install(interpreter)</code> registers the <code>game</code> module.</li>
+<li>The browser loads <code>main.ozvx</code>; <code>interpreter.run(source)</code> evaluates declarations, creates the Canvas and registers callbacks.</li>
+<li><code>game.start()</code> starts <code>requestAnimationFrame</code>.</li>
+<li>When the page is left, <code>host.dispose()</code> stops the loop and removes listeners.</li>
+</ol>
+<h2>Example limitations</h2>
+<p>Snake does not include a persistent high score, levels, obstacles, pause, sound, automatic grid scaling or a complex collision model. <code>delta</code> drives the movement interval, but the update intentionally performs only one movement step per call. These choices keep the example small and focus attention on the host API structure.</p>
+</article></main><div class="game-doc-footer"><a href="https://github.com/mixailneAI/OzvyxScript/blob/main/libraries/ozvyx-game/SNAKE-WALKTHROUGH.en.md">Markdown source</a> <a href="../examples/games/snake/index.en.html">Open the Snake demo →</a></div><script defer src="../assets/app.js"></script></body></html>

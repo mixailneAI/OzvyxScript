@@ -1,0 +1,65 @@
+<!doctype html><html lang="ru" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#080d17"><meta name="description" content="Сцены, update/draw, сетка, ввод, коллизии и временной шаг демонстрации Snake."><title>Разбор Snake — OzvyxGame</title><link rel="icon" href="../assets/brand.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/styles.css"></head><body data-site-root="../" data-lang="ru" data-page-id="ozvyx-game/snake-walkthrough"><div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div><header class="topbar"><a class="brand" href="../index.html" aria-label="OzvyxScript home"><span class="brand-mark" aria-hidden="true">O<span>.</span></span><span class="brand-word">Ozvyx<span>Script</span></span></a><div class="topbar-center"><span class="topbar-context">OzvyxGame · Разбор Snake</span></div><div class="topbar-actions"><a class="top-link" href="../ozvyx-game/index.html">OzvyxGame</a><a class="top-link" href="../examples/games/snake/index.html">Snake</a><div class="lang-switch-group" role="group" aria-label="Language"><a class="top-link language-switch is-active" data-language="ru" href="snake-walkthrough.html" lang="ru" aria-current="true">RU</a><a class="top-link language-switch" data-language="en" href="snake-walkthrough.en.html" lang="en">EN</a></div><button class="icon-button" id="theme-toggle" type="button" aria-label="Toggle theme" title="Toggle theme">◐</button></div></header><main class="game-doc-shell"><nav class="game-doc-nav"><strong>OzvyxGame</strong><a href="quickstart.html">Быстрое подключение</a><a href="snake-walkthrough.html" aria-current="page">Разбор Snake</a><a href="api-reference.html">Справочник API</a><a href="index.html">Обзор модуля</a><a href="../examples/games/snake/index.html">Snake demo →</a></nav><article id="article" class="game-doc-article"><h1>Разбор Snake</h1><h1>Разбор Snake на OzvyxScript</h1>
+<h2>Цель примера</h2>
+<p>Snake показывает разделение ответственности: <code>main.ozvx</code> хранит состояние, правила, сцены, ввод и отрисовку, а <code>main.js</code> только поднимает браузерный runtime и соединяет его с DOM. В демо нет отдельного игрового движка или JavaScript-реализации правил.</p>
+<p>Исходный файл: <code>website/examples/games/snake/main.ozvx</code>.</p>
+<h2>Размер игрового поля</h2>
+<p>В начале файла задаются параметры:</p>
+<pre><code class="language-ozvx">let W = 20
+let H = 15
+let CELL = 24
+let screen_w = W * CELL
+let screen_h = H * CELL + 40
+</code></pre>
+<p>Поле содержит 20 × 15 клеток. Размер клетки — 24 логических пикселя; верхняя полоса высотой 40 пикселей зарезервирована под счёт. Canvas имеет размер 480 × 400.</p>
+<h2>Состояние игры</h2>
+<ul>
+<li><code>snake</code> — список сегментов; каждый сегмент — Map с координатами <code>x</code> и <code>y</code>.</li>
+<li><code>dir_x</code>, <code>dir_y</code> — направление текущего шага.</li>
+<li><code>next_dx</code>, <code>next_dy</code> — последнее допустимое направление, выбранное игроком.</li>
+<li><code>food_x</code>, <code>food_y</code> — координаты еды.</li>
+<li><code>score</code> — счёт, увеличивается на 10 за еду.</li>
+<li><code>alive</code> — флаг активной игры.</li>
+<li><code>tick</code> — накопленное время с предыдущего перемещения.</li>
+<li><code>speed</code> — число шагов змейки в секунду.</li>
+</ul>
+<p><code>reset()</code> создаёт змейку из трёх сегментов и возвращает направление, счёт, скорость и таймер к начальным значениям. <code>place_food()</code> выбирает случайную клетку через <code>math.random()</code> и <code>math.floor()</code>, повторяя выбор, если клетка занята змейкой.</p>
+<h2>Сцены menu и play</h2>
+<p>Меню и игровая сцена регистрируются отдельно:</p>
+<pre><code class="language-ozvx">game.add_scene(&quot;menu&quot;, menu_update, menu_draw)
+game.add_scene(&quot;play&quot;, play_update, play_draw)
+game.switch_scene(&quot;menu&quot;)
+</code></pre>
+<p><code>menu_update</code> пока не изменяет состояние. <code>menu_draw</code> очищает фон и показывает название игры, подсказку по управлению и команду запуска. <code>play_update</code> обновляет игровое состояние, а <code>play_draw</code> отрисовывает счёт, границы, сегменты змейки и еду.</p>
+<p>Смена сцены не создаёт новый интерпретатор. Состояние остаётся в глобальной области <code>.ozvx</code>, поэтому при переключении в <code>play</code> уже доступны значения, подготовленные <code>reset()</code>.</p>
+<h2>Обновление: ввод, tick и speed</h2>
+<p><code>play_update(delta)</code> вызывается host один раз на кадр. <code>delta</code> — длительность кадра в секундах; host ограничивает её сверху значением 0.1. Snake использует аккумулятор времени:</p>
+<pre><code class="language-ozvx">tick = tick + delta
+if tick &lt; (1 / speed) {
+  return
+}
+tick = 0
+</code></pre>
+<p><code>speed</code> задаёт частоту перемещения в клетках в секунду. В начале она равна 8; после еды увеличивается, но ограничена сверху значением 16. Поэтому скорость не зависит напрямую от того, работает экран на 30, 60 или 120 FPS. В этой учебной реализации за один вызов update выполняется не более одного шага; крупные задержки не компенсируются серией догоняющих шагов.</p>
+<p>До перемещения считываются клавиши. Противоположное направление отклоняется сравнением с текущими <code>dir_x</code> / <code>dir_y</code>, чтобы змейка не могла мгновенно развернуться в себя.</p>
+<h2>Коллизии и рост</h2>
+<p>Новая позиция головы вычисляется из текущих координат и направления. Если координата выходит за диапазон <code>[0, W)</code> или <code>[0, H)</code>, устанавливается <code>alive = false</code>. Перед проверкой определяется, будет ли съедена еда. Если змейка не растёт, последняя клетка исключается из проверки: хвост покидает её в том же шаге, поэтому вход головы в эту клетку допустим. При росте хвост остаётся на месте, и проверяются все сегменты.</p>
+<p>После успешной проверки создаётся новый список: новая голова добавляется первой, старые сегменты копируются следом. Если голова попала на еду, счёт увеличивается на 10, скорость повышается и размещается новая еда. Иначе последний сегмент удаляется через <code>snake.pop()</code>, поэтому длина остаётся прежней.</p>
+<p>Это проверка совпадений целочисленных координат клеток, а не AABB или физическая симуляция. Скрипт намеренно работает в пространстве сетки.</p>
+<h2>Отрисовка и GAME OVER</h2>
+<p><code>play_draw()</code> вызывается каждый кадр после <code>play_update()</code>. Сначала очищается фон, выводится счёт и разделительная линия. Затем рисуются сегменты, еда и, если <code>alive == false</code>, сообщение <code>GAME OVER</code> с подсказкой рестарта.</p>
+<p>Вызовы <code>game.rect()</code> и <code>game.text()</code> используют логические координаты Canvas. Масштабирование backing store для HiDPI выполняется самим renderer.</p>
+<h2>Ввод и перезапуск</h2>
+<p><code>game.key_down(key)</code> опрашивает состояние удерживаемой клавиши внутри <code>play_update()</code>. Это удобно для направлений, которые должны оставаться активными, пока кнопка нажата.</p>
+<p><code>game.on_key_down(on_key)</code> отдельно регистрирует событие нажатия. <code>on_key(key)</code> сразу обрабатывает направление, поэтому даже короткий D-pad tap или swipe успевает изменить <code>next_dx</code> / <code>next_dy</code>, не ожидая следующего кадра. Enter и Space вызывают <code>reset()</code>, размещают новую еду и переключают сцену на <code>play</code>; Escape возвращает в <code>menu</code>.</p>
+<p>Браузерная страница добавляет D-pad и swipe. <code>main.js</code> преобразует эти жесты в синтетические <code>KeyboardEvent</code> и отправляет их в <code>document</code>, на который подписан <code>InputSystem</code>. Для свайпа отправляются парные <code>keydown</code> / <code>keyup</code>: callback принимает направление сразу, а состояние удерживаемой клавиши не остаётся активным. Так сенсорное управление использует тот же путь ввода, что и физическая клавиатура.</p>
+<h2>Жизненный цикл</h2>
+<ol>
+<li><code>main.js</code> создаёт <code>Interpreter</code> и <code>OzvyxGameHost</code>.</li>
+<li><code>host.install(interpreter)</code> регистрирует модуль <code>game</code>.</li>
+<li>Браузер загружает <code>main.ozvx</code>; <code>interpreter.run(source)</code> выполняет объявления, создаёт Canvas и регистрирует callbacks.</li>
+<li><code>game.start()</code> запускает <code>requestAnimationFrame</code>.</li>
+<li>При уходе со страницы <code>host.dispose()</code> останавливает цикл и снимает listeners.</li>
+</ol>
+<h2>Ограничения примера</h2>
+<p>В Snake нет сохранения рекорда, уровней, препятствий, паузы, звуков, автоматического масштабирования сетки или сложной модели столкновений. <code>delta</code> используется для временного шага, но логика намеренно ограничена одним перемещением за вызов update. Эти решения оставляют пример небольшим и позволяют сосредоточиться на структуре host API.</p>
+</article></main><div class="game-doc-footer"><a href="https://github.com/mixailneAI/OzvyxScript/blob/main/libraries/ozvyx-game/SNAKE-WALKTHROUGH.ru.md">Открыть Markdown-исходник</a> <a href="../examples/games/snake/index.html">Открыть демо Snake →</a></div><script defer src="../assets/app.js"></script></body></html>

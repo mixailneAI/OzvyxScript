@@ -1,0 +1,174 @@
+<!doctype html><html lang="ru" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#080d17"><meta name="description" content="Полный перечень OzvyxGame API, порядок callbacks, жизненный цикл и ограничения."><title>Справочник API — OzvyxGame</title><link rel="icon" href="../assets/brand.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/styles.css"></head><body data-site-root="../" data-lang="ru" data-page-id="ozvyx-game/api-reference"><div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div><header class="topbar"><a class="brand" href="../index.html" aria-label="OzvyxScript home"><span class="brand-mark" aria-hidden="true">O<span>.</span></span><span class="brand-word">Ozvyx<span>Script</span></span></a><div class="topbar-center"><span class="topbar-context">OzvyxGame · Справочник API</span></div><div class="topbar-actions"><a class="top-link" href="../ozvyx-game/index.html">OzvyxGame</a><a class="top-link" href="../examples/games/snake/index.html">Snake</a><div class="lang-switch-group" role="group" aria-label="Language"><a class="top-link language-switch is-active" data-language="ru" href="api-reference.html" lang="ru" aria-current="true">RU</a><a class="top-link language-switch" data-language="en" href="api-reference.en.html" lang="en">EN</a></div><button class="icon-button" id="theme-toggle" type="button" aria-label="Toggle theme" title="Toggle theme">◐</button></div></header><main class="game-doc-shell"><nav class="game-doc-nav"><strong>OzvyxGame</strong><a href="quickstart.html">Быстрое подключение</a><a href="snake-walkthrough.html">Разбор Snake</a><a href="api-reference.html" aria-current="page">Справочник API</a><a href="index.html">Обзор модуля</a><a href="../examples/games/snake/index.html">Snake demo →</a></nav><article id="article" class="game-doc-article"><h1>Справочник API</h1><h1>OzvyxGame — справочник API</h1>
+<h2>Подключение модуля</h2>
+<p><code>OzvyxGameHost</code> регистрирует зарезервированный модуль <code>game</code> через <code>Interpreter.registerModule()</code>. Устанавливайте host до выполнения исходного файла:</p>
+<pre><code class="language-js">const interpreter = new Interpreter({ file: &quot;game.ozvx&quot; });
+const host = new OzvyxGameHost({ mount: document.querySelector(&quot;#game&quot;) });
+host.install(interpreter);
+interpreter.run(sourceText);
+</code></pre>
+<p>Все host-функции — синхронные callable-значения с проверкой количества аргументов. Передавайте именованные функции OzvyxScript, а не анонимные функции или произвольные JavaScript-функции.</p>
+<h2>Таблица функций</h2>
+<table>
+<thead>
+<tr>
+  <th>Функция</th>
+  <th>Аргументы</th>
+  <th>Результат и поведение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>game.create(title, width, height)</code></td>
+  <td>Text, Number, Number</td>
+  <td>Создаёт Canvas. Размеры должны быть целыми: ширина от 160 до 4096, высота от 120 до 4096. Устанавливает заголовок документа.</td>
+</tr>
+<tr>
+  <td><code>game.on_update(fn)</code></td>
+  <td>Named function</td>
+  <td>Регистрирует общий update callback; вызывается с <code>delta</code> в секундах.</td>
+</tr>
+<tr>
+  <td><code>game.on_draw(fn)</code></td>
+  <td>Named function</td>
+  <td>Регистрирует общий draw callback.</td>
+</tr>
+<tr>
+  <td><code>game.add_scene(name, update, draw)</code></td>
+  <td>Text, function, function</td>
+  <td>Регистрирует сцену; имя должно быть уникальным. Оба callback должны быть именованными функциями OzvyxScript.</td>
+</tr>
+<tr>
+  <td><code>game.switch_scene(name)</code></td>
+  <td>Text</td>
+  <td>Делает зарегистрированную сцену активной.</td>
+</tr>
+<tr>
+  <td><code>game.on_key_down(fn)</code></td>
+  <td>Named function</td>
+  <td>Вызывает callback с именем клавиши при первом <code>keydown</code>; повтор клавиши не генерирует повторный вызов.</td>
+</tr>
+<tr>
+  <td><code>game.on_key_up(fn)</code></td>
+  <td>Named function</td>
+  <td>Вызывает callback с именем клавиши при <code>keyup</code>.</td>
+</tr>
+<tr>
+  <td><code>game.on_mouse_down(fn)</code></td>
+  <td>Named function</td>
+  <td>Вызывает callback с логическими <code>x</code>, <code>y</code> и номером кнопки.</td>
+</tr>
+<tr>
+  <td><code>game.key_down(key)</code></td>
+  <td>Text</td>
+  <td>Возвращает Boolean: удерживается ли указанная клавиша.</td>
+</tr>
+<tr>
+  <td><code>game.mouse_position()</code></td>
+  <td>—</td>
+  <td>Возвращает Map <code>{x, y}</code> в координатах Canvas.</td>
+</tr>
+<tr>
+  <td><code>game.clear(color)</code></td>
+  <td>Text</td>
+  <td>Устанавливает цвет фона текущего Canvas и очищает его.</td>
+</tr>
+<tr>
+  <td><code>game.rect(x, y, width, height, color)</code></td>
+  <td>Number × 4, Text</td>
+  <td>Рисует заполненный прямоугольник.</td>
+</tr>
+<tr>
+  <td><code>game.circle(x, y, radius, color)</code></td>
+  <td>Number × 3, Text</td>
+  <td>Рисует заполненную окружность.</td>
+</tr>
+<tr>
+  <td><code>game.text(text, x, y, size[, color[, align]])</code></td>
+  <td>Text, Number × 3, optional Text</td>
+  <td>Выводит одну строку. <code>align</code>: <code>left</code>, <code>center</code> или <code>right</code>.</td>
+</tr>
+<tr>
+  <td><code>game.load_image(url)</code></td>
+  <td>Text</td>
+  <td>Возвращает кешируемый handle; загрузка изображения продолжается асинхронно.</td>
+</tr>
+<tr>
+  <td><code>game.draw_image(handle, x, y, width, height)</code></td>
+  <td>Handle, Number × 4</td>
+  <td>Рисует handle, если его поле <code>loaded</code> равно <code>true</code>; иначе ничего не делает.</td>
+</tr>
+<tr>
+  <td><code>game.camera(x, y)</code></td>
+  <td>Number, Number</td>
+  <td>Задаёт глобальное смещение камеры для следующих draw-команд.</td>
+</tr>
+<tr>
+  <td><code>game.intersects(x1, y1, w1, h1, x2, y2, w2, h2)</code></td>
+  <td>Number × 8</td>
+  <td>Возвращает Boolean пересечения двух AABB-прямоугольников.</td>
+</tr>
+<tr>
+  <td><code>game.play_tone([frequency[, duration[, volume]]])</code></td>
+  <td>0..3 Number</td>
+  <td>Воспроизводит короткий тон через Web Audio. Обычно требуется пользовательское действие для активации аудио.</td>
+</tr>
+<tr>
+  <td><code>game.size()</code></td>
+  <td>—</td>
+  <td>Возвращает Map <code>{width, height}</code> с логическим размером Canvas.</td>
+</tr>
+<tr>
+  <td><code>game.start()</code></td>
+  <td>—</td>
+  <td>Запускает цикл <code>requestAnimationFrame</code>. Требует предварительного <code>game.create()</code>.</td>
+</tr>
+<tr>
+  <td><code>game.stop()</code></td>
+  <td>—</td>
+  <td>Останавливает цикл кадров.</td>
+</tr>
+</tbody>
+</table>
+<p>Цвета — CSS color strings. Координаты и размеры задаются в логических пикселях Canvas. Renderer масштабирует backing store отдельно для HiDPI.</p>
+<h2>Сцены и callbacks</h2>
+<p>Сцена хранит пару <code>update</code> / <code>draw</code>. Имена сцен уникальны; повторный <code>game.add_scene()</code> с тем же именем приводит к ошибке. <code>game.switch_scene()</code> также выдаёт ошибку, если сцена не зарегистрирована.</p>
+<pre><code class="language-ozvx">fn menu_update(delta) { }
+fn menu_draw() {
+  game.clear(&quot;#0b1220&quot;)
+  game.text(&quot;Press Enter&quot;, 200, 120, 22, &quot;#ffffff&quot;, &quot;center&quot;)
+}
+
+game.add_scene(&quot;menu&quot;, menu_update, menu_draw)
+game.switch_scene(&quot;menu&quot;)
+</code></pre>
+<p>За один кадр host выполняет callbacks в следующем порядке:</p>
+<ol>
+<li>Общий <code>game.on_update(delta)</code>.</li>
+<li><code>update(delta)</code> активной сцены.</li>
+<li>Подготовка renderer: фон и трансформация камеры.</li>
+<li>Общий <code>game.on_draw()</code>.</li>
+<li><code>draw()</code> активной сцены.</li>
+<li>Запрос следующего animation frame.</li>
+</ol>
+<p><code>delta</code> ограничен диапазоном от 0 до 0.1 секунды. Если callback выбрасывает ошибку, host останавливает цикл и передаёт ошибку в <code>onError</code>, заданный при создании host.</p>
+<h2>Ввод</h2>
+<p><code>game.on_key_down(fn)</code> и <code>game.on_key_up(fn)</code> получают строку <code>event.key</code>. Повторяющиеся <code>keydown</code> браузера игнорируются для callback <code>on_key_down</code>. <code>game.key_down(key)</code> отражает текущее удерживаемое состояние клавиши. По умолчанию клавиатурные события отслеживаются на <code>document</code>; это можно переопределить опцией <code>eventTarget</code>.</p>
+<p><code>game.on_mouse_down(fn)</code> получает координаты, пересчитанные из CSS-размера Canvas в логические координаты. Движение указателя отслеживается на Canvas.</p>
+<p>D-pad и swipe в демонстрации Snake — адаптер уровня страницы, а не встроенная часть <code>OzvyxGameHost</code>. Он преобразует сенсорные жесты в обычные KeyboardEvent.</p>
+<h2>Жизненный цикл и ошибки</h2>
+<p>Host создаётся один раз на экземпляр <code>Interpreter</code>. <code>install()</code> регистрирует модуль <code>game</code>; повторная установка в тот же host или повторная регистрация конфликтующего модуля завершается ошибкой. <code>start()</code> требует созданного Canvas и доступного <code>requestAnimationFrame</code>; повторный вызов во время работы безопасно игнорируется. <code>stop()</code> останавливает запрос следующего кадра.</p>
+<pre><code class="language-js">const host = new OzvyxGameHost({ mount, onError: renderError });
+host.install(interpreter);
+interpreter.run(source);
+window.addEventListener(&quot;pagehide&quot;, () =&gt; host.dispose(), { once: true });
+</code></pre>
+<p><code>dispose()</code> вызывает <code>stop()</code>, отсоединяет keyboard/pointer listeners, очищает image cache, закрывает AudioContext и освобождает callback-ссылки. Используйте его при удалении страницы или компонента.</p>
+<h2>Ограничения и безопасность</h2>
+<ul>
+<li>Нет физического движка, fixed-step physics solver, общего collision response, sprite animation, tilemap API, вращения спрайтов, gamepad abstraction или проигрывания аудиофайлов.</li>
+<li><code>game.intersects</code> — геометрический AABB helper; обработка столкновения остаётся задачей скрипта.</li>
+<li>Загрузка изображений асинхронна; callback <code>onload</code> в OzvyxScript не предоставляется.</li>
+<li>Callbacks синхронны и могут блокировать UI thread.</li>
+<li>Host не создаёт sandbox. JavaScript host-функции — доверенные возможности; не запускайте недоверенные скрипты с доступом к ним.</li>
+</ul>
+</article></main><div class="game-doc-footer"><a href="https://github.com/mixailneAI/OzvyxScript/blob/main/libraries/ozvyx-game/API-REFERENCE.ru.md">Открыть Markdown-исходник</a> <a href="../examples/games/snake/index.html">Открыть демо Snake →</a></div><script defer src="../assets/app.js"></script></body></html>

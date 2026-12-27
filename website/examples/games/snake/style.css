@@ -1,0 +1,15 @@
+ .snake-page { max-width: 960px; margin: 0 auto; padding: 30px 22px 60px; }
+.snake-hero { margin: 18px 0 22px; text-align: center; }
+.snake-hero .eyebrow { justify-content: center; }
+.snake-hero h1 { margin: 0; font-size: clamp(38px, 8vw, 58px); letter-spacing: -.07em; line-height: 1; }
+.snake-hero p { max-width: 650px; margin: 14px auto 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
+.game-mount { display: grid; place-items: center; width: 100%; min-height: 260px; padding: 14px; border: 1px solid var(--line); border-radius: 18px; background: linear-gradient(145deg, rgba(28,44,69,.7), rgba(7,13,24,.92)); box-shadow: var(--shadow); }
+.game-mount canvas { width: min(100%, 640px); max-width: 100%; height: auto; border-radius: 10px; outline: 1px solid rgba(148,163,184,.16); }
+.game-status { margin: 14px 0; padding: 14px; overflow: auto; border: 1px solid rgba(248,113,113,.35); border-radius: 10px; background: rgba(127,29,29,.12); color: #fecaca; white-space: pre-wrap; }
+.touch-pad { display: grid; justify-items: center; gap: 9px; max-width: 330px; margin: 22px auto 0; }
+.touch-row { display: flex; justify-content: center; gap: 9px; }
+.touch-btn { display: grid; place-items: center; width: 62px; height: 54px; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--panel); color: var(--text); font-size: 18px; font-weight: 800; touch-action: none; user-select: none; cursor: pointer; }
+.touch-btn:active, .touch-btn.is-pressed { transform: translateY(1px); border-color: var(--blue); background: var(--panel-hover); }
+.touch-btn.start { width: 204px; height: 44px; font-size: 11px; letter-spacing: .08em; }
+.hint { margin: 2px 0 0; color: var(--subtle); font-size: 11px; text-align: center; }
+@media (max-width: 560px) { .snake-page { padding: 18px 13px 40px; } .game-mount { min-height: 0; padding: 7px; border-radius: 12px; } .touch-btn { width: 58px; height: 50px; } }

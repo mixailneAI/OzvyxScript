@@ -1,0 +1,211 @@
+import game
+import math
+
+let W = 20
+let H = 15
+let CELL = 24
+let screen_w = W * CELL
+let screen_h = H * CELL + 40
+
+let snake = []
+let dir_x = 1
+let dir_y = 0
+let next_dx = 1
+let next_dy = 0
+let food_x = 10
+let food_y = 7
+let score = 0
+let alive = true
+let tick = 0
+let speed = 8
+
+fn reset() {
+  snake = []
+  snake.push({ "x": 5, "y": 7 })
+  snake.push({ "x": 4, "y": 7 })
+  snake.push({ "x": 3, "y": 7 })
+  dir_x = 1
+  dir_y = 0
+  next_dx = 1
+  next_dy = 0
+  food_x = 10
+  food_y = 7
+  score = 0
+  alive = true
+  tick = 0
+  speed = 8
+}
+
+fn place_food() {
+  let placed = false
+  until placed {
+    food_x = math.floor(math.random() * W)
+    food_y = math.floor(math.random() * H)
+    placed = true
+    for s in snake {
+      if s.x == food_x && s.y == food_y {
+        placed = false
+      }
+    }
+  }
+}
+
+fn menu_update(delta) {
+}
+
+fn menu_draw() {
+  game.clear("#0b1220")
+  game.text("OZVYX SNAKE", screen_w / 2, 120, 36, "#e2e8f0", "center")
+  game.text("Arrows / WASD", screen_w / 2, 180, 16, "#94a3b8", "center")
+  game.text("PRESS ENTER OR SPACE", screen_w / 2, 260, 18, "#f8fafc", "center")
+}
+
+fn play_update(delta) {
+  if !alive {
+    return
+  }
+
+  if game.key_down("ArrowLeft") || game.key_down("a") || game.key_down("A") {
+    if dir_x != 1 {
+      next_dx = -1
+      next_dy = 0
+    }
+  }
+  if game.key_down("ArrowRight") || game.key_down("d") || game.key_down("D") {
+    if dir_x != -1 {
+      next_dx = 1
+      next_dy = 0
+    }
+  }
+  if game.key_down("ArrowUp") || game.key_down("w") || game.key_down("W") {
+    if dir_y != 1 {
+      next_dx = 0
+      next_dy = -1
+    }
+  }
+  if game.key_down("ArrowDown") || game.key_down("s") || game.key_down("S") {
+    if dir_y != -1 {
+      next_dx = 0
+      next_dy = 1
+    }
+  }
+
+  tick = tick + delta
+  if tick < (1 / speed) {
+    return
+  }
+  tick = 0
+
+  dir_x = next_dx
+  dir_y = next_dy
+
+  let head = snake[0]
+  let nx = head.x + dir_x
+  let ny = head.y + dir_y
+
+  if nx < 0 || nx >= W || ny < 0 || ny >= H {
+    alive = false
+    return
+  }
+
+  let will_eat = nx == food_x && ny == food_y
+  let collision_limit = len(snake)
+  if !will_eat {
+    collision_limit = collision_limit - 1
+  }
+  let segment_index = 0
+  until segment_index >= collision_limit {
+    let segment = snake[segment_index]
+    if segment.x == nx && segment.y == ny {
+      alive = false
+      return
+    }
+    segment_index = segment_index + 1
+  }
+
+  let new_snake = []
+  new_snake.push({ "x": nx, "y": ny })
+  for s in snake {
+    new_snake.push(s)
+  }
+  snake = new_snake
+
+  if will_eat {
+    score = score + 10
+    if speed < 16 {
+      speed = speed + 1
+    }
+    if len(snake) >= W * H {
+      alive = false
+      return
+    }
+    place_food()
+  } else {
+    snake.pop()
+  }
+}
+
+fn play_draw() {
+  game.clear("#0b1220")
+  game.text("SCORE  " + str(score), 12, 22, 16, "#e2e8f0")
+  game.rect(0, 36, screen_w, 2, "#1e293b")
+
+  for s in snake {
+    game.rect(s.x * CELL + 1, 40 + s.y * CELL + 1, CELL - 2, CELL - 2, "#38bdf8")
+  }
+  game.rect(food_x * CELL + 3, 40 + food_y * CELL + 3, CELL - 6, CELL - 6, "#fb7185")
+
+  if !alive {
+    game.text("GAME OVER", screen_w / 2, screen_h / 2 - 10, 28, "#fb7185", "center")
+    game.text("Enter / Space — again", screen_w / 2, screen_h / 2 + 30, 14, "#94a3b8", "center")
+  }
+}
+
+fn set_direction(key) {
+  if key == "ArrowLeft" || key == "a" || key == "A" {
+    if dir_x != 1 {
+      next_dx = -1
+      next_dy = 0
+    }
+  }
+  if key == "ArrowRight" || key == "d" || key == "D" {
+    if dir_x != -1 {
+      next_dx = 1
+      next_dy = 0
+    }
+  }
+  if key == "ArrowUp" || key == "w" || key == "W" {
+    if dir_y != 1 {
+      next_dx = 0
+      next_dy = -1
+    }
+  }
+  if key == "ArrowDown" || key == "s" || key == "S" {
+    if dir_y != -1 {
+      next_dx = 0
+      next_dy = 1
+    }
+  }
+}
+
+fn on_key(key) {
+  set_direction(key)
+  if key == "Enter" || key == " " {
+    reset()
+    place_food()
+    game.switch_scene("play")
+  }
+  if key == "Escape" {
+    game.switch_scene("menu")
+  }
+}
+
+reset()
+place_food()
+
+game.create("OzvyxScript — Snake", screen_w, screen_h)
+game.add_scene("menu", menu_update, menu_draw)
+game.add_scene("play", play_update, play_draw)
+game.on_key_down(on_key)
+game.switch_scene("menu")
+game.start()
