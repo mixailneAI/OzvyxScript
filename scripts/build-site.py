@@ -15,6 +15,7 @@ import sys
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit, urlunsplit, unquote
+import xml.etree.ElementTree as ET
 
 try:
     import mistune
@@ -363,6 +364,37 @@ def make_records(sources: list[Path]) -> list[dict]:
     return records
 
 
+def load_public_sitemap() -> str:
+    """Use the sitemap for the actual GitHub Pages site under website/."""
+    sitemap_path = ROOT / "website" / "sitemap.xml"
+    if not sitemap_path.is_file():
+        raise RuntimeError("Missing website/sitemap.xml; the published site sitemap is required.")
+
+    content = sitemap_path.read_text(encoding="utf-8")
+    try:
+        sitemap_root = ET.fromstring(content)
+    except ET.ParseError as exc:
+        raise RuntimeError(f"Invalid website/sitemap.xml: {exc}") from exc
+
+    namespace = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+    loc_nodes = sitemap_root.findall("sm:url/sm:loc", namespace)
+    if not loc_nodes:
+        raise RuntimeError("website/sitemap.xml contains no URL entries.")
+
+    expected_prefix = "/OzvyxScript/website/"
+    for node in loc_nodes:
+        url = (node.text or "").strip()
+        parsed = urlsplit(url)
+        if parsed.netloc != "mixailneai.github.io" or not parsed.path.startswith(expected_prefix):
+            raise RuntimeError(f"Unexpected URL in website/sitemap.xml: {url}")
+        relative = unquote(parsed.path[len(expected_prefix):]) or "index.html"
+        target = ROOT / "website" / relative
+        if not target.is_file():
+            raise RuntimeError(f"Sitemap URL does not exist in website/: {url}")
+
+    return content
+
+
 def build_outputs() -> dict[str, str]:
     sources = collect_sources()
     records = make_records(sources)
@@ -376,10 +408,11 @@ def build_outputs() -> dict[str, str]:
         "documents": [{k: v for k, v in item.items() if k != "pair_key"} for item in records],
     }
     outputs["site/assets/search-index.json"] = json.dumps(search_payload, ensure_ascii=False, separators=(",", ":")) + "\n"
-    sitemap_urls = ["https://mixailneai.github.io/OzvyxScript/"]
-    sitemap_urls.extend("https://mixailneai.github.io/OzvyxScript/" + item["href"] for item in records)
-    sitemap_body = "\n".join(f"  <url><loc>{html.escape(url)}</loc></url>" for url in sitemap_urls)
-    outputs["sitemap.xml"] = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n" + sitemap_body + "\n</urlset>\n"
+    # The repository root redirects visitors to website/index.html. Keep the
+    # root sitemap in sync with the sitemap for that actual published website;
+    # listing the Markdown renderer's duplicate root HTML pages creates the
+    # wrong public URLs and omits the site's language/game pages.
+    outputs["sitemap.xml"] = load_public_sitemap()
     return outputs
 
 
