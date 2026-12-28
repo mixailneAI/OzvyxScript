@@ -60,8 +60,6 @@
 <a href="https://nodejs.org/"><img src="https://img.shields.io/badge/Node.js-%E2%89%A520-brightgreen?logo=node.js&amp;logoColor=white" alt="Node.js" /></a>
 <a href="CHANGELOG.html"><img src="https://img.shields.io/badge/next%20target-1.2.0-7258e8" alt="Next target" /></a></p>
 <p>&lt;br&gt;</p>
-<p><strong>Русский:</strong> независимый язык программирования с понятным синтаксисом, собственным Runtime, стандартной библиотекой, CLI и возможностью встраивания в JavaScript-приложения.</p>
-<p>&lt;br&gt;</p>
 <p><a href="https://mixailneai.github.io/OzvyxScript/">Documentation</a> · <a href="https://mixailneai.github.io/OzvyxScript/English-Docs/01-overview.html">English guide</a> · <a href="https://mixailneai.github.io/OzvyxScript/Russian-Docs/01-overview.html">Русская документация</a> · <a href="spec/README.html">Language specification</a></p>
 <p>&lt;/div&gt;</p>
 <hr />
@@ -157,21 +155,21 @@ let squared = list.map(even_numbers, square)
 print(squared)
 </code></pre>
 <p>&lt;details&gt;
-&lt;summary align=&quot;center&quot;&gt;&lt;b&gt;🔽 Language syntax reference&lt;/b&gt; (нажмите, чтобы раскрыть)&lt;/summary&gt;</p>
+&lt;summary align=&quot;center&quot;&gt;&lt;b&gt;🔽 Language syntax reference&lt;/b&gt; (click to expand)&lt;/summary&gt;</p>
 <h3 id="declarations">Declarations</h3>
-<pre><code class="language-ozvx">let x = 42          # изменяемая привязка
-const Y = 10        # неизменяемая привязка
+<pre><code class="language-ozvx">let x = 42          # mutable binding
+const Y = 10        # immutable binding
 </code></pre>
-<p><code>let</code> и <code>const</code> имеют лексическую область видимости и проверяют повторное объявление в одной области.</p>
+<p><code>let</code> and <code>const</code> are lexically scoped and reject same-scope redeclaration.</p>
 <h3 id="functions">Functions</h3>
 <pre><code class="language-ozvx">fn add(a, b = 1) {
   return a + b
 }
 </code></pre>
 <ul>
-<li>Именованные функции, значения по умолчанию, возвращаемые значения.</li>
-<li>Функции — значения первого класса (передаются как аргументы).</li>
-<li>Анонимные функциональные выражения в текущем синтаксисе отсутствуют.</li>
+<li>Named functions, default arguments, return values.</li>
+<li>Functions are first-class values (passable as arguments).</li>
+<li>Anonymous function expressions are not part of the current syntax.</li>
 </ul>
 <h3 id="control-flow">Control flow</h3>
 <pre><code class="language-ozvx">if condition {
@@ -192,13 +190,13 @@ repeat 5 {
   # ...
 }
 </code></pre>
-<p>Поддерживаются <code>break</code>, <code>continue</code>, <code>switch</code> с сопоставлением шаблонов.</p>
-<h3 id="коллекции-и-типы-значений">Коллекции и типы значений</h3>
+<p><code>break</code>, <code>continue</code> and <code>switch</code> with pattern matching are supported.</p>
+<h3 id="collections-and-value-types">Collections and value types</h3>
 <ul>
-<li><strong>Lists</strong> — упорядоченные списки.</li>
-<li><strong>Maps</strong> — ассоциативные массивы.</li>
-<li><strong>Records</strong> — именованные поля.</li>
-<li><strong>Choices</strong> — варианты (sum types).</li>
+<li><strong>Lists</strong> — ordered sequences.</li>
+<li><strong>Maps</strong> — key-value collections.</li>
+<li><strong>Records</strong> — named fields.</li>
+<li><strong>Choices</strong> — sum types.</li>
 <li><strong>Maybe</strong> — <code>some(value)</code> / <code>none</code>.</li>
 <li><strong>Outcome</strong> — <code>ok(value)</code> / <code>fail(error)</code>.</li>
 </ul>
@@ -210,12 +208,12 @@ export fn public_api() {
   # ...
 }
 </code></pre>
-<p>Явные импорты и экспорты, кеширование модулей и обнаружение циклов.</p>
+<p>Explicit imports and exports, module caching and cycle detection.</p>
 <h3 id="diagnostics">Diagnostics</h3>
 <ul>
-<li>Диагностика с привязкой к исходному коду.</li>
-<li>Информация о стеке вызовов.</li>
-<li>Проверка арности вызываемых значений.</li>
+<li>Source-aware diagnostics with line/column information.</li>
+<li>Call-stack information.</li>
+<li>Checked callable arity.</li>
 </ul>
 <p>&lt;/details&gt;</p>
 <hr />
@@ -270,14 +268,14 @@ export fn public_api() {
 <p>Paths follow the host operating system's Node.js path rules. The runtime does not silently convert Windows paths into POSIX paths or vice versa.</p>
 <p>&lt;/div&gt;</p>
 <p>&lt;details&gt;
-&lt;summary align=&quot;center&quot;&gt;&lt;b&gt;🔽 Полный список функций стандартной библиотеки&lt;/b&gt; (нажмите, чтобы раскрыть)&lt;/summary&gt;</p>
-<p>Полное описание всех модулей и функций — в <a href="https://mixailneai.github.io/OzvyxScript/English-Docs/08-standard-library.html">Standard library</a> / <a href="https://mixailneai.github.io/OzvyxScript/Russian-Docs/08-standard-library.html">Стандартная библиотека</a>.</p>
-<p>Ключевые особенности:</p>
+&lt;summary align=&quot;center&quot;&gt;&lt;b&gt;🔽 Full standard library reference&lt;/b&gt; (click to expand)&lt;/summary&gt;</p>
+<p>Full description of all modules and functions — in <a href="https://mixailneai.github.io/OzvyxScript/English-Docs/08-standard-library.html">Standard library</a> / <a href="https://mixailneai.github.io/OzvyxScript/Russian-Docs/08-standard-library.html">Стандартная библиотека</a>.</p>
+<p>Key behaviors:</p>
 <ul>
-<li><code>json.parse</code> / <code>json.stringify</code> обнаруживают циклические ссылки и сообщают об ошибке.</li>
-<li><code>time.sleep()</code> блокирует поток JavaScript (синхронное ожидание).</li>
-<li><code>io</code> работает с файлами по правилам Node.js <code>fs</code> без скрытых преобразований путей.</li>
-<li><code>path</code> следует правилам ОС хоста: Windows-пути не конвертируются в POSIX и наоборот.</li>
+<li><code>json.parse</code> / <code>json.stringify</code> detect cyclic references and report an error.</li>
+<li><code>time.sleep()</code> blocks the JavaScript thread (synchronous wait).</li>
+<li><code>io</code> works with files via Node.js <code>fs</code> rules without hidden path conversions.</li>
+<li><code>path</code> follows the host OS rules: Windows paths are not converted to POSIX and vice versa.</li>
 </ul>
 <p>&lt;/details&gt;</p>
 <hr />
@@ -336,7 +334,7 @@ export fn public_api() {
 </tbody>
 </table>
 <p>&lt;details&gt;
-&lt;summary align=&quot;center&quot;&gt;&lt;b&gt;🔽 Additional references&lt;/b&gt; (нажмите, чтобы раскрыть)&lt;/summary&gt;</p>
+&lt;summary align=&quot;center&quot;&gt;&lt;b&gt;🔽 Additional references&lt;/b&gt; (click to expand)&lt;/summary&gt;</p>
 <ul>
 <li><a href="spec/OzvyxScript-Language-Specification-1.1.0-RU.html">Russian language specification 1.1.0</a> · <a href="spec/OzvyxScript-Language-Specification-1.1.0-EN.html">English language specification 1.1.0</a></li>
 <li><a href="architecture/RELEASE-DECISIONS-1.1.0.html">Architecture decisions</a> · <a href="architecture/COMPATIBILITY-STRATEGY-1.0.0-RU.html">Compatibility strategy</a></li>
@@ -367,18 +365,18 @@ export fn public_api() {
 <p>The interpreter remains the language runtime. The game adapter is separate JavaScript host code and does not change the core grammar or introduce asynchronous language semantics.</p>
 <p>&lt;/div&gt;</p>
 <p>&lt;details&gt;
-&lt;summary align=&quot;center&quot;&gt;&lt;b&gt;🔽 Подробнее об архитектуре&lt;/b&gt; (нажмите, чтобы раскрыть)&lt;/summary&gt;</p>
+&lt;summary align=&quot;center&quot;&gt;&lt;b&gt;🔽 Architecture details&lt;/b&gt; (click to expand)&lt;/summary&gt;</p>
 <ul>
-<li><strong>Lexer</strong> — токенизация исходного кода <code>.ozvx</code>.</li>
-<li><strong>Parser</strong> — рекурсивный спуск, построение AST.</li>
-<li><strong>AST</strong> — представление программы, используется для диагностики.</li>
-<li><strong>Interpreter</strong> — вычисление AST с лексическими областями, стеком вызовов и модулями.</li>
-<li><strong>Built-ins</strong> — встроенные функции ядра.</li>
-<li><strong>Stdlib</strong> — стандартная библиотека (модули <code>math</code>, <code>text</code>, <code>list</code>, <code>map</code>, <code>io</code>, <code>json</code>, <code>time</code>, <code>env</code>, <code>path</code>).</li>
-<li><strong>Host extensions</strong> — точки расширения для доверенных JavaScript-приложений.</li>
-<li><strong>OzvyxGame host</strong> — отдельный браузерный адаптер для Canvas 2D / ввода.</li>
+<li><strong>Lexer</strong> — tokenizes <code>.ozvx</code> source code.</li>
+<li><strong>Parser</strong> — recursive descent, builds the AST.</li>
+<li><strong>AST</strong> — program representation used for diagnostics.</li>
+<li><strong>Interpreter</strong> — evaluates the AST with lexical scopes, call stack and modules.</li>
+<li><strong>Built-ins</strong> — core built-in functions.</li>
+<li><strong>Stdlib</strong> — standard library modules (<code>math</code>, <code>text</code>, <code>list</code>, <code>map</code>, <code>io</code>, <code>json</code>, <code>time</code>, <code>env</code>, <code>path</code>).</li>
+<li><strong>Host extensions</strong> — extension points for trusted JavaScript applications.</li>
+<li><strong>OzvyxGame host</strong> — separate browser adapter for Canvas 2D / input.</li>
 </ul>
-<p>Подробное описание см. в <a href="https://mixailneai.github.io/OzvyxScript/English-Docs/10-architecture.html">Architecture</a> / <a href="https://mixailneai.github.io/OzvyxScript/Russian-Docs/10-architecture.html">Архитектура</a>.</p>
+<p>See <a href="https://mixailneai.github.io/OzvyxScript/English-Docs/10-architecture.html">Architecture</a> / <a href="https://mixailneai.github.io/OzvyxScript/Russian-Docs/10-architecture.html">Архитектура</a> for details.</p>
 <p>&lt;/details&gt;</p>
 <hr />
 <p>&lt;h2 align=&quot;center&quot;&gt;🚦 Project status&lt;/h2&gt;</p>
