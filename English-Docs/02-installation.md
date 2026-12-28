@@ -428,4 +428,4 @@ The core interpreter remains Node.js-based. To run the OzvyxGame demo, serve the
 python -m http.server 8000
 ```
 
-Then visit `http://127.0.0.1:8000/examples/games/breakout/`. The demo uses browser ES modules and fetches `main.ozvx`; it is not launched by `ozvyx run`.
+Then visit `http://127.0.0.1:8000/examples/games/snake/`. The demo uses browser ES modules and fetches `main.ozvx`; it is not launched by `ozvyx run`.

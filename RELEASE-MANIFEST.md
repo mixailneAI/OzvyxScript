@@ -19,7 +19,7 @@ The local source tree was checked against the embedded Git metadata: `HEAD` reso
 
 ## Candidate scope
 
-The 1.1.0 review candidate adds a synchronous Host Extension API, buffered stdin, opt-in strict numeric string conversion, bounded ranges and call depth, cyclic JSON detection, date-format improvements, line-ending normalization, native path helpers, CLI argument forwarding, source-excerpt diagnostics, a browser Canvas 2D game host, a Breakout demonstration, VS Code TextMate syntax support and updated bilingual documentation.
+The 1.1.0 review candidate adds a synchronous Host Extension API, buffered stdin, opt-in strict numeric string conversion, bounded ranges and call depth, cyclic JSON detection, date-format improvements, line-ending normalization, native path helpers, CLI argument forwarding, source-excerpt diagnostics, a browser Canvas 2D game host, a Snake demonstration, VS Code TextMate syntax support and updated bilingual documentation.
 
 The repository also contains separate contributor policies: Code of Conduct, Security Policy, Support Policy and Governance. The README uses live GitHub badges for the workflow, published release, license, stars and forks. No avatar, logo or generated project identity artwork is included; the project owner will provide the final visual identity.
 
@@ -49,7 +49,7 @@ The repository also contains separate contributor policies: Code of Conduct, Sec
 | `npm pack --dry-run` | PASS; 139 package files, 652 kB packed / 2.6 MB unpacked |
 | Clean consumer install from packed tarball | PASS; root ESM API, `./ozvyx-game` subpath, host module registration, CLI version |
 
-The standalone Breakout `.ozvx` program is also exercised through the real Interpreter and OzvyxGame host adapter by the feature regression suite.
+The standalone Snake `.ozvx` program is also exercised through the real Interpreter and OzvyxGame host adapter by the feature regression suite.
 
 ## Verification boundaries
 

@@ -350,6 +350,6 @@ print(env.args)
 print(env.arg(0, "source.json"))
 ```
 
-## Running the Breakout game sample
+## Running the Snake game sample
 
-The browser-only sample is in `examples/games/breakout/`. Follow its [run instructions](../examples/games/breakout/README.md).
+The browser-only sample is in `examples/games/snake/`. Follow its [run instructions](../examples/games/snake/README.md).

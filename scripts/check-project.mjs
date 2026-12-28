@@ -16,7 +16,7 @@ const requiredFiles = [
   'libraries/ozvyx-game/README.md', 'libraries/ozvyx-game/API.md',
   'libraries/ozvyx-game/runtime/host.mjs', 'libraries/ozvyx-game/renderer/canvas-renderer.mjs',
   'libraries/ozvyx-game/input/input-system.mjs', 'libraries/ozvyx-game/assets/asset-manager.mjs',
-  'examples/games/breakout/index.html', 'examples/games/breakout/main.js', 'examples/games/breakout/main.ozvx',
+  'examples/games/snake/index.html', 'examples/games/snake/main.js', 'examples/games/snake/main.ozvx',
   'editors/vscode/package.json', 'editors/vscode/language-configuration.json',
   'editors/vscode/syntaxes/ozvyx.tmLanguage.json', 'editors/vscode/snippets/ozvyx.json',
 ];
@@ -184,7 +184,7 @@ if (brokenLinks.length > 0) {
 }
 // Verify the generated static reader too: rendered document links, raw Markdown
 // download links, stylesheets, scripts, and in-page anchors must all exist.
-const htmlFiles = [path.join(root, 'index.html'), path.join(root, 'examples/games/breakout/index.html')];
+const htmlFiles = [path.join(root, 'index.html'), path.join(root, 'examples/games/snake/index.html')];
 for (const directory of renderedMarkdownRoots) {
   const walk = (current) => {
     for (const entry of fs.readdirSync(current, { withFileTypes: true })) {

@@ -126,4 +126,4 @@ npm test
 python -m http.server 8000
 ```
 
-Затем откройте `http://127.0.0.1:8000/examples/games/breakout/`. Пример использует браузерные ES-модули и загружает `main.ozvx`; команда `ozvyx run` его не запускает.
+Затем откройте `http://127.0.0.1:8000/examples/games/snake/`. Пример использует браузерные ES-модули и загружает `main.ozvx`; команда `ozvyx run` его не запускает.

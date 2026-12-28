@@ -312,7 +312,7 @@ The interpreter remains the language runtime. The game adapter is separate JavaS
 | Implemented in 1.1.0 | Not included in the current implementation |
 |---|---|
 | Host extension API and synchronous callbacks | Static type checking or semantic analysis |
-| Browser Canvas 2D host and Breakout example | Bytecode VM, JIT or native code generation |
+| Browser Canvas 2D host and Snake example | Bytecode VM, JIT or native code generation |
 | Path module and CLI argument forwarding | Async/await language semantics |
 | Buffered input, safer ranges and JSON cycle detection | Sandbox or language-enforced memory safety |
 | Bounded call depth and source excerpts | Native desktop game renderer or full physics engine |

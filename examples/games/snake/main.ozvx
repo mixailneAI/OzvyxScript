@@ -47,7 +47,7 @@ fn menu_update(delta) {
 
 fn menu_draw() {
   game.clear("#0b1220")
-  game.text("OZVYX BREAKOUT", 400, 190, 38, "#e2e8f0", "center")
+  game.text("OZVYX SNAKE", 400, 190, 38, "#e2e8f0", "center")
   game.text("A small arcade built with OzvyxScript", 400, 235, 17, "#94a3b8", "center")
   game.rect(292, 300, 216, 3, "#38bdf8")
   game.text("PRESS ENTER OR SPACE TO PLAY", 400, 365, 20, "#f8fafc", "center")
@@ -161,7 +161,7 @@ fn on_key(key) {
   }
 }
 
-game.create("OzvyxScript — Breakout", screen_width, screen_height)
+game.create("OzvyxScript — Snake", screen_width, screen_height)
 game.add_scene("menu", menu_update, menu_draw)
 game.add_scene("play", play_update, play_draw)
 game.add_scene("won", won_update, won_draw)

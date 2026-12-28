@@ -363,7 +363,7 @@ game.start()
   equal(document.listeners.size, 0, 'dispose removes document input listeners');
 }
 
-// Execute the complete Breakout source through the interpreter and real host
+// Execute the complete Snake source through the interpreter and real host
 // adapter (with deterministic browser primitives) rather than only parsing it.
 {
   const document = new FakeDocument();
@@ -377,12 +377,12 @@ game.start()
     cancelAnimationFrame(id) { pendingFrames.delete(id); },
     onError(error) { errors.push(error); }
   });
-  const interpreter = new Interpreter({ file: 'examples/games/breakout/main.ozvx', basePath: root });
+  const interpreter = new Interpreter({ file: 'examples/games/snake/main.ozvx', basePath: root });
   host.install(interpreter);
-  const source = fs.readFileSync(path.join(root, 'examples/games/breakout/main.ozvx'), 'utf8');
+  const source = fs.readFileSync(path.join(root, 'examples/games/snake/main.ozvx'), 'utf8');
   interpreter.run(source);
-  equal(host.activeScene, 'menu', 'Breakout starts in its title scene');
-  equal(document.children.length, 1, 'Breakout creates its browser Canvas');
+  equal(host.activeScene, 'menu', 'Snake starts in its title scene');
+  equal(document.children.length, 1, 'Snake creates its browser Canvas');
 
   function nextTick(timestamp) {
     const pending = pendingFrames.entries().next().value;
@@ -392,17 +392,17 @@ game.start()
     assertions++;
   }
   nextTick(1000);
-  ok(document.children[0].context.operations.some(operation => operation[0] === 'fillText' && operation[1] === 'OZVYX BREAKOUT'), 'title scene draws its branded title');
+  ok(document.children[0].context.operations.some(operation => operation[0] === 'fillText' && operation[1] === 'OZVYX SNAKE'), 'title scene draws its branded title');
   document.fire('keydown', { key: ' ', repeat: false });
-  equal(host.activeScene, 'play', 'Space switches Breakout into the play scene');
+  equal(host.activeScene, 'play', 'Space switches Snake into the play scene');
   document.fire('keydown', { key: 'Escape', repeat: false });
-  equal(host.activeScene, 'menu', 'Escape returns Breakout to the title scene');
+  equal(host.activeScene, 'menu', 'Escape returns Snake to the title scene');
   document.fire('keydown', { key: 'Enter', repeat: false });
-  equal(host.activeScene, 'play', 'Enter also switches Breakout into the play scene');
-  equal(interpreter.getVariable('bricks').items.length, 40, 'Breakout initializes all 40 bricks in OzvyxScript');
+  equal(host.activeScene, 'play', 'Enter also switches Snake into the play scene');
+  equal(interpreter.getVariable('bricks').items.length, 40, 'Snake initializes all 40 bricks in OzvyxScript');
   nextTick(1016);
-  ok(document.children[0].context.operations.some(operation => operation[0] === 'arc'), 'Breakout draws the ball through the Canvas renderer');
-  equal(errors.length, 0, 'the complete Breakout game runs without runtime errors');
+  ok(document.children[0].context.operations.some(operation => operation[0] === 'arc'), 'Snake draws the ball through the Canvas renderer');
+  equal(errors.length, 0, 'the complete Snake game runs without runtime errors');
   host.dispose();
 }
 

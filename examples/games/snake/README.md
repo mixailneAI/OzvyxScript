@@ -1,4 +1,4 @@
-# Breakout — OzvyxGame demo
+# Snake — OzvyxGame demo
 
 A complete small browser arcade game. The gameplay and scene callbacks live in `main.ozvx`; JavaScript only loads the source, installs the Canvas host adapter, and starts the interpreter.
 
@@ -10,7 +10,7 @@ From the repository root:
 python -m http.server 8000
 ```
 
-Open `http://127.0.0.1:8000/examples/games/breakout/` in a modern browser. A local HTTP server is required because the demo fetches `main.ozvx` as a source file and uses ES modules.
+Open `http://127.0.0.1:8000/examples/games/snake/` in a modern browser. A local HTTP server is required because the demo fetches `main.ozvx` as a source file and uses ES modules.
 
 Controls: Left/Right arrows or A/D to move, Enter or Space to start/restart, Escape to return to the title scene.
 

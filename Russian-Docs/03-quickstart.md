@@ -696,6 +696,6 @@ print(env.args)
 print(env.arg(0, "source.json"))
 ```
 
-## Запуск демонстрационной игры Breakout
+## Запуск демонстрационной игры Snake
 
-Браузерный пример расположен в `examples/games/breakout/`. Инструкции находятся в [руководстве по запуску](../examples/games/breakout/README.md).
+Браузерный пример расположен в `examples/games/snake/`. Инструкции находятся в [руководстве по запуску](../examples/games/snake/README.md).

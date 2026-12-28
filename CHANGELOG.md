@@ -7,7 +7,7 @@ All notable changes are recorded here. Published releases are listed below in re
 ### Added
 - Host Extension API: `Interpreter.registerModule()` and `hostBuiltin()` for trusted host modules.
 - `OzvyxGame`, a separate browser Canvas 2D host with a requestAnimationFrame loop, delta time, named callbacks, scene switching, canvas shapes/text/images, keyboard/pointer input, AABB helper, camera offset and Web Audio tones.
-- A playable Breakout example written in `.ozvx`, including menu/play/win/loss scenes, paddle and ball movement, collision handling, score and lives.
+- A playable Snake example written in `.ozvx`, including menu/play/win/loss scenes, paddle and ball movement, collision handling, score and lives.
 - Standard `path` module with platform-native path operations.
 - CLI argument forwarding after `--`, exposed through `env.args` and `env.arg()`.
 - Buffered multi-call stdin input, source-line runtime diagnostics, configurable interpreter call-depth and range-item limits.
