@@ -269,4 +269,55 @@
       })
       .catch(() => { documents = []; });
   }
+
+  // Documentation pages ship only the static "O." monogram in the header.
+  // Upgrade it to the image logo used on the landing page. The logo JPGs must
+  // sit next to this script (website/assets/) so the URLs resolve at any page
+  // depth, both on GitHub Pages and when serving website/ locally.
+  const appScriptUrl = document.currentScript?.src;
+  const staticMark = document.querySelector('.brand .brand-mark');
+  if (appScriptUrl && staticMark && !staticMark.closest('.brand-mark-slot')) {
+    const style = document.createElement('style');
+    style.textContent = [
+      '.brand-mark-slot{position:relative;display:inline-flex;flex:0 0 37px;width:37px;height:37px;vertical-align:middle}',
+      '.brand-mark-image{display:none;width:100%;height:100%;border-radius:10px;object-fit:contain}',
+      '.brand-mark-slot.is-image-ready .brand-mark-image{display:block}',
+      '.brand-mark-slot .brand-mark-fallback{position:absolute;inset:0;width:100%;height:100%}',
+      '.brand-mark-slot.is-image-ready .brand-mark-fallback{display:none}',
+      '@media (max-width:760px){.brand-mark-slot{flex-basis:34px;width:34px;height:34px}}',
+    ].join('');
+    document.head.append(style);
+
+    const slot = document.createElement('span');
+    slot.className = 'brand-mark-slot';
+    slot.setAttribute('aria-hidden', 'true');
+    const image = document.createElement('img');
+    image.className = 'brand-mark-image';
+    image.alt = '';
+    image.dataset.logoLight = new URL('logo-light.jpg', appScriptUrl).href;
+    image.dataset.logoDark = new URL('logo-dark.jpg', appScriptUrl).href;
+    staticMark.classList.add('brand-mark-fallback');
+    staticMark.replaceWith(slot);
+    slot.append(image, staticMark);
+
+    const syncBrandLogo = () => {
+      const theme = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+      const nextSrc = theme === 'light' ? image.dataset.logoLight : image.dataset.logoDark;
+      if (image.dataset.activeLogoSrc === nextSrc) return;
+      slot.classList.remove('is-image-ready');
+      image.dataset.activeLogoSrc = nextSrc;
+      image.addEventListener('load', () => {
+        if (image.dataset.activeLogoSrc === nextSrc) slot.classList.add('is-image-ready');
+      }, { once: true });
+      image.addEventListener('error', () => {
+        if (image.dataset.activeLogoSrc === nextSrc) slot.classList.remove('is-image-ready');
+      }, { once: true });
+      image.src = nextSrc;
+    };
+    new MutationObserver(syncBrandLogo).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-theme'],
+    });
+    syncBrandLogo();
+  }
 })();
