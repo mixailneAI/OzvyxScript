@@ -1,3 +1,5 @@
+<div align="center">
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.jpg">
   <source media="(prefers-color-scheme: light)" srcset="assets/logo-light.jpg">
@@ -10,6 +12,8 @@
 
 **Readable by design. Embeddable by nature. Built to grow.**
 
+<br>
+
 [![CI](https://github.com/mixailneAI/OzvyxScript/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/mixailneAI/OzvyxScript/actions/workflows/ci.yml)
 [![Latest release](https://img.shields.io/github/v/release/mixailneAI/OzvyxScript?display_name=tag&label=latest%20release)](https://github.com/mixailneAI/OzvyxScript/releases)
 [![License](https://img.shields.io/github/license/mixailneAI/OzvyxScript?label=license)](LICENSE)
@@ -18,17 +22,35 @@
 [![Node.js](https://img.shields.io/badge/Node.js-%E2%89%A520-brightgreen?logo=node.js&logoColor=white)](https://nodejs.org/)
 [![Next target](https://img.shields.io/badge/next%20target-1.2.0-7258e8)](CHANGELOG.md)
 
+<br>
+
 **Русский:** независимый язык программирования с понятным синтаксисом, собственным Runtime, стандартной библиотекой, CLI и возможностью встраивания в JavaScript-приложения.
+
+<br>
 
 [Documentation](https://mixailneai.github.io/OzvyxScript/) · [English guide](https://mixailneai.github.io/OzvyxScript/English-Docs/01-overview.html) · [Русская документация](https://mixailneai.github.io/OzvyxScript/Russian-Docs/01-overview.html) · [Language specification](spec/README.md)
 
+</div>
+
 ---
 
-## What is OzvyxScript?
+<h2 align="center">📖 What is OzvyxScript?</h2>
+
+<div align="center">
 
 OzvyxScript is an independent, dynamically evaluated programming language designed for readable programs that can start as small scripts and grow into reusable modules. The reference implementation is written in JavaScript and runs on Node.js. Its public API also allows trusted host applications to execute OzvyxScript source and expose selected host capabilities.
 
+</div>
+
+<br>
+
+<div align="center">
+
 The project focuses on a practical balance:
+
+</div>
+
+<div align="center">
 
 - **A small, approachable language core** — familiar control flow, functions, collections and explicit modules.
 - **A real interpreter** — a lexer, recursive-descent parser, AST and runtime with defined behavior.
@@ -36,9 +58,19 @@ The project focuses on a practical balance:
 - **An embeddable runtime** — use the interpreter from JavaScript and add trusted host modules.
 - **Room to experiment** — the optional OzvyxGame browser host demonstrates how games can be scripted in `.ozvx`.
 
+</div>
+
+<br>
+
+<div align="center">
+
 OzvyxScript is not presented as a static language, native compiler, JIT, memory-safe runtime or security sandbox. Those capabilities are not part of the current implementation.
 
-## At a glance
+</div>
+
+---
+
+<h2 align="center">📊 At a glance</h2>
 
 | Area | Current implementation |
 |---|---|
@@ -53,7 +85,9 @@ OzvyxScript is not presented as a static language, native compiler, JIT, memory-
 | Editor support | VS Code TextMate syntax, comments and snippets; no LSP |
 | License | MIT |
 
-## Language overview
+---
+
+<h2 align="center">💻 Language overview</h2>
 
 ```ozvx
 import list
@@ -74,7 +108,7 @@ print(squared)
 ```
 
 <details>
-<summary><b>Language syntax reference</b> (нажмите, чтобы раскрыть)</summary>
+<summary align="center"><b>🔽 Language syntax reference</b> (нажмите, чтобы раскрыть)</summary>
 
 ### Declarations
 
@@ -151,7 +185,9 @@ export fn public_api() {
 
 </details>
 
-## Standard library highlights
+---
+
+<h2 align="center">📚 Standard library</h2>
 
 | Module | Examples |
 |---|---|
@@ -165,10 +201,14 @@ export fn public_api() {
 | `env` | process environment and CLI arguments |
 | `path` | join, resolve, normalize, basename, dirname, extension and relative paths |
 
+<div align="center">
+
 Paths follow the host operating system's Node.js path rules. The runtime does not silently convert Windows paths into POSIX paths or vice versa.
 
+</div>
+
 <details>
-<summary><b>Полный список функций стандартной библиотеки</b> (нажмите, чтобы раскрыть)</summary>
+<summary align="center"><b>🔽 Полный список функций стандартной библиотеки</b> (нажмите, чтобы раскрыть)</summary>
 
 Полное описание всех модулей и функций — в [Standard library](https://mixailneai.github.io/OzvyxScript/English-Docs/08-standard-library.html) / [Стандартная библиотека](https://mixailneai.github.io/OzvyxScript/Russian-Docs/08-standard-library.html).
 
@@ -181,9 +221,15 @@ Paths follow the host operating system's Node.js path rules. The runtime does no
 
 </details>
 
-## Documentation
+---
+
+<h2 align="center">📘 Documentation</h2>
+
+<div align="center">
 
 The documentation is maintained in Russian and English. The language reference describes implemented behavior; roadmap ideas are not language guarantees.
+
+</div>
 
 | Русский | English |
 |:--|:--|
@@ -199,7 +245,7 @@ The documentation is maintained in Russian and English. The language reference d
 | [Миграция](https://mixailneai.github.io/OzvyxScript/Russian-Docs/14-migration.html) | [Migration guide](https://mixailneai.github.io/OzvyxScript/English-Docs/14-migration.html) |
 
 <details>
-<summary><b>Additional references</b> (нажмите, чтобы раскрыть)</summary>
+<summary align="center"><b>🔽 Additional references</b> (нажмите, чтобы раскрыть)</summary>
 
 - [Russian language specification 1.1.0](spec/OzvyxScript-Language-Specification-1.1.0-RU.md) · [English language specification 1.1.0](spec/OzvyxScript-Language-Specification-1.1.0-EN.md)
 - [Architecture decisions](architecture/RELEASE-DECISIONS-1.1.0.md) · [Compatibility strategy](architecture/COMPATIBILITY-STRATEGY-1.0.0-RU.md)
@@ -208,7 +254,9 @@ The documentation is maintained in Russian and English. The language reference d
 
 </details>
 
-## Architecture
+---
+
+<h2 align="center">🏗️ Architecture</h2>
 
 ```text
                  .ozvx source
@@ -229,10 +277,14 @@ The documentation is maintained in Russian and English. The language reference d
                        Canvas 2D / browser input
 ```
 
+<div align="center">
+
 The interpreter remains the language runtime. The game adapter is separate JavaScript host code and does not change the core grammar or introduce asynchronous language semantics.
 
+</div>
+
 <details>
-<summary><b>Подробнее об архитектуре</b> (нажмите, чтобы раскрыть)</summary>
+<summary align="center"><b>🔽 Подробнее об архитектуре</b> (нажмите, чтобы раскрыть)</summary>
 
 - **Lexer** — токенизация исходного кода `.ozvx`.
 - **Parser** — рекурсивный спуск, построение AST.
@@ -247,9 +299,15 @@ The interpreter remains the language runtime. The game adapter is separate JavaS
 
 </details>
 
-## Project status
+---
+
+<h2 align="center">🚦 Project status</h2>
+
+<div align="center">
 
 **Current release:** `1.1.0` — officially published on GitHub. **Next target:** `1.2.0` — planned development target; its features and release date are not yet guaranteed.
+
+</div>
 
 | Implemented in 1.1.0 | Not included in the current implementation |
 |---|---|
@@ -260,9 +318,17 @@ The interpreter remains the language runtime. The game adapter is separate JavaS
 | Bounded call depth and source excerpts | Native desktop game renderer or full physics engine |
 | VS Code TextMate syntax support | Language Server Protocol or debugger |
 
-## Contributing, policies and license
+---
+
+<h2 align="center">🤝 Contributing, policies and license</h2>
+
+<div align="center">
 
 Contributions are welcome. Please read the project policies before opening a change:
+
+</div>
+
+<div align="center">
 
 - [Contributing Guide](CONTRIBUTING.md)
 - [Code of Conduct](CODE_OF_CONDUCT.md)
@@ -270,10 +336,20 @@ Contributions are welcome. Please read the project policies before opening a cha
 - [Support Policy](SUPPORT.md)
 - [Governance](GOVERNANCE.md)
 
+</div>
+
+<div align="center">
+
 OzvyxScript is distributed under the [MIT License](LICENSE).
 
+</div>
+
 ---
+
+<div align="center">
 
 **OzvyxScript** · A language that stays readable as your ideas grow.
 
 [GitHub repository](https://github.com/mixailneAI/OzvyxScript) · [Documentation](https://mixailneai.github.io/OzvyxScript/) · [Issues](https://github.com/mixailneAI/OzvyxScript/issues)
+
+</div>
