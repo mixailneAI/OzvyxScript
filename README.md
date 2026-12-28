@@ -24,10 +24,6 @@
 
 <br>
 
-**Русский:** независимый язык программирования с понятным синтаксисом, собственным Runtime, стандартной библиотекой, CLI и возможностью встраивания в JavaScript-приложения.
-
-<br>
-
 [Documentation](https://mixailneai.github.io/OzvyxScript/) · [English guide](https://mixailneai.github.io/OzvyxScript/English-Docs/01-overview.html) · [Русская документация](https://mixailneai.github.io/OzvyxScript/Russian-Docs/01-overview.html) · [Language specification](spec/README.md)
 
 </div>
@@ -108,16 +104,16 @@ print(squared)
 ```
 
 <details>
-<summary align="center"><b>🔽 Language syntax reference</b> (нажмите, чтобы раскрыть)</summary>
+<summary align="center"><b>🔽 Language syntax reference</b> (click to expand)</summary>
 
 ### Declarations
 
 ```ozvx
-let x = 42          # изменяемая привязка
-const Y = 10        # неизменяемая привязка
+let x = 42          # mutable binding
+const Y = 10        # immutable binding
 ```
 
-`let` и `const` имеют лексическую область видимости и проверяют повторное объявление в одной области.
+`let` and `const` are lexically scoped and reject same-scope redeclaration.
 
 ### Functions
 
@@ -127,9 +123,9 @@ fn add(a, b = 1) {
 }
 ```
 
-- Именованные функции, значения по умолчанию, возвращаемые значения.
-- Функции — значения первого класса (передаются как аргументы).
-- Анонимные функциональные выражения в текущем синтаксисе отсутствуют.
+- Named functions, default arguments, return values.
+- Functions are first-class values (passable as arguments).
+- Anonymous function expressions are not part of the current syntax.
 
 ### Control flow
 
@@ -153,14 +149,14 @@ repeat 5 {
 }
 ```
 
-Поддерживаются `break`, `continue`, `switch` с сопоставлением шаблонов.
+`break`, `continue` and `switch` with pattern matching are supported.
 
-### Коллекции и типы значений
+### Collections and value types
 
-- **Lists** — упорядоченные списки.
-- **Maps** — ассоциативные массивы.
-- **Records** — именованные поля.
-- **Choices** — варианты (sum types).
+- **Lists** — ordered sequences.
+- **Maps** — key-value collections.
+- **Records** — named fields.
+- **Choices** — sum types.
 - **Maybe** — `some(value)` / `none`.
 - **Outcome** — `ok(value)` / `fail(error)`.
 
@@ -175,13 +171,13 @@ export fn public_api() {
 }
 ```
 
-Явные импорты и экспорты, кеширование модулей и обнаружение циклов.
+Explicit imports and exports, module caching and cycle detection.
 
 ### Diagnostics
 
-- Диагностика с привязкой к исходному коду.
-- Информация о стеке вызовов.
-- Проверка арности вызываемых значений.
+- Source-aware diagnostics with line/column information.
+- Call-stack information.
+- Checked callable arity.
 
 </details>
 
@@ -208,16 +204,16 @@ Paths follow the host operating system's Node.js path rules. The runtime does no
 </div>
 
 <details>
-<summary align="center"><b>🔽 Полный список функций стандартной библиотеки</b> (нажмите, чтобы раскрыть)</summary>
+<summary align="center"><b>🔽 Full standard library reference</b> (click to expand)</summary>
 
-Полное описание всех модулей и функций — в [Standard library](https://mixailneai.github.io/OzvyxScript/English-Docs/08-standard-library.html) / [Стандартная библиотека](https://mixailneai.github.io/OzvyxScript/Russian-Docs/08-standard-library.html).
+Full description of all modules and functions — in [Standard library](https://mixailneai.github.io/OzvyxScript/English-Docs/08-standard-library.html) / [Стандартная библиотека](https://mixailneai.github.io/OzvyxScript/Russian-Docs/08-standard-library.html).
 
-Ключевые особенности:
+Key behaviors:
 
-- `json.parse` / `json.stringify` обнаруживают циклические ссылки и сообщают об ошибке.
-- `time.sleep()` блокирует поток JavaScript (синхронное ожидание).
-- `io` работает с файлами по правилам Node.js `fs` без скрытых преобразований путей.
-- `path` следует правилам ОС хоста: Windows-пути не конвертируются в POSIX и наоборот.
+- `json.parse` / `json.stringify` detect cyclic references and report an error.
+- `time.sleep()` blocks the JavaScript thread (synchronous wait).
+- `io` works with files via Node.js `fs` rules without hidden path conversions.
+- `path` follows the host OS rules: Windows paths are not converted to POSIX and vice versa.
 
 </details>
 
@@ -245,7 +241,7 @@ The documentation is maintained in Russian and English. The language reference d
 | [Миграция](https://mixailneai.github.io/OzvyxScript/Russian-Docs/14-migration.html) | [Migration guide](https://mixailneai.github.io/OzvyxScript/English-Docs/14-migration.html) |
 
 <details>
-<summary align="center"><b>🔽 Additional references</b> (нажмите, чтобы раскрыть)</summary>
+<summary align="center"><b>🔽 Additional references</b> (click to expand)</summary>
 
 - [Russian language specification 1.1.0](spec/OzvyxScript-Language-Specification-1.1.0-RU.md) · [English language specification 1.1.0](spec/OzvyxScript-Language-Specification-1.1.0-EN.md)
 - [Architecture decisions](architecture/RELEASE-DECISIONS-1.1.0.md) · [Compatibility strategy](architecture/COMPATIBILITY-STRATEGY-1.0.0-RU.md)
@@ -284,18 +280,18 @@ The interpreter remains the language runtime. The game adapter is separate JavaS
 </div>
 
 <details>
-<summary align="center"><b>🔽 Подробнее об архитектуре</b> (нажмите, чтобы раскрыть)</summary>
+<summary align="center"><b>🔽 Architecture details</b> (click to expand)</summary>
 
-- **Lexer** — токенизация исходного кода `.ozvx`.
-- **Parser** — рекурсивный спуск, построение AST.
-- **AST** — представление программы, используется для диагностики.
-- **Interpreter** — вычисление AST с лексическими областями, стеком вызовов и модулями.
-- **Built-ins** — встроенные функции ядра.
-- **Stdlib** — стандартная библиотека (модули `math`, `text`, `list`, `map`, `io`, `json`, `time`, `env`, `path`).
-- **Host extensions** — точки расширения для доверенных JavaScript-приложений.
-- **OzvyxGame host** — отдельный браузерный адаптер для Canvas 2D / ввода.
+- **Lexer** — tokenizes `.ozvx` source code.
+- **Parser** — recursive descent, builds the AST.
+- **AST** — program representation used for diagnostics.
+- **Interpreter** — evaluates the AST with lexical scopes, call stack and modules.
+- **Built-ins** — core built-in functions.
+- **Stdlib** — standard library modules (`math`, `text`, `list`, `map`, `io`, `json`, `time`, `env`, `path`).
+- **Host extensions** — extension points for trusted JavaScript applications.
+- **OzvyxGame host** — separate browser adapter for Canvas 2D / input.
 
-Подробное описание см. в [Architecture](https://mixailneai.github.io/OzvyxScript/English-Docs/10-architecture.html) / [Архитектура](https://mixailneai.github.io/OzvyxScript/Russian-Docs/10-architecture.html).
+See [Architecture](https://mixailneai.github.io/OzvyxScript/English-Docs/10-architecture.html) / [Архитектура](https://mixailneai.github.io/OzvyxScript/Russian-Docs/10-architecture.html) for details.
 
 </details>
 
