@@ -1,3 +1,9 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.jpg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/logo-light.jpg">
+  <img alt="OzvyxScript logo" src="assets/logo-light.jpg" width="480">
+</picture>
+
 # OzvyxScript
 
 ### A language for clear code, practical tools and creative projects.
@@ -14,7 +20,7 @@
 
 **Русский:** независимый язык программирования с понятным синтаксисом, собственным Runtime, стандартной библиотекой, CLI и возможностью встраивания в JavaScript-приложения.
 
-[Documentation](https://mixailneai.github.io/OzvyxScript/) · [English guide](English-Docs/01-overview.md) · [Русская документация](Russian-Docs/01-overview.md) · [Language specification](spec/README.md) · [Roadmap & status](#project-status)
+[Documentation](https://mixailneai.github.io/OzvyxScript/) · [English guide](https://mixailneai.github.io/OzvyxScript/English-Docs/01-overview.html) · [Русская документация](https://mixailneai.github.io/OzvyxScript/Russian-Docs/01-overview.html) · [Language specification](spec/README.md)
 
 ---
 
@@ -47,52 +53,7 @@ OzvyxScript is not presented as a static language, native compiler, JIT, memory-
 | Editor support | VS Code TextMate syntax, comments and snippets; no LSP |
 | License | MIT |
 
-## Quick start
-
-### Requirements
-
-- Node.js **20 or newer**.
-- npm (included with Node.js).
-
-### Get the source
-
-```bash
-git clone https://github.com/mixailneAI/OzvyxScript.git
-cd OzvyxScript
-npm ci
-npm test
-```
-
-To make the `ozvyx` command available from this checkout:
-
-```bash
-npm link
-```
-
-Create `hello.ozvx`:
-
-```ozvx
-let language = "OzvyxScript"
-
-fn greet(name = "developer") {
-  return "Hello, " + name + ". Welcome to " + language + "!"
-}
-
-print(greet())
-print(greet("Mikhail"))
-```
-
-Run the program and check its syntax:
-
-```bash
-ozvyx run hello.ozvx
-ozvyx check hello.ozvx
-ozvyx --version
-```
-
-Without `npm link`, use `node dist/cli.js` instead of `ozvyx`.
-
-## A look at the language
+## Language overview
 
 ```ozvx
 import list
@@ -112,102 +73,83 @@ let squared = list.map(even_numbers, square)
 print(squared)
 ```
 
-The example uses named functions as values. Anonymous function expressions are not part of the current syntax. The same program is available as [`examples/readme-language-tour.ozvx`](examples/readme-language-tour.ozvx).
+<details>
+<summary><b>Language syntax reference</b> (нажмите, чтобы раскрыть)</summary>
 
-### Language features
-
-- `let` and `const` declarations with lexical scopes and same-scope redeclaration checks.
-- Named functions, default arguments, return values and first-class function values.
-- `if` / `else`, `until`, `for`, `repeat`, `break` and `continue`.
-- Lists, maps, Records, Choices and `switch` pattern matching.
-- `Maybe` (`some` / `none`) and `Outcome` (`ok` / `fail`) values.
-- Explicit module imports and exports, module caching and cycle detection.
-- Source-aware diagnostics, call-stack information and checked callable arity.
-
-## CLI and program arguments
-
-Arguments after `--` are delivered to the executed program. The separator itself is not included:
-
-```bash
-ozvyx run app.ozvx -- input.json output.json
-```
-
-Read them from OzvyxScript:
+### Declarations
 
 ```ozvx
-import env
-
-print(env.args)
-let input_file = env.arg(0, "input.json")
-let output_file = env.arg(1, "output.json")
-print("Input:", input_file)
-print("Output:", output_file)
+let x = 42          # изменяемая привязка
+const Y = 10        # неизменяемая привязка
 ```
 
-`env.args` is a List of strings. `env.arg(index, default = null)` returns an argument or its fallback. Script arguments are supported by `run`; `check` checks the source without executing it.
+`let` и `const` имеют лексическую область видимости и проверяют повторное объявление в одной области.
 
-## OzvyxGame — browser-based 2D games
-
-OzvyxGame is an optional browser host extension. It connects the existing interpreter to a Canvas 2D renderer, browser input events, image assets and a small Web Audio tone interface. The game rules and callbacks are written in OzvyxScript; the JavaScript host supplies browser facilities.
+### Functions
 
 ```ozvx
-fn update(delta) {
-  # delta is elapsed time in seconds.
+fn add(a, b = 1) {
+  return a + b
 }
-
-fn draw() {
-  game.clear("#10182b")
-  game.rect(40, 40, 160, 24, "#55d8ff")
-  game.text("Hello, OzvyxGame", 40, 110, 22, "#ffffff")
-}
-
-fn on_key(key) {
-  print("Key pressed:", key)
-}
-
-game.create("My first Ozvyx game", 960, 540)
-game.on_update(update)
-game.on_draw(draw)
-game.on_key_down(on_key)
-game.start()
 ```
 
-The repository includes a playable **Breakout** example with a title screen, paddle and ball movement, collisions, score, lives and end states.
+- Именованные функции, значения по умолчанию, возвращаемые значения.
+- Функции — значения первого класса (передаются как аргументы).
+- Анонимные функциональные выражения в текущем синтаксисе отсутствуют.
 
-**Run the demo:**
+### Control flow
 
-```bash
-python -m http.server 8000
+```ozvx
+if condition {
+  # ...
+} else {
+  # ...
+}
+
+until done {
+  # ...
+}
+
+for item in list {
+  # ...
+}
+
+repeat 5 {
+  # ...
+}
 ```
 
-Open `http://127.0.0.1:8000/examples/games/breakout/` in a browser. The demo fetches `.ozvx` source and uses ES modules, so it must be served over HTTP rather than opened directly as a `file://` page.
+Поддерживаются `break`, `continue`, `switch` с сопоставлением шаблонов.
 
-See the [OzvyxGame guide](libraries/ozvyx-game/README.md), [API reference](libraries/ozvyx-game/API.md) and [Breakout instructions](examples/games/breakout/README.md).
+### Коллекции и типы значений
 
-> OzvyxGame is a browser extension, not a native desktop-window backend or a feature of the Node CLI. It uses synchronous callbacks. It does not include a general physics solver, sprite-sheet animation framework, skeletal animation, tilemap editor, controller abstraction or audio-file playback.
+- **Lists** — упорядоченные списки.
+- **Maps** — ассоциативные массивы.
+- **Records** — именованные поля.
+- **Choices** — варианты (sum types).
+- **Maybe** — `some(value)` / `none`.
+- **Outcome** — `ok(value)` / `fail(error)`.
 
-## Embed OzvyxScript in JavaScript
+### Modules
 
-Install the package in a Node.js application when it is available from the npm registry, or use the local checkout during development. The package entry point exports `run`, `check`, `Lexer`, `Parser` and `Interpreter`.
+```ozvx
+import math
+import list
 
-```js
-import { Interpreter, run, check } from "ozvyxscript";
-
-check('print("syntax is valid")');
-
-const result = run('let answer = 40 + 2\nanswer', {
-  file: "embedded.ozvx"
-});
-console.log(result); // 42
-
-const interpreter = new Interpreter({ file: "host.ozvx" });
-interpreter.setVariable("hostName", "Node.js");
-interpreter.run('print("Hello from " + hostName)');
+export fn public_api() {
+  # ...
+}
 ```
 
-Trusted applications can register a namespaced host module with `Interpreter.registerModule()` and create callable host values with `hostBuiltin()`. This is an extension boundary, not a sandbox: host functions run with the authority of the hosting process.
+Явные импорты и экспорты, кеширование модулей и обнаружение циклов.
 
-See [Extending and embedding](English-Docs/11-extending.md) for the value model and API contract.
+### Diagnostics
+
+- Диагностика с привязкой к исходному коду.
+- Информация о стеке вызовов.
+- Проверка арности вызываемых значений.
+
+</details>
 
 ## Standard library highlights
 
@@ -225,37 +167,46 @@ See [Extending and embedding](English-Docs/11-extending.md) for the value model 
 
 Paths follow the host operating system's Node.js path rules. The runtime does not silently convert Windows paths into POSIX paths or vice versa.
 
+<details>
+<summary><b>Полный список функций стандартной библиотеки</b> (нажмите, чтобы раскрыть)</summary>
+
+Полное описание всех модулей и функций — в [Standard library](https://mixailneai.github.io/OzvyxScript/English-Docs/08-standard-library.html) / [Стандартная библиотека](https://mixailneai.github.io/OzvyxScript/Russian-Docs/08-standard-library.html).
+
+Ключевые особенности:
+
+- `json.parse` / `json.stringify` обнаруживают циклические ссылки и сообщают об ошибке.
+- `time.sleep()` блокирует поток JavaScript (синхронное ожидание).
+- `io` работает с файлами по правилам Node.js `fs` без скрытых преобразований путей.
+- `path` следует правилам ОС хоста: Windows-пути не конвертируются в POSIX и наоборот.
+
+</details>
+
 ## Documentation
 
 The documentation is maintained in Russian and English. The language reference describes implemented behavior; roadmap ideas are not language guarantees.
 
 | Русский | English |
 |:--|:--|
-| [Обзор](Russian-Docs/01-overview.md) | [Overview](English-Docs/01-overview.md) |
-| [Установка](Russian-Docs/02-installation.md) | [Installation](English-Docs/02-installation.md) |
-| [Быстрый старт](Russian-Docs/03-quickstart.md) | [Quickstart](English-Docs/03-quickstart.md) |
-| [Язык и синтаксис](Russian-Docs/05-language.md) | [Language and syntax](English-Docs/05-language.md) |
-| [CLI](Russian-Docs/06-cli.md) | [CLI](English-Docs/06-cli.md) |
-| [Стандартная библиотека](Russian-Docs/08-standard-library.md) | [Standard library](English-Docs/08-standard-library.md) |
-| [Ошибки](Russian-Docs/09-errors.md) | [Errors](English-Docs/09-errors.md) |
-| [Архитектура](Russian-Docs/10-architecture.md) | [Architecture](English-Docs/10-architecture.md) |
-| [Расширение и встраивание](Russian-Docs/11-extending.md) | [Extending and embedding](English-Docs/11-extending.md) |
-| [Миграция](Russian-Docs/14-migration.md) | [Migration guide](English-Docs/14-migration.md) |
+| [Обзор](https://mixailneai.github.io/OzvyxScript/Russian-Docs/01-overview.html) | [Overview](https://mixailneai.github.io/OzvyxScript/English-Docs/01-overview.html) |
+| [Установка](https://mixailneai.github.io/OzvyxScript/Russian-Docs/02-installation.html) | [Installation](https://mixailneai.github.io/OzvyxScript/English-Docs/02-installation.html) |
+| [Быстрый старт](https://mixailneai.github.io/OzvyxScript/Russian-Docs/03-quickstart.html) | [Quickstart](https://mixailneai.github.io/OzvyxScript/English-Docs/03-quickstart.html) |
+| [Язык и синтаксис](https://mixailneai.github.io/OzvyxScript/Russian-Docs/05-language.html) | [Language and syntax](https://mixailneai.github.io/OzvyxScript/English-Docs/05-language.html) |
+| [CLI](https://mixailneai.github.io/OzvyxScript/Russian-Docs/06-cli.html) | [CLI](https://mixailneai.github.io/OzvyxScript/English-Docs/06-cli.html) |
+| [Стандартная библиотека](https://mixailneai.github.io/OzvyxScript/Russian-Docs/08-standard-library.html) | [Standard library](https://mixailneai.github.io/OzvyxScript/English-Docs/08-standard-library.html) |
+| [Ошибки](https://mixailneai.github.io/OzvyxScript/Russian-Docs/09-errors.html) | [Errors](https://mixailneai.github.io/OzvyxScript/English-Docs/09-errors.html) |
+| [Архитектура](https://mixailneai.github.io/OzvyxScript/Russian-Docs/10-architecture.html) | [Architecture](https://mixailneai.github.io/OzvyxScript/English-Docs/10-architecture.html) |
+| [Расширение и встраивание](https://mixailneai.github.io/OzvyxScript/Russian-Docs/11-extending.html) | [Extending and embedding](https://mixailneai.github.io/OzvyxScript/English-Docs/11-extending.html) |
+| [Миграция](https://mixailneai.github.io/OzvyxScript/Russian-Docs/14-migration.html) | [Migration guide](https://mixailneai.github.io/OzvyxScript/English-Docs/14-migration.html) |
 
-Additional references:
+<details>
+<summary><b>Additional references</b> (нажмите, чтобы раскрыть)</summary>
 
 - [Russian language specification 1.1.0](spec/OzvyxScript-Language-Specification-1.1.0-RU.md) · [English language specification 1.1.0](spec/OzvyxScript-Language-Specification-1.1.0-EN.md)
 - [Architecture decisions](architecture/RELEASE-DECISIONS-1.1.0.md) · [Compatibility strategy](architecture/COMPATIBILITY-STRATEGY-1.0.0-RU.md)
 - [VS Code syntax support](editors/vscode/README.md) — TextMate grammar, comments and snippets; no Language Server Protocol.
 - [Documentation website](https://mixailneai.github.io/OzvyxScript/)
 
-The website is built from Markdown and committed as static HTML. To rebuild after changing documentation:
-
-```bash
-python -m pip install -r requirements-site.txt
-npm run site:build
-npm run site:check
-```
+</details>
 
 ## Architecture
 
@@ -280,30 +231,21 @@ npm run site:check
 
 The interpreter remains the language runtime. The game adapter is separate JavaScript host code and does not change the core grammar or introduce asynchronous language semantics.
 
-## Development and verification
+<details>
+<summary><b>Подробнее об архитектуре</b> (нажмите, чтобы раскрыть)</summary>
 
-```bash
-npm ci
-npm test
-npm run check
-npm run test:cases
-npm run test:interpreter
-npm run test:release
-npm run test:features
-npm run test:examples
-npm run site:check
-npm pack --dry-run
-```
+- **Lexer** — токенизация исходного кода `.ozvx`.
+- **Parser** — рекурсивный спуск, построение AST.
+- **AST** — представление программы, используется для диагностики.
+- **Interpreter** — вычисление AST с лексическими областями, стеком вызовов и модулями.
+- **Built-ins** — встроенные функции ядра.
+- **Stdlib** — стандартная библиотека (модули `math`, `text`, `list`, `map`, `io`, `json`, `time`, `env`, `path`).
+- **Host extensions** — точки расширения для доверенных JavaScript-приложений.
+- **OzvyxGame host** — отдельный браузерный адаптер для Canvas 2D / ввода.
 
-The CI workflow is configured for Node.js 20, 22 and 24 and runs on pushes and pull requests. A locally verified Node.js 22 result does not by itself prove the other matrix versions passed; check the linked workflow for the actual status of each run.
+Подробное описание см. в [Architecture](https://mixailneai.github.io/OzvyxScript/English-Docs/10-architecture.html) / [Архитектура](https://mixailneai.github.io/OzvyxScript/Russian-Docs/10-architecture.html).
 
-## Security model
-
-**OzvyxScript is not a security sandbox.** The standard library can access the host filesystem and process environment. `time.sleep()` blocks the JavaScript thread. Registered host functions execute with the permissions of the host process. There are no language-enforced filesystem/network permissions, CPU quotas, memory quotas or execution deadlines.
-
-Run only trusted `.ozvx` programs, or place execution in a separately restricted OS process/container. Do not rely on the interpreter, `node:vm` or the game host as an isolation boundary.
-
-Read the [Security Policy](SECURITY.md) before reporting a vulnerability.
+</details>
 
 ## Project status
 
@@ -317,8 +259,6 @@ Read the [Security Policy](SECURITY.md) before reporting a vulnerability.
 | Buffered input, safer ranges and JSON cycle detection | Sandbox or language-enforced memory safety |
 | Bounded call depth and source excerpts | Native desktop game renderer or full physics engine |
 | VS Code TextMate syntax support | Language Server Protocol or debugger |
-
-The next steps are driven by compatibility, tests and documented architectural decisions—not by claims that an item exists before it is implemented.
 
 ## Contributing, policies and license
 
