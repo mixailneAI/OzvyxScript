@@ -1,0 +1,46 @@
+/* Logo image treatment is scoped to the public site pages using .brand-mark-slot. */
+.brand-mark-slot {
+  position: relative;
+  display: inline-flex;
+  flex: 0 0 37px;
+  width: 37px;
+  height: 37px;
+  vertical-align: middle;
+}
+
+.brand-mark-image {
+  display: none;
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  object-fit: contain;
+}
+
+.brand-mark-slot.is-image-ready .brand-mark-image {
+  display: block;
+}
+
+.brand-mark-slot .brand-mark-fallback {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.brand-mark-slot.is-image-ready .brand-mark-fallback {
+  display: none;
+}
+
+.footer-brand .brand-mark-slot {
+  flex-basis: 34px;
+  width: 34px;
+  height: 34px;
+}
+
+@media (max-width: 760px) {
+  .brand-mark-slot {
+    flex-basis: 34px;
+    width: 34px;
+    height: 34px;
+  }
+}

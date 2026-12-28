@@ -13,12 +13,26 @@
   <link rel="canonical" href="https://mixailneai.github.io/OzvyxScript/website/index.html">
   <title>OzvyxScript — язык программирования</title>
   <link rel="icon" href="assets/brand.svg" type="image/svg+xml">
+  <script>
+(() => {
+  const prefersDark = () => window.matchMedia('(prefers-color-scheme: dark)').matches;
+  try {
+    const saved = localStorage.getItem('ozvyx-docs-theme');
+    document.documentElement.dataset.theme = saved === 'light' || saved === 'dark'
+      ? saved
+      : (prefersDark() ? 'dark' : 'light');
+  } catch {
+    document.documentElement.dataset.theme = prefersDark() ? 'dark' : 'light';
+  }
+})();
+</script>
   <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/branding.css">
 </head>
 <body class="home-page" data-site-root="./" data-lang="ru" data-language-pair="index.en.html">
   <header class="topbar home-topbar">
     <a class="brand" href="index.html" aria-label="OzvyxScript — главная">
-      <span class="brand-mark" aria-hidden="true">O<span>.</span></span>
+      <span class="brand-mark-slot" aria-hidden="true"><img class="brand-mark-image" data-theme-logo data-logo-light="../assets/logo-light.jpg" data-logo-dark="../assets/logo-dark.jpg" alt=""><span class="brand-mark brand-mark-fallback">O<span>.</span></span></span>
       <span class="brand-word">Ozvyx<span>Script</span></span>
     </a>
     <nav class="home-nav" aria-label="Основная навигация">
@@ -231,11 +245,12 @@ npm test</code></pre>
     </section>
 
     <footer class="home-footer">
-      <div class="footer-brand"><span class="brand-mark" aria-hidden="true">O<span>.</span></span><span><b>OzvyxScript</b><small>Readable by design. Embeddable by nature.</small></span></div>
+      <div class="footer-brand"><span class="brand-mark-slot" aria-hidden="true"><img class="brand-mark-image" data-theme-logo data-logo-light="../assets/logo-light.jpg" data-logo-dark="../assets/logo-dark.jpg" alt=""><span class="brand-mark brand-mark-fallback">O<span>.</span></span></span><span><b>OzvyxScript</b><small>Readable by design. Embeddable by nature.</small></span></div>
       <div class="footer-links"><a href="https://mixailneai.github.io/OzvyxScript/README.html">О проекте</a><a href="https://mixailneai.github.io/OzvyxScript/CHANGELOG.html">История изменений</a><a href="https://mixailneai.github.io/OzvyxScript/GOVERNANCE.html">Управление</a><a href="https://github.com/mixailneAI/OzvyxScript" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
       <div class="footer-legal"><span>© 2026 OzvyxScript · MIT License</span><span>v1.1.0 · Published release</span></div>
     </footer>
   </main>
   <script defer src="assets/app.js"></script>
+<script defer src="assets/branding.js"></script>
 </body>
 </html>
